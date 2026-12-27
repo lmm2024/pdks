@@ -1,0 +1,72 @@
+name: Verify PDK Packs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python KLayout and ngspice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install klayout
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+
+      - name: Install RNL Core CLI (v0.7.0)
+        run: |
+          mkdir -p "$HOME/.local/bin" /tmp/rnl-dist
+          curl -fsSL -o /tmp/rnl.tar.gz \
+            "https://github.com/rich-netlist/rnl/releases/download/core-v0.7.0/rnl-x86_64-unknown-linux-musl.tar.gz"
+          echo "c71f1c8f5eaba4de002641bbd5e8b700f78aa35ebc6c30c6c4af8bb250c02667  /tmp/rnl.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/rnl.tar.gz -C /tmp/rnl-dist
+          cp /tmp/rnl-dist/rnl "$HOME/.local/bin/rnl"
+          chmod +x "$HOME/.local/bin/rnl"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/rnl" --version
+
+      - name: List and validate all PDK packs (manifest + SHA256SUMS)
+        run: |
+          python -B pdk.py list --json
+          python -B pdk.py check --hashes --json
+          python -B scripts/test_callbacks.py
+
+      - name: Check RNL symbols across all packs
+        run: |
+          for pdk in mini mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
+            (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
+          done
+
+      - name: Exercise models, physical checks and independent archives
+        run: |
+          for pdk in mini mock180 mock130 mock90 mock65 mock40 mock28; do
+            rnl check "$pdk/backend/laylark/app/ota.spi"
+            rnl check "$pdk/backend/laylark/app/rc.spi"
+            python -B "$pdk/frontend/models/verify.py"
+            python -B "$pdk/verification/run_klayout.py" --self-test
+            python -B pdk.py pack "$pdk" --out dist
+          done
+          for pdk in sky130A gf180mcuD; do
+            python -B pdk.py pack "$pdk" --out dist
+          done
+          python -B pdk.py check --hashes --json
+
+      - name: Check starter manifests
+        run: |
+          for kind in complete adapter synthetic; do
+            python -B pdk.py init "test-$kind" --kind "$kind" --out dist
+            python -B pdk.py check "dist/test-$kind" --hashes --json
+          done

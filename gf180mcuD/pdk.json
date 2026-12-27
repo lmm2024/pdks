@@ -1,0 +1,124 @@
+{
+  "schema": "plain-analog-pdk/1",
+  "id": "gf180mcuD",
+  "version": "0.1.0",
+  "title": "GlobalFoundries GF180MCU D (5M Open PDK Adapter Pack)",
+  "description": "PlainAnalog adapter pack for GlobalFoundries 180 nm MCU CMOS (gf180mcuD, 5-metal stack with 1.1 um top metal and 2 fF/um^2 MIM capacitors): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, Magic/Netgen/KLayout verification decks, and upstream model manifest.",
+  "license": "Apache-2.0",
+  "license_files": [
+    "LICENSE-PDK-APACHE-2.0"
+  ],
+  "pack_kind": "adapter",
+  "process": {
+    "stack": "5M",
+    "dbu_nm": 1,
+    "grid_nm": 5,
+    "nominal_vdd_v": 3.3,
+    "feature_size_nm": 180
+  },
+  "symbols": {
+    "package": "pdk-gf180mcud",
+    "version": "0.1",
+    "count": 73,
+    "pins": 213
+  },
+  "layouts": {
+    "main": 8,
+    "io": 1,
+    "access": 1,
+    "rows": 3,
+    "passives": 2,
+    "ota": 25
+  },
+  "capabilities": {
+    "models": {
+      "status": "external",
+      "tool": "ngspice / Xyce",
+      "corners": [
+        "typical",
+        "ff",
+        "ss",
+        "fs",
+        "sf"
+      ],
+      "entries": [
+        "upstream.json"
+      ],
+      "notes": "Upstream open_pdks gf180mcuD ngspice/Xyce model tree (~3.1 MB) is excluded from Git history and declared in upstream.json. Note: MOS models require an ngspice build supporting mulu0 (ngspice 38+ or Xyce)."
+    },
+    "callbacks": {
+      "status": "partial",
+      "tool": "Magic Tcl / Python",
+      "entries": [
+        "frontend/callbacks/callback.py",
+        "frontend/callbacks/tested.json",
+        "frontend/callbacks/vendor/magic_callback.py",
+        "frontend/callbacks/vendor/checked-cells.json",
+        "frontend/callbacks/vendor/magic/gf180mcuD.tcl"
+      ],
+      "notes": "Covers 53 open_pdks Magic Tcl defaults/check device generators (dimensions in um). Requires Magic with Tcl and the upstream Magic tech overlay (verification/shared/, see upstream.json)."
+    },
+    "symbols": {
+      "status": "ready",
+      "tool": "RNL 0.4 / Core 0.7.0",
+      "entries": [
+        "frontend/symbols/symbols.rnl",
+        "frontend/symbols/catalog.json",
+        "frontend/symbols/example.sp",
+        "frontend/symbols/checks.json",
+        "frontend/symbols/README.md"
+      ],
+      "notes": "73 device symbols (213 logical pins) converted from open_pdks Xschem symbols with visible port ordering preserved."
+    },
+    "layout": {
+      "status": "ready",
+      "tool": "Laylark 0.2",
+      "entries": [
+        "backend/laylark/main.json",
+        "backend/laylark/io.json",
+        "backend/laylark/access.json",
+        "backend/laylark/rows.json",
+        "backend/laylark/passives.json",
+        "backend/laylark/ota.json",
+        "backend/laylark/binding/impl.lyk",
+        "backend/laylark/native/gf180mcud.lyk",
+        "backend/devices.csv",
+        "backend/styles/viewer.styles.json"
+      ],
+      "notes": "5-metal GF180MCU D stack with 19 PCell entries (3.3 V core / 5 V HV MOS, strips, taps, guard rings, MIM, poly resistor, vias). All 6 evaluation suites build and replay cleanly at --check-level full (40 assertions total).",
+      "laylark_root": "backend/laylark",
+      "laylark_entry": "native/gf180mcud.lyk"
+    },
+    "drc": {
+      "status": "partial",
+      "tool": "Magic / KLayout",
+      "entries": [
+        "verification/drc/gf180mcuD.magicrc",
+        "verification/drc/klayout/gf180mcu.drc"
+      ],
+      "notes": "Includes KLayout GF180MCU DRC deck (gf180mcu.drc + rule_decks/) and Magic rcfile. Magic DRC additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+    },
+    "lvs": {
+      "status": "partial",
+      "tool": "Magic + Netgen / KLayout",
+      "entries": [
+        "verification/lvs/netgen/gf180mcuD_setup.tcl",
+        "verification/lvs/klayout/gf180mcu.lvs",
+        "verification/drc/gf180mcuD.magicrc"
+      ],
+      "notes": "Includes Netgen setup and KLayout LVS deck (gf180mcu.lvs + rule_decks/). Magic extraction + Netgen LVS additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+    },
+    "pex": {
+      "status": "external",
+      "tool": "Magic",
+      "entries": [
+        "verification/pex/gf180mcuD.magicrc",
+        "verification/pex/plates.tcl",
+        "upstream.json"
+      ],
+      "notes": "Magic parasitic capacitance extraction rcfile and plate fixture included; requires upstream Magic extraction tech files in verification/shared/ (see upstream.json)."
+    }
+  },
+  "upstream": "upstream.json",
+  "maturity": "release"
+}

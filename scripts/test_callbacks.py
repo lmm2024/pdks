@@ -1,0 +1,54 @@
+"""Local checks for the callback command and technology discovery."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import pdk
+
+
+class CallbackTests(unittest.TestCase):
+    def invoke(self, *args, ok=True):
+        proc = subprocess.run([sys.executable, "-B", ROOT / "pdk.py", "callback", *args, "--json"],
+                              capture_output=True)
+        self.assertEqual(proc.returncode == 0, ok, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_summary(self):
+        result = self.invoke("mock180", "solve", "--cell", "nch", "--set", "w=8",
+                             "--set", "l=0.6", "--set", "nf=2")
+        self.assertEqual(result["summary"], dict(w_finger_um=4, w_total_um=8, l_um=0.6, nf=2))
+        self.assertEqual(result["result"]["values"]["w"], 8)
+        self.assertIsNone(self.invoke("mock180", "solve", "--cell", "rpoly")["summary"])
+        self.assertEqual(self.invoke("mock180", "solve", "--cell", "nch", "--set", "nf=0",
+                                     ok=False)["status"], "error")
+
+    def test_all_packs(self):
+        for node, path in pdk.discover_pdks().items():
+            manifest = pdk.read_json(path / "pdk.json")
+            layout = manifest["capabilities"]["layout"]
+            self.assertTrue((path / layout["laylark_root"] / layout["laylark_entry"]).is_file())
+            if manifest["pack_kind"] == "adapter":
+                sample = pdk.read_json(path / "frontend/callbacks/tested.json")["result"]
+                self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
+                cell = sample["cell"]
+            else:
+                cell = "nch"
+            self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")
+
+    def test_legacy_manifest(self):
+        for path in pdk.discover_pdks().values():
+            manifest = pdk.read_json(path / "pdk.json")
+            manifest["maturity"] = "reviewed"
+            layout = manifest["capabilities"]["layout"]
+            del layout["laylark_entry"]
+            self.assertTrue(pdk.validate_manifest(path, manifest))
+            del layout["laylark_root"]
+            self.assertFalse(pdk.validate_manifest(path, manifest))
+
+
+if __name__ == "__main__":
+    unittest.main()

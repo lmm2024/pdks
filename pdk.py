@@ -1,0 +1,851 @@
+"""PlainAnalog PDK Pack CLI (plain-analog-pdk/1). Python 3.9+ stdlib only.
+
+Commands:
+  python pdk.py list [--json]
+  python pdk.py show <id>
+  python pdk.py callback <id> info|solve --cell <cell> [--set key=value] [--json]
+  python pdk.py device <id> <cell> [--json]
+  python pdk.py init <id> --kind complete|adapter|synthetic [--out parent]
+  python pdk.py check [id|directory] [--tools] [--hashes] [--json]
+  python pdk.py pack <id> --out DIR [--upstream-dir PATH] [--json]
+  python pdk.py hashes [id] [--write]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCHEMA_VERSION = "plain-analog-pdk/1"
+CAPABILITY_KEYS = ("models", "callbacks", "symbols", "layout", "drc", "lvs", "pex")
+CAPABILITY_STATUSES = ("ready", "partial", "external", "planned", "none")
+PACK_KINDS = ("complete", "adapter")
+FIXED_TAR_MTIME = 1767225600  # 2026-01-01T00:00:00Z for reproducible tarballs
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_bytes().decode("utf-8"))
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def discover_pdks() -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    for manifest in sorted(HERE.glob("*/pdk.json")):
+        folder = manifest.parent.resolve()
+        if folder.name.startswith((".", "_")):
+            continue
+        found[folder.name] = folder
+    return found
+
+
+def resolve_tool(name: str, env_var: str) -> str | None:
+    env_val = os.environ.get(env_var)
+    if env_val:
+        p = Path(env_val)
+        if p.is_file():
+            return str(p.resolve())
+        resolved = shutil.which(env_val)
+        if resolved:
+            return resolved
+    on_path = shutil.which(name)
+    if on_path:
+        return on_path
+    exe = f"{name}.exe" if os.name == "nt" else name
+    home = Path.home()
+    candidates = [
+        home / ".plain-analog" / "bin" / exe,
+        home / ".local" / "bin" / exe,
+    ]
+    plain_home = os.environ.get("PLAIN_ANALOG_HOME")
+    if plain_home:
+        candidates.insert(0, Path(plain_home) / "bin" / exe)
+    for cand in candidates:
+        if cand.is_file():
+            return str(cand)
+    return None
+
+
+def run_cmd(argv: list[str], cwd: Path, *, env=None) -> subprocess.CompletedProcess:
+    proc = subprocess.run(argv, cwd=str(cwd), capture_output=True, env=env)
+    if proc.returncode != 0:
+        out = (proc.stderr + proc.stdout).decode("utf-8", "replace").strip()
+        raise RuntimeError(f"{argv[0]} exited {proc.returncode}: {out[:800]}")
+    return proc
+
+
+def _ensure_inside(root: Path, rel_path: str) -> Path:
+    resolved = (root / rel_path).resolve()
+    if root not in resolved.parents or not resolved.exists():
+        raise RuntimeError(f"entry missing or escapes pack root: {rel_path}")
+    return resolved
+
+
+def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
+    """Validate pdk.json against the plain-analog-pdk/1 contract using stdlib only."""
+    errors: list[str] = []
+
+    def check(cond: bool, msg: str) -> None:
+        if not cond:
+            errors.append(msg)
+
+    check(info.get("schema") == SCHEMA_VERSION, f"schema must be '{SCHEMA_VERSION}'")
+    expected_id = "starter" if pdk_dir == HERE / "_template" else pdk_dir.name
+    check(info.get("id") == expected_id, f"id '{info.get('id')}' must match folder '{pdk_dir.name}'")
+    check(isinstance(info.get("version"), str) and bool(info["version"]), "version must be non-empty string")
+    check(isinstance(info.get("title"), str) and bool(info["title"]), "title must be non-empty string")
+    check(isinstance(info.get("license"), str) and bool(info["license"]), "license must be non-empty string")
+    check(info.get("pack_kind") in PACK_KINDS, f"pack_kind must be one of {PACK_KINDS}")
+
+    check(info.get("maturity", "reviewed") in ("placeholder", "release", "reviewed"), "invalid maturity")
+    check(bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", expected_id)), "invalid pack ID")
+    lic_files = info.get("license_files")
+    if isinstance(lic_files, list) and lic_files:
+        for lf in lic_files:
+            try:
+                _ensure_inside(pdk_dir, lf)
+            except RuntimeError as exc:
+                errors.append(str(exc))
+    else:
+        errors.append("license_files must be a non-empty list")
+
+    for req_file in ("README.md", "ORIGIN.md", "devices.csv", "SHA256SUMS"):
+        check((pdk_dir / req_file).is_file(), f"missing required file: {req_file}")
+
+    proc = info.get("process")
+    if isinstance(proc, dict):
+        check(isinstance(proc.get("stack"), str) and bool(proc["stack"]), "process.stack required")
+        check(isinstance(proc.get("dbu_nm"), (int, float)) and proc["dbu_nm"] > 0, "process.dbu_nm must be > 0")
+        check(isinstance(proc.get("grid_nm"), (int, float)) and proc["grid_nm"] > 0, "process.grid_nm must be > 0")
+    else:
+        errors.append("process object required")
+
+    syms = info.get("symbols")
+    if isinstance(syms, dict):
+        check(isinstance(syms.get("package"), str) and bool(syms["package"]), "symbols.package required")
+        check(isinstance(syms.get("version"), str) and bool(syms["version"]), "symbols.version required")
+        check(isinstance(syms.get("count"), int) and syms["count"] >= 1, "symbols.count must be >= 1")
+        check(isinstance(syms.get("pins"), int) and syms["pins"] >= 1, "symbols.pins must be >= 1")
+    else:
+        errors.append("symbols object required")
+
+    layouts = info.get("layouts")
+    if isinstance(layouts, dict) and layouts:
+        for case, expected in layouts.items():
+            check(isinstance(expected, int) and expected >= 0, f"layouts.{case} must be int >= 0")
+            try:
+                _ensure_inside(pdk_dir, f"backend/laylark/{case}.json")
+            except RuntimeError as exc:
+                errors.append(str(exc))
+    else:
+        errors.append("layouts object must contain at least one case")
+
+    caps = info.get("capabilities")
+    if isinstance(caps, dict):
+        for key in CAPABILITY_KEYS:
+            cap = caps.get(key)
+            if not isinstance(cap, dict):
+                errors.append(f"capabilities.{key} missing")
+                continue
+            check(cap.get("status") in CAPABILITY_STATUSES, f"capabilities.{key}.status invalid")
+            check(isinstance(cap.get("tool"), str) and bool(cap["tool"]), f"capabilities.{key}.tool required")
+            check(isinstance(cap.get("notes"), str) and bool(cap["notes"]), f"capabilities.{key}.notes required")
+            if key == "layout" and ("laylark_root" in cap or "laylark_entry" in cap):
+                root = cap.get("laylark_root")
+                entry = cap.get("laylark_entry")
+                if not (isinstance(root, str) and root and isinstance(entry, str)
+                        and entry.endswith(".lyk") and not Path(root).anchor and not Path(entry).anchor):
+                    errors.append("layout requires a relative laylark_root and .lyk laylark_entry")
+                else:
+                    try:
+                        mount = _ensure_inside(pdk_dir, root)
+                        check(mount.is_dir() and _ensure_inside(mount, entry).is_file(),
+                              "layout technology entry must be a file inside its mount")
+                    except RuntimeError as exc:
+                        errors.append(f"capabilities.layout: {exc}")
+            entries = cap.get("entries")
+            if isinstance(entries, list):
+                for entry in entries:
+                    try:
+                        _ensure_inside(pdk_dir, entry)
+                    except RuntimeError as exc:
+                        errors.append(f"capabilities.{key}: {exc}")
+            else:
+                errors.append(f"capabilities.{key}.entries must be a list")
+    else:
+        errors.append("capabilities object required")
+
+    if "upstream" in info:
+        try:
+            _ensure_inside(pdk_dir, info["upstream"])
+        except RuntimeError as exc:
+            errors.append(f"upstream: {exc}")
+
+    return errors
+
+
+def _pack_files_for_hashes(pdk_dir: Path, pack_kind: str) -> list[Path]:
+    """Return sorted relative file paths included in SHA256SUMS."""
+    skip_dirs = {"__pycache__"}
+    if pack_kind == "adapter":
+        # Upstream overlay folders are excluded from Git SHA256SUMS for adapter packs
+        skip_prefixes = {("frontend", "models"), ("verification", "shared")}
+    else:
+        skip_prefixes = set()
+
+    files: list[Path] = []
+    for path in sorted(pdk_dir.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(pdk_dir)
+        if rel.name == "SHA256SUMS":
+            continue
+        if any(part in skip_dirs for part in rel.parts):
+            continue
+        if len(rel.parts) >= 2 and (rel.parts[0], rel.parts[1]) in skip_prefixes:
+            continue
+        files.append(rel)
+    files.sort(key=lambda p: p.as_posix())
+    return files
+
+
+def compute_sha256sums_lines(pdk_dir: Path, pack_kind: str) -> list[str]:
+    lines: list[str] = []
+    for rel in _pack_files_for_hashes(pdk_dir, pack_kind):
+        lines.append(f"{sha256_file(pdk_dir / rel)}  {rel.as_posix()}")
+    return lines
+
+
+def check_laylark_case(laylark_bin: str, work: Path, case: str, expected_satisfied: int,
+                       placeholder: bool = False) -> dict:
+    cfg = f"{case}.json"
+    full = ["--check-level", "full", "--fail-on", "violation,unchecked"]
+    with tempfile.TemporaryDirectory(prefix="plain-analog-pdk-") as td:
+        out = Path(td) / case
+        flags = ["--config", cfg]
+        if placeholder:
+            refusal = subprocess.run([laylark_bin, "check", *flags, "--production"],
+                                     cwd=work, capture_output=True)
+            if refusal.returncode != 1 or b"E4-10" not in refusal.stderr:
+                raise RuntimeError(f"{case}: expected placeholder rejection E4-10")
+        else:
+            flags.append("--production")
+        run_cmd([laylark_bin, "check", *flags], work)
+        run_cmd([laylark_bin, "check", "--deep", *flags], work)
+        run_cmd(
+            [laylark_bin, "build", *flags, "--out-dir", str(out), "--check", *full],
+            work,
+        )
+        replay = run_cmd(
+            [
+                laylark_bin,
+                "assert",
+                str(out / "layout.gds"),
+                str(out / "check-evidence.json"),
+                *full,
+                "--out",
+                str(out / "replay.json"),
+            ],
+            work,
+        )
+        sample = work.parent / "samples" / (case + ".gds")
+        if placeholder and sample.is_file() and sha256_file(sample) != sha256_file(out / "layout.gds"):
+            raise RuntimeError(f"{case}: sample GDS differs from current build")
+        unmodeled = replay.stderr.count(b"warning:unmodeled-connectivity-layer")
+        if unmodeled:
+            raise RuntimeError(f"{work.name}/{case}: {unmodeled} unmodeled connectivity layer warnings")
+
+        satisfied_total = 0
+        for report_name in ("check-report.json", "replay.json"):
+            report = read_json(out / report_name)
+            if not report.get("completed") or report.get("check_level") != "full":
+                raise RuntimeError(f"{case}/{report_name}: incomplete or wrong check_level")
+            hits = 0
+            for top in report.get("tops", []):
+                summary = top["summary"]
+                counts = summary["state_counts"]
+                if (
+                    not top.get("completed")
+                    or summary.get("skipped_subcell_assertions")
+                    or summary.get("unvisited_instances")
+                ):
+                    raise RuntimeError(f"{case}/{report_name}: skipped assertions or unvisited instances")
+                if counts.get("violation") or counts.get("unchecked") or counts.get("waived"):
+                    raise RuntimeError(f"{case}/{report_name}: non-zero violation/unchecked/waived: {counts}")
+                hits += counts.get("satisfied", 0)
+            if hits != expected_satisfied:
+                raise RuntimeError(f"{case}/{report_name}: expected {expected_satisfied} satisfied, got {hits}")
+            satisfied_total = hits
+    return {"case": case, "satisfied": satisfied_total, "ok": True, "placeholder_rejected": placeholder}
+
+
+def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
+    info = read_json(pdk_dir / "pdk.json")
+    result: dict = {
+        "id": pdk_dir.name,
+        "schema": info.get("schema"),
+        "pack_kind": info.get("pack_kind"),
+        "ok": True,
+        "errors": [],
+        "warnings": [],
+        "checks": {},
+    }
+
+    manifest_errors = validate_manifest(pdk_dir, info)
+    if manifest_errors:
+        result["ok"] = False
+        result["errors"].extend(manifest_errors)
+        return result
+
+    # Verify symbol catalog consistency
+    cat = read_json(pdk_dir / "frontend" / "symbols" / "catalog.json")
+    cells = cat.get("cells", [])
+    pin_count = sum(len(c.get("pins", [])) for c in cells)
+    if len(cells) != info["symbols"]["count"] or pin_count != info["symbols"]["pins"]:
+        result["ok"] = False
+        result["errors"].append(
+            f"catalog mismatch: found {len(cells)} cells / {pin_count} pins vs "
+            f"manifest {info['symbols']['count']} / {info['symbols']['pins']}"
+        )
+        return result
+
+    # Verify devices.csv readability
+    with (pdk_dir / "devices.csv").open("r", encoding="utf-8", newline="") as fh:
+        dev_rows = list(csv.DictReader(fh))
+    result["checks"]["manifest"] = {
+        "ok": True,
+        "devices_csv_rows": len(dev_rows),
+        "symbols": len(cells),
+        "pins": pin_count,
+        "layouts": len(info["layouts"]),
+    }
+
+    # Verify SHA256SUMS
+    if verify_hashes:
+        sums_path = pdk_dir / "SHA256SUMS"
+        recorded: dict[str, str] = {}
+        for lineno, raw in enumerate(sums_path.read_text(encoding="utf-8").splitlines(), 1):
+            if not raw.strip():
+                continue
+            if "  " not in raw:
+                result["ok"] = False
+                result["errors"].append(f"SHA256SUMS:{lineno}: malformed line")
+                return result
+            digest, rel_str = raw.split("  ", 1)
+            target = _ensure_inside(pdk_dir, rel_str)
+            actual = sha256_file(target)
+            if actual != digest:
+                result["ok"] = False
+                result["errors"].append(f"SHA256 mismatch for {rel_str}: expected {digest}, got {actual}")
+                return result
+            recorded[rel_str] = digest
+
+        expected_files = {p.as_posix() for p in _pack_files_for_hashes(pdk_dir, info["pack_kind"])}
+        missing_in_sums = sorted(expected_files - set(recorded))
+        if missing_in_sums:
+            result["ok"] = False
+            result["errors"].append(f"files missing from SHA256SUMS: {missing_in_sums[:10]}")
+            return result
+        result["checks"]["hashes"] = {"ok": True, "files_verified": len(recorded)}
+
+    # Run external tool verification (RNL, Laylark, KLayout DRC/LVS if configured)
+    if run_tools:
+        # 1. RNL checks
+        rnl_bin = resolve_tool("rnl", "RNL_CLI")
+        if not rnl_bin:
+            result["ok"] = False
+            result["errors"].append("rnl CLI not found (set RNL_CLI or install rnl on PATH)")
+            return result
+        sym_dir = pdk_dir / "frontend" / "symbols"
+        placeholder = info.get("maturity") == "placeholder"
+        files = [sym_dir / "symbols.rnl", sym_dir / "example.sp"]
+        ver = info.get("verification", {})
+        if placeholder:
+            files.extend(_ensure_inside(pdk_dir, c["reference_netlist"]) for c in ver.get("lvs_cases", []))
+        for path in files:
+            checked = run_cmd([rnl_bin, "check", path.name], path.parent)
+            if re.search(rb"\b[1-9]\d* (?:warnings?|violations?|errors?)\b", checked.stdout + checked.stderr):
+                raise RuntimeError(f"RNL diagnostics for {path.name}")
+        result["checks"]["rnl"] = {"ok": True, "tool": Path(rnl_bin).name, "files": [p.relative_to(pdk_dir).as_posix() for p in files]}
+
+        if "frontend/models/verify.py" in info["capabilities"]["models"]["entries"]:
+            models = pdk_dir / "frontend/models"
+            env = os.environ.copy()
+            exe = resolve_tool("ngspice", "NGSPICE_CLI")
+            if not exe:
+                raise RuntimeError("ngspice not found (set NGSPICE_CLI)")
+            env["NGSPICE_CLI"] = str(Path(exe).resolve())
+            metrics = json.loads(run_cmd([sys.executable, "-B", "verify.py"], models, env=env).stdout)
+            if set(metrics) != set(info["capabilities"]["models"]["corners"]):
+                raise RuntimeError("missing model corner")
+            result["checks"]["ngspice"] = {"ok": True, "corners": metrics}
+        if placeholder and "frontend/callbacks/callback.py" in info["capabilities"]["callbacks"]["entries"] and info["capabilities"]["callbacks"]["status"] == "ready":
+            cb = pdk_dir / "frontend/callbacks"
+            for entry in cells:
+                argv = [sys.executable, "-B", "callback.py", "solve", "--cell", entry["cell"]]
+                if json.loads(run_cmd(argv, cb).stdout)["status"] != "ok":
+                    raise RuntimeError(f"callback failed: {entry['cell']}")
+            result["checks"]["callbacks"] = {"ok": True, "cells": len(cells)}
+
+        # 2. Laylark checks
+        laylark_bin = resolve_tool("laylark", "LAYLARK_CLI")
+        if not laylark_bin:
+            result["ok"] = False
+            result["errors"].append("laylark CLI not found (set LAYLARK_CLI or install laylark on PATH)")
+            return result
+        lay_work = pdk_dir / "backend" / "laylark"
+        lay_results = []
+        for case, expected_n in info["layouts"].items():
+            lay_results.append(check_laylark_case(laylark_bin, lay_work, case, expected_n, placeholder))
+        result["checks"]["laylark"] = {"ok": True, "tool": Path(laylark_bin).name, "cases": lay_results}
+        styles = pdk_dir / "backend/styles/viewer.styles.json"
+        if placeholder and styles.is_file():
+            with tempfile.TemporaryDirectory() as temp:
+                args = [laylark_bin, "render", next(iter(info["layouts"])) + ".json", "--styles", str(styles),
+                        "--width", "480", "-o", str(Path(temp) / "check.png")]
+                run_cmd(args, lay_work)
+            result["checks"]["viewer"] = {"ok": True}
+
+        # 3. KLayout Python runner (if declared in pdk.json verification block)
+        runner_rel = ver.get("klayout_runner")
+        if runner_rel:
+            runner_path = _ensure_inside(pdk_dir, runner_rel)
+            try:
+                import klayout.db  # noqa: F401
+                has_klayout = True
+            except ImportError:
+                has_klayout = False
+            if has_klayout:
+                drc_out = []
+                for dc in ver.get("drc_cases", []):
+                    argv = [sys.executable, str(runner_path), "drc", "--gds", str(_ensure_inside(pdk_dir, dc["gds"])), "--json"]
+                    if dc.get("top_cell"):
+                        argv.extend(["--top", dc["top_cell"]])
+                    proc = run_cmd(argv, pdk_dir)
+                    drc_out.append(json.loads(proc.stdout.decode("utf-8")))
+                lvs_out = []
+                for lc in ver.get("lvs_cases", []):
+                    argv = [
+                        sys.executable,
+                        str(runner_path),
+                        "lvs",
+                        "--gds",
+                        str(_ensure_inside(pdk_dir, lc["gds"])),
+                        "--top",
+                        lc["top_cell"],
+                        "--schematic",
+                        str(_ensure_inside(pdk_dir, lc["reference_netlist"])),
+                        "--subckt",
+                        lc["reference_subckt"],
+                        "--json",
+                    ]
+                    proc = run_cmd(argv, pdk_dir)
+                    lvs_out.append(json.loads(proc.stdout.decode("utf-8")))
+                if not all(row.get("ok") for row in drc_out + lvs_out):
+                    raise RuntimeError("KLayout verification failed")
+                result["checks"]["klayout"] = {"ok": True, "drc": drc_out, "lvs": lvs_out}
+            else:
+                raise RuntimeError("KLayout runner declared but Python klayout is unavailable")
+
+    return result
+
+
+def cmd_list(pdks: dict[str, Path], as_json: bool) -> int:
+    rows = []
+    for pdk_id, pdk_dir in sorted(pdks.items()):
+        info = read_json(pdk_dir / "pdk.json")
+        rows.append(
+            {
+                "id": pdk_id,
+                "version": info.get("version"),
+                "title": info.get("title"),
+                "pack_kind": info.get("pack_kind"),
+                "stack": info.get("process", {}).get("stack"),
+                "maturity": info.get("maturity"),
+                "license": info.get("license"),
+                "symbols": info.get("symbols", {}).get("count"),
+                "layouts": len(info.get("layouts", {})),
+                "capabilities": {k: v["status"] for k, v in info.get("capabilities", {}).items()},
+            }
+        )
+    if as_json:
+        print(json.dumps({"schema": "plain-analog-pdk-list/1", "pdks": rows}, indent=2))
+    else:
+        for row in rows:
+            caps = " ".join(f"{k}={v}" for k, v in row["capabilities"].items())
+            print(f"{row['id']:<14} {row['pack_kind']:<8} {row['stack']:<6} {caps}")
+    return 0
+
+
+def cmd_show(pdks: dict[str, Path], pdk_id: str) -> int:
+    print((pdks[pdk_id] / "pdk.json").read_text(encoding="utf-8"), end="")
+    return 0
+
+
+def cmd_device(pdks: dict[str, Path], pdk_id: str, cell_query: str, as_json: bool) -> int:
+    pdk_dir = pdks[pdk_id]
+    with (pdk_dir / "devices.csv").open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+
+    q_low = cell_query.lower()
+    match = None
+    for row in rows:
+        if row.get("cell", "").lower() == q_low:
+            match = row
+            break
+    if match is None:
+        for row in rows:
+            if row.get("model", "").lower() == q_low or row.get("rnl_symbol", "").lower() == q_low:
+                match = row
+                break
+    if match is None:
+        msg = f"device '{cell_query}' not found in {pdk_id}/devices.csv"
+        if as_json:
+            print(json.dumps({"ok": False, "error": msg}, indent=2))
+        else:
+            print(f"ERROR: {msg}", file=sys.stderr)
+        return 1
+
+    symbol_info = None
+    cat_path = pdk_dir / "frontend" / "symbols" / "catalog.json"
+    if cat_path.is_file():
+        cat = read_json(cat_path)
+        for item in cat.get("cells", []):
+            if item.get("cell") == match.get("cell"):
+                symbol_info = item
+                break
+
+    payload = {
+        "schema": "plain-analog-pdk-device/1",
+        "ok": True,
+        "pdk": pdk_id,
+        "device": match,
+        "symbol_catalog": symbol_info,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2))
+    else:
+        for k, v in match.items():
+            print(f"{k}: {v}")
+    return 0
+
+
+def callback_summary(result: dict) -> dict | None:
+    """Use the solved dimensions. Device multiplicity is separate from finger count."""
+    raw = result.get("values", result.get("defaults", {}))
+    derived = result.get("derived", {})
+    if not {"w", "l", "nf"}.issubset(raw):
+        return None
+    nf = int(raw["nf"])
+    if "w_finger_um" in derived:
+        finger, total = derived["w_finger_um"], derived["w_total_um"]
+    elif raw.get("class") == "mosfet":
+        finger = float(raw["w"])
+        total = round(finger * nf, 12)
+    elif "defaults" in result:
+        total = float(raw["w"])
+        finger = total / nf
+    else:
+        return None
+    return dict(w_finger_um=finger, w_total_um=total, l_um=float(raw["l"]), nf=nf)
+
+
+def cmd_callback(directory: Path, args: argparse.Namespace) -> int:
+    callback = directory / "frontend/callbacks/callback.py"
+    try:
+        if args.changes and args.operation != "solve":
+            raise ValueError("--set requires solve")
+        if any(not k or not v for k, _, v in (item.partition("=") for item in args.changes)):
+            raise ValueError("expected --set KEY=VALUE")
+        if not callback.is_file():
+            raise ValueError("no packaged callback")
+        cmd = [sys.executable, "-B", str(callback), args.operation, "--cell", args.cell]
+        for pair in args.changes:
+            cmd.extend(["--set", pair])
+        proc = subprocess.run(cmd, cwd=callback.parent, capture_output=True)
+        if not proc.stdout:
+            raise ValueError(proc.stderr.decode("utf8", "replace").strip() or "callback returned no data")
+        reply = json.loads(proc.stdout)
+        if proc.returncode or reply.get("status") != "ok":
+            raise ValueError(reply.get("error") or "callback failed")
+        reply["summary"] = callback_summary(reply["result"])
+    except (OSError, KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
+        reply = dict(provider=args.id, operation=args.operation, status="error", error=str(exc))
+    if args.json:
+        print(json.dumps(reply, indent=2))
+    elif reply["status"] == "ok":
+        print(json.dumps(reply["result"], indent=2))
+        if reply["summary"]:
+            print(" ".join(f"{k}={v}" for k, v in reply["summary"].items()))
+    else:
+        print(reply["error"], file=sys.stderr)
+    return int(reply["status"] != "ok")
+
+
+def cmd_hashes(pdks: dict[str, Path], target_id: str | None, write: bool) -> int:
+    targets = [target_id] if target_id else sorted(pdks)
+    for pdk_id in targets:
+        pdk_dir = pdks[pdk_id]
+        info = read_json(pdk_dir / "pdk.json")
+        lines = compute_sha256sums_lines(pdk_dir, info["pack_kind"])
+        content = "\n".join(lines) + "\n"
+        if write:
+            (pdk_dir / "SHA256SUMS").write_bytes(content.encode("utf-8"))
+            print(f"Wrote {pdk_id}/SHA256SUMS ({len(lines)} files)")
+        else:
+            print(f"=== {pdk_id} ({len(lines)} files) ===")
+            print(content, end="")
+    return 0
+
+
+def _add_file_to_tar(tar: tarfile.TarFile, arcname: str, data: bytes, mode: int = 0o644) -> None:
+    ti = tarfile.TarInfo(name=arcname)
+    ti.size = len(data)
+    ti.mtime = FIXED_TAR_MTIME
+    ti.mode = mode
+    ti.uid = 0
+    ti.gid = 0
+    ti.uname = ""
+    ti.gname = ""
+    tar.addfile(ti, io.BytesIO(data))
+
+
+def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Path | None, as_json: bool) -> int:
+    pdk_dir = pdks[pdk_id]
+    info = read_json(pdk_dir / "pdk.json")
+    version = info["version"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    suffix = "full" if upstream_dir else ("complete" if info["pack_kind"] == "complete" else "adapter")
+    archive_name = f"{pdk_id}-{version}-{suffix}.tar.gz"
+    archive_path = out_dir / archive_name
+    sha_path = out_dir / f"{archive_name}.sha256"
+
+    # Collect relative path -> bytes map cleanly
+    members: dict[str, bytes] = {}
+    for rel in _pack_files_for_hashes(pdk_dir, info["pack_kind"]):
+        members[rel.as_posix()] = (pdk_dir / rel).read_bytes()
+
+    # Optional upstream overlay for full release bundles
+    overlaid_count = 0
+    if upstream_dir is not None:
+        up_manifest_rel = info.get("upstream")
+        if not up_manifest_rel:
+            raise RuntimeError(f"{pdk_id} does not declare an upstream.json overlay manifest")
+        up_manifest = read_json(pdk_dir / up_manifest_rel)
+        for ov in up_manifest.get("overlays", []):
+            target_base = Path(ov["target_path"])
+            for sub in ov.get("upstream_subpaths", []):
+                src_root = upstream_dir / sub
+                if not src_root.exists():
+                    # Also support an already-structured PDK directory where target_path/sub exists
+                    alt_root = upstream_dir / target_base / sub
+                    if alt_root.exists():
+                        src_root = alt_root
+                    else:
+                        raise RuntimeError(f"upstream overlay path not found: {src_root}")
+                for f in sorted(src_root.rglob("*")):
+                    if not f.is_file():
+                        continue
+                    rel_dest = (target_base / sub / f.relative_to(src_root)).as_posix()
+                    members[rel_dest] = f.read_bytes()
+                    overlaid_count += 1
+
+    # Recompute deterministic SHA256SUMS inside the packaged tarball
+    sum_lines = [
+        f"{hashlib.sha256(members[k]).hexdigest()}  {k}"
+        for k in sorted(members)
+    ]
+    members["SHA256SUMS"] = ("\n".join(sum_lines) + "\n").encode("utf-8")
+
+    with archive_path.open("wb") as raw_fh:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=FIXED_TAR_MTIME) as gz:
+            with tarfile.open(fileobj=gz, mode="w") as tar:
+                for rel_posix in sorted(members):
+                    mode = 0o755 if rel_posix.endswith((".py", ".sh")) else 0o644
+                    _add_file_to_tar(tar, f"{pdk_id}/{rel_posix}", members[rel_posix], mode=mode)
+
+    archive_sha = sha256_file(archive_path)
+    sha_path.write_bytes(f"{archive_sha}  {archive_name}\n".encode("utf-8"))
+
+    payload = {
+        "schema": "plain-analog-pdk-pack/1",
+        "ok": True,
+        "id": pdk_id,
+        "version": version,
+        "variant": suffix,
+        "archive": str(archive_path),
+        "sha256_file": str(sha_path),
+        "sha256": archive_sha,
+        "size_bytes": archive_path.stat().st_size,
+        "file_count": len(members),
+        "overlaid_upstream_files": overlaid_count,
+    }
+    if as_json:
+        print(json.dumps(payload, indent=2))
+    else:
+        print(
+            f"Packed {archive_path} ({payload['size_bytes']} bytes, "
+            f"{payload['file_count']} files) sha256={archive_sha[:16]}..."
+        )
+    return 0
+
+
+def cmd_init(identifier: str, kind: str, parent: Path, as_json: bool) -> int:
+    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", identifier) or identifier.endswith("."):
+        raise SystemExit("Expected a single pack identifier starting with a letter or digit")
+    dest = parent.resolve() / identifier
+    if dest.exists():
+        raise SystemExit(f"Refusing to overwrite {dest.name}")
+    source = HERE / "_template"
+    if source == dest or source in dest.parents:
+        raise SystemExit("Choose a parent outside the template")
+    dest.mkdir(parents=True)
+    package = "pdk-" + re.sub(r"[._]", "-", identifier).lower()
+    for original in source.rglob("*"):
+        if not original.is_file() or original.name == "SHA256SUMS":
+            continue
+        rel = original.relative_to(source)
+        target = dest / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        text = original.read_text(encoding="utf8").replace("pdk-starter", package)
+        text = text.replace('"starter"', json.dumps(identifier)).replace("starter PDK skeleton", identifier + " PDK skeleton")
+        target.write_bytes(text.encode("utf8"))
+    manifest = dest / "pdk.json"
+    info = read_json(manifest)
+    info["title"] = identifier + " " + kind + " development pack"
+    info["pack_kind"] = "adapter" if kind == "adapter" else "complete"
+    if kind == "adapter":
+        # The adapter overlay stays outside the pack's hash inventory.
+        tip = dest / "frontend/models/README.md"
+        tip.replace(dest / "frontend/MODELS.md")
+        info["upstream"] = "upstream.json"
+        info["capabilities"]["models"]["entries"] = ["frontend/MODELS.md", "upstream.json"]
+        (dest / "upstream.json").write_bytes(b'{"overlays": []}\n')
+    manifest.write_bytes((json.dumps(info, indent=2) + "\n").encode())
+    lines = compute_sha256sums_lines(dest, info["pack_kind"])
+    (dest / "SHA256SUMS").write_bytes(("\n".join(lines) + "\n").encode())
+    result = check_pdk(dest, run_tools=False, verify_hashes=True)
+    if not result["ok"]:
+        raise RuntimeError(result["errors"])
+    print(json.dumps(result) if as_json else f"Created {dest} ({kind}, placeholder)")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    pdks = discover_pdks()
+    parser = argparse.ArgumentParser(description="PlainAnalog PDK pack manager (plain-analog-pdk/1).")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_list = sub.add_parser("list", help="List available PDK packs")
+    p_list.add_argument("--json", action="store_true")
+
+    p_show = sub.add_parser("show", help="Print a PDK pack's pdk.json manifest")
+    p_show.add_argument("id", choices=sorted(pdks))
+
+    p_dev = sub.add_parser("device", help="Inspect a device entry from devices.csv and symbol catalog")
+    p_dev.add_argument("id", choices=sorted(pdks))
+    p_dev.add_argument("cell", help="Cell name, SPICE model name, or RNL symbol name")
+    p_dev.add_argument("--json", action="store_true")
+
+    p_cb = sub.add_parser("callback", help="Inspect or solve device parameters using the pack callback")
+    p_cb.add_argument("id", choices=sorted(pdks))
+    p_cb.add_argument("operation", choices=("info", "solve"))
+    p_cb.add_argument("--cell", required=True)
+    p_cb.add_argument("--set", dest="changes", action="append", default=[], metavar="KEY=VALUE")
+    p_cb.add_argument("--json", action="store_true")
+
+    p_chk = sub.add_parser("check", help="Validate manifest, hashes, and optional tool checks")
+    p_chk.add_argument("id", nargs="?", help="Pack identifier or local pack directory")
+    p_chk.add_argument("--tools", action="store_true", help="Run RNL, Laylark full build+replay, and KLayout DRC/LVS")
+    p_chk.add_argument("--hashes", action="store_true", help="Verify all files against SHA256SUMS")
+    p_chk.add_argument("--json", action="store_true")
+
+    p_pack = sub.add_parser("pack", help="Build a reproducible release .tar.gz + .sha256")
+    p_pack.add_argument("id", choices=sorted(pdks))
+    p_pack.add_argument("--out", type=Path, default=HERE / "dist", help="Output directory for tarball and checksum")
+    p_pack.add_argument("--upstream-dir", type=Path, default=None, help="Optional upstream open_pdks root to overlay")
+    p_pack.add_argument("--json", action="store_true")
+
+    p_hash = sub.add_parser("hashes", help="Compute or update SHA256SUMS for one or all packs")
+    p_hash.add_argument("id", nargs="?", help="Pack identifier or local pack directory")
+    p_hash.add_argument("--write", action="store_true", help="Write updated SHA256SUMS files")
+
+    p_init = sub.add_parser("init", help="Create a new placeholder pack under a parent directory")
+    p_init.add_argument("id")
+    p_init.add_argument("--kind", choices=("complete", "adapter", "synthetic"), required=True)
+    p_init.add_argument("--out", type=Path, default=HERE)
+    p_init.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+    if args.cmd == "init":
+        return cmd_init(args.id, args.kind, args.out, args.json)
+    if args.cmd in ("check", "hashes") and args.id and args.id not in pdks:
+        directory = Path(args.id).resolve()
+        if not (directory / "pdk.json").is_file():
+            parser.error("no pdk.json at requested directory")
+        args.id = directory.name
+        pdks = {args.id: directory}
+
+
+    if args.cmd == "list":
+        return cmd_list(pdks, args.json)
+    if args.cmd == "show":
+        return cmd_show(pdks, args.id)
+    if args.cmd == "callback":
+        return cmd_callback(pdks[args.id], args)
+    if args.cmd == "device":
+        return cmd_device(pdks, args.id, args.cell, args.json)
+    if args.cmd == "hashes":
+        return cmd_hashes(pdks, args.id, args.write)
+    if args.cmd == "pack":
+        return cmd_pack(pdks, args.id, args.out, args.upstream_dir, args.json)
+
+    # cmd == "check"
+    targets = [args.id] if args.id else sorted(pdks)
+    results = []
+    all_ok = True
+    for pdk_id in targets:
+        try:
+            res = check_pdk(pdks[pdk_id], run_tools=args.tools, verify_hashes=args.hashes)
+        except Exception as exc:
+            res = {"id": pdk_id, "ok": False, "errors": [str(exc)], "warnings": [], "checks": {}}
+        if not res["ok"]:
+            all_ok = False
+        results.append(res)
+
+    if args.json:
+        print(json.dumps({"schema": "plain-analog-pdk-check/1", "ok": all_ok, "results": results}, indent=2))
+    else:
+        for r in results:
+            status = "OK" if r["ok"] else "FAIL"
+            m = r.get("checks", {}).get("manifest", {})
+            print(
+                f"{r['id']:<12} {status}  "
+                f"symbols={m.get('symbols', '-')} layouts={m.get('layouts', '-')}"
+            )
+            for warn in r.get("warnings", []):
+                print(f"  WARN: {warn}", file=sys.stderr)
+            for err in r.get("errors", []):
+                print(f"  ERROR: {err}", file=sys.stderr)
+    return 0 if all_ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

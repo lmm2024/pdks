@@ -1,0 +1,53 @@
+{
+  "schema": "plain-analog-pdk-upstream/1",
+  "id": "gf180mcuD",
+  "description": "Upstream open_pdks gf180mcuD model and Magic tech trees excluded from Git history for uniform lean adapter packaging (~1.1 MB vs ~4.5 MB raw). Overlay locally or bundle into GitHub Releases with `python pdk.py pack gf180mcuD --out dist --upstream-dir <gf180mcuD_root>`.",
+  "provenance": {
+    "foundry": "GlobalFoundries",
+    "pdk_repo": "https://github.com/google/gf180mcu-pdk",
+    "open_pdks_repo": "https://github.com/RTimothyEdwards/open_pdks",
+    "open_pdks_version": "1.0.620",
+    "open_pdks_commit": "2fdf40d5736413bb321c31418462aefc17b919b8",
+    "gf180mcu_pdk_commit": "a897aa30369d3bcec87d9d50ce9b01f320f854ef",
+    "gf180mcu_fd_pr_commit": "ad8d90a375cc3d2d55e3d7b78f42e96964654e75",
+    "gf180mcu_fd_pv_commit": "0df548b2ba5a255b6a914b107d89bd7ed1063a39",
+    "license": "Apache-2.0"
+  },
+  "volare": {
+    "pdk_family": "gf180mcu",
+    "variant": "gf180mcuD",
+    "command": "volare enable --pdk gf180mcu <open_pdks_commit>"
+  },
+  "overlays": [
+    {
+      "target_path": "frontend/models",
+      "upstream_subpaths": [
+        "libs.tech/ngspice",
+        "libs.tech/xyce"
+      ],
+      "approx_size_mb": 3.1,
+      "entries": [
+        "frontend/models/libs.tech/ngspice/design.ngspice",
+        "frontend/models/libs.tech/ngspice/sm141064.ngspice",
+        "frontend/models/libs.tech/ngspice/sm141064_mim.ngspice",
+        "frontend/models/libs.tech/ngspice/smbb000149.ngspice",
+        "frontend/models/libs.tech/xyce/design.xyce",
+        "frontend/models/libs.tech/xyce/sm141064.xyce"
+      ],
+      "purpose": "ngspice and Xyce foundry SPICE models (MOS, resistors, MIM caps, BJTs)"
+    },
+    {
+      "target_path": "verification/shared",
+      "upstream_subpaths": [
+        "libs.tech/magic",
+        "libs.ref/gf180mcu_fd_pr/mag"
+      ],
+      "approx_size_mb": 0.23,
+      "entries": [
+        "verification/shared/magic/gf180mcuD.tech",
+        "verification/shared/magic/gf180mcuD-extract.tech"
+      ],
+      "purpose": "Magic DRC/LVS/PEX technology files and primitive .mag cells"
+    }
+  ]
+}

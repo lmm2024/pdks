@@ -1,0 +1,30 @@
+{
+  "schema": "laylark.eval_config",
+  "schema_version": "0.2",
+  "entry_root": "app",
+  "entry_file": "ota.lyk",
+  "entry_name": "main",
+  "roots": {
+    "app": {
+      "path": "app",
+      "mounts": {
+        "cmos": "api",
+        "binding": "binding",
+        "pdk": "native"
+      }
+    },
+    "api": {
+      "path": "api"
+    },
+    "binding": {
+      "path": "binding",
+      "mounts": {
+        "native": "native",
+        "cmos": "api"
+      }
+    },
+    "native": {
+      "path": "native"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+from __future__ import laylark_0_2
+
+load("@pdk/tech.lyk", "Tech")
+
+
+@cell(tech=Tech, name="demo")
+def demo() -> Structure:
+    place(box((0, 0), (2, 1)), layer=tech().metal, net="probe")
+    assert_connected("probe", expect=1, name="strip")
+
+
+@entry(tech=Tech, dbu=Tech.dbu, grid=Tech.grid)
+def main():
+    place(demo())

@@ -1,0 +1,65 @@
+from __future__ import laylark_0_2
+
+load("@pdk/tech.lyk", "Tech")
+
+SCHEMATIC = {"sch": {"path": "ota.spi", "format": "spice"}}
+
+
+@cell(tech=Tech, name="ota")
+def amplifier(sch: NetlistView) -> Structure:
+    t = tech()
+    # One M1 drop per terminal. A single V1 selects the M2 track.
+    nets = ("inp", "inn", "out", "vbias", "vdd", "vss", "tail", "x")
+    tracks = {net: 10 + i for i, net in enumerate(nets)}
+    for i, net in enumerate(nets):
+        y = tracks[net]
+        place(box((-5, y - 0.2), (32, y + 0.2)), layer=t.l_m2, net=net)
+        if i < 6:
+            pad = box((-5, y - 0.2), (-4, y + 0.2))
+            place(pin(net, layer=t.l_m2, shape=pad), render_pin=False)
+            place(text((-4.5, y), net), layer=t.l_m2)
+
+    specs = (
+        ("M1", 0, "x", "inp", "tail", "vss"),
+        ("M2", 5, "out", "inn", "tail", "vss"),
+        ("M5", 10, "tail", "vbias", "vss", "vss"),
+        ("M3", 17, "x", "x", "vdd", "vdd"),
+        ("M4", 22, "out", "x", "vdd", "vdd"),
+    )
+    place(box((15, -1), (31, 8)), layer=t.l_nw)
+    for tag, x, drain, gate, source, body in specs:
+        p = body == "vdd"
+        w = 6 if p else 3
+        unit = t.pch(w, 1.2) if p else t.nch(w, 1.2)
+        inst = place(unit, x=x, netmap={"G": gate, "D": drain, "S": source, "B": body})
+        device(tag, "pmos" if p else "nmos", region=inst.bbox(),
+               terminals={"d": drain, "g": gate, "s": source, "b": body},
+               params={"w": w, "l": 1.2}, netlist_dev=tag)
+        assert_param_match(tag, name="dimensions_" + tag, expect=2)
+        for key, net in (("D", drain), ("S", source), ("G", gate)):
+            b = inst.pins[key][0].shape
+            cx = round(b.center[0], t.grid)
+            y = tracks[net]
+            y0 = b.y0
+            if key == "G":
+                yc = w + 0.6
+                r = t.d["ct_w"] / 2
+                place(box((b.x0, w), (b.x1, w + 0.9)), layer=t.l_po)
+                place(box((cx - r, yc - r), (cx + r, yc + r)), layer=t.l_ct)
+                y0 = yc - 0.2
+            place(box((cx - 0.2, y0), (cx + 0.2, y + 0.2)), layer=t.l_m1)
+            place(t.via(0, 1, 1), x=cx, y=y)
+    for x, net in ((-3, "vss"), (29, "vdd")):
+        place(t.tap(net == "vdd"), x=x, y=2, netmap={"B": net})
+        y = tracks[net]
+        place(box((x - 0.2, 2), (x + 0.2, y + 0.2)), layer=t.l_m1)
+        place(t.via(0, 1, 1), x=x, y=y)
+    assert_count(sel.self_devices(), 5, name="five_mos")
+    for net in nets:
+        assert_connected(net, expect=1, name="track_" + net)
+    assert_isolated(expect=8, name="distinct_tracks")
+
+
+@entry(tech=Tech, dbu=Tech.dbu, grid=Tech.grid, netlists=SCHEMATIC)
+def main():
+    place(amplifier(netlist("sch").subckts["ota"]), subckt=netlist("sch").subckts["ota"])

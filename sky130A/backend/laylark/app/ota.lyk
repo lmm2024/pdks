@@ -1,0 +1,12 @@
+from __future__ import laylark_0_2
+
+load("@binding/impl.lyk", "Candidate")
+load("ota2.lyk", "OTA2")
+
+SCHEMATIC = {"sch": {"path": "ota.spi", "format": "spice"}}
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid, netlists=SCHEMATIC)
+def main():
+    sch = netlist("sch").subckts["ota"]
+    place(OTA2(circuit=sch), subckt=sch)

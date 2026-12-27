@@ -1,0 +1,50 @@
+{
+  "schema": "plain-analog-pdk-upstream/1",
+  "id": "sky130A",
+  "description": "Upstream open_pdks sky130A trees intentionally excluded from Git history to keep plain-analog/pdks lightweight (~1.3 MB vs ~63 MB raw). Overlay locally or bundle into GitHub Releases with `python pdk.py pack sky130A --out dist --upstream-dir <sky130A_root>`.",
+  "provenance": {
+    "foundry": "SkyWater Technology",
+    "pdk_repo": "https://github.com/google/skywater-pdk",
+    "open_pdks_repo": "https://github.com/RTimothyEdwards/open_pdks",
+    "open_pdks_version": "1.0.620",
+    "open_pdks_commit": "2fdf40d5736413bb321c31418462aefc17b919b8",
+    "sky130_fd_pr_commit": "29b55153fd9f4badef05a02667184b81789d1f61",
+    "xschem_sky130_commit": "2bfd7d654e12492d47986b78e68bb770e633b5da",
+    "klayout_sky130_commit": "4ea0975391feacbdac697bf07029d8908d292613",
+    "license": "Apache-2.0"
+  },
+  "volare": {
+    "pdk_family": "sky130",
+    "variant": "sky130A",
+    "command": "volare enable --pdk sky130 <open_pdks_commit>"
+  },
+  "overlays": [
+    {
+      "target_path": "frontend/models",
+      "upstream_subpaths": [
+        "libs.tech/ngspice",
+        "libs.tech/combined",
+        "libs.ref/sky130_fd_pr/spice"
+      ],
+      "approx_size_mb": 53.6,
+      "entries": [
+        "frontend/models/libs.tech/ngspice/sky130.lib.spice",
+        "frontend/models/libs.tech/combined/sky130.lib.spice"
+      ],
+      "purpose": "ngspice BSIM4 and passive device models (tt, ff, ss, fs, sf corners)"
+    },
+    {
+      "target_path": "verification/shared",
+      "upstream_subpaths": [
+        "libs.tech/magic",
+        "libs.ref/sky130_fd_pr/mag"
+      ],
+      "approx_size_mb": 8.6,
+      "entries": [
+        "verification/shared/magic/sky130A.tech",
+        "verification/shared/magic/sky130A-extract.tech"
+      ],
+      "purpose": "Magic DRC/LVS/PEX technology files and primitive .mag cells"
+    }
+  ]
+}

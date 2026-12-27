@@ -1,0 +1,15 @@
+@RNL(type="header") {
+  @VERSION("0.4");
+  @PACKAGE(name="pdk-starter", version="0.1");
+  @DEVICE(name="*", model="strip", terminals=["P", "N"], type="resistor");
+}
+@RNL {
+  $STARTER_strip = @DEFINE-SYMBOL {
+    %P = (-3, 0) @PIN(terminal="P", direction="left");
+    %N = (3, 0) @PIN(terminal="N", direction="right");
+    (0, 0) @RECTANGLE(width=4, height=2);
+    @LINE {(-3, 0) (-2, 0)};
+    @LINE {(2, 0) (3, 0)};
+  };
+  # @SELECT-INSTANCE(model="strip", recursive=true) => @SET-SYMBOL $STARTER_strip;
+}

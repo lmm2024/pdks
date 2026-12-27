@@ -1,0 +1,31 @@
+{
+  "node": "starter",
+  "package": "pdk-starter",
+  "version": "0.1",
+  "count": 1,
+  "cells": [
+    {
+      "cell": "strip",
+      "model": "strip",
+      "symbol": "STARTER_strip",
+      "terminals": [
+        "P",
+        "N"
+      ],
+      "pins": [
+        {
+          "name": "P",
+          "x": -3,
+          "y": 0,
+          "direction": "inout"
+        },
+        {
+          "name": "N",
+          "x": 3,
+          "y": 0,
+          "direction": "inout"
+        }
+      ]
+    }
+  ]
+}

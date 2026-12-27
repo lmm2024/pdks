@@ -1,0 +1,359 @@
+{
+  "id": "mock90",
+  "layers": {
+    "OD": [
+      1,
+      0
+    ],
+    "PO": [
+      2,
+      0
+    ],
+    "CT": [
+      3,
+      0
+    ],
+    "M1": [
+      10,
+      0
+    ],
+    "NW": [
+      5,
+      0
+    ],
+    "NP": [
+      6,
+      0
+    ],
+    "PP": [
+      7,
+      0
+    ],
+    "RES": [
+      20,
+      1
+    ],
+    "LVT": [
+      21,
+      1
+    ],
+    "HVT": [
+      22,
+      1
+    ],
+    "M2": [
+      12,
+      0
+    ],
+    "MOM": [
+      23,
+      1
+    ],
+    "V1": [
+      11,
+      0
+    ],
+    "M3": [
+      14,
+      0
+    ],
+    "V2": [
+      13,
+      0
+    ],
+    "M4": [
+      16,
+      0
+    ],
+    "V3": [
+      15,
+      0
+    ]
+  },
+  "vdd": 1.2,
+  "grid": 0.005,
+  "cuts": [
+    [
+      0.14,
+      0.16,
+      0.04,
+      0.04
+    ],
+    [
+      0.14,
+      0.16,
+      0.04,
+      0.04
+    ],
+    [
+      0.18,
+      0.2,
+      0.04,
+      0.05
+    ]
+  ],
+  "d": {
+    "po_w": 0.09,
+    "min_wf": 0.2,
+    "ct_w": 0.12,
+    "ct_s": 0.14,
+    "od_enc_ct": 0.04,
+    "po_enc_ct": 0.04,
+    "m1_enc_ct": 0.04,
+    "bar_w": 0.2,
+    "sd_end": 0.24,
+    "sd_mid": 0.28,
+    "ct_end_center": 0.1,
+    "po_ext_od": 0.15,
+    "np_enc_od": 0.1,
+    "pp_enc_od": 0.1,
+    "nw_enc_od": 0.22,
+    "imp_enc": 0.1,
+    "min_res_w": 0.2,
+    "res_w": 0.22,
+    "res_head": 0.28,
+    "res_ct_off": 0.18,
+    "mom_fw": 0.28,
+    "default_l": 0.09
+  },
+  "rules": {
+    "OD.W": [
+      "width",
+      "OD",
+      0.12
+    ],
+    "OD.S": [
+      "spacing",
+      "OD",
+      0.15
+    ],
+    "PO.W": [
+      "width",
+      "PO",
+      0.09
+    ],
+    "PO.S": [
+      "spacing",
+      "PO",
+      0.15
+    ],
+    "PO.EXT.OD": [
+      "extension",
+      "PO",
+      "OD",
+      0.15
+    ],
+    "OD.EXT.PO": [
+      "extension",
+      "OD",
+      "PO",
+      0.22
+    ],
+    "OD.S.PO": [
+      "spacing2",
+      "OD",
+      "PO",
+      0.05
+    ],
+    "CT.W": [
+      "exact_width",
+      "CT",
+      0.12
+    ],
+    "CT.S": [
+      "spacing",
+      "CT",
+      0.14
+    ],
+    "PO.S.CT": [
+      "spacing2",
+      "PO",
+      "CT",
+      0.08
+    ],
+    "M1.W": [
+      "width",
+      "M1",
+      0.12
+    ],
+    "M1.S": [
+      "spacing",
+      "M1",
+      0.12
+    ],
+    "NW.W": [
+      "width",
+      "NW",
+      0.6
+    ],
+    "NW.S": [
+      "spacing",
+      "NW",
+      0.6
+    ],
+    "NW.S.OD": [
+      "spacing2",
+      "NW",
+      "OD",
+      0.22
+    ],
+    "NP.W": [
+      "width",
+      "NP",
+      0.26
+    ],
+    "PP.W": [
+      "width",
+      "PP",
+      0.26
+    ],
+    "NP.DISJOINT.PP": [
+      "disjoint",
+      "NP",
+      "PP"
+    ],
+    "RES.W": [
+      "width",
+      "RES",
+      0.22
+    ],
+    "RES.S.CT": [
+      "spacing2",
+      "RES",
+      "CT",
+      0.12
+    ],
+    "M1.ENC.CT": [
+      "enclosure",
+      "M1",
+      "CT",
+      0.04
+    ],
+    "OD.ENC.CT": [
+      "enclosure",
+      "OD",
+      "CT",
+      0.04
+    ],
+    "PO.ENC.CT": [
+      "enclosure",
+      "PO",
+      "CT",
+      0.04
+    ],
+    "NW.ENC.OD": [
+      "enclosure",
+      "NW",
+      "OD",
+      0.22
+    ],
+    "NP.ENC.OD": [
+      "enclosure",
+      "NP",
+      "OD",
+      0.1
+    ],
+    "PP.ENC.OD": [
+      "enclosure",
+      "PP",
+      "OD",
+      0.1
+    ],
+    "M2.W": [
+      "width",
+      "M2",
+      0.14
+    ],
+    "M2.S": [
+      "spacing",
+      "M2",
+      0.14
+    ],
+    "V1.W": [
+      "exact_width",
+      "V1",
+      0.14
+    ],
+    "V1.S": [
+      "spacing",
+      "V1",
+      0.16
+    ],
+    "M1.ENC.V1": [
+      "enclosure",
+      "M1",
+      "V1",
+      0.04
+    ],
+    "M2.ENC.V1": [
+      "enclosure",
+      "M2",
+      "V1",
+      0.04
+    ],
+    "M3.W": [
+      "width",
+      "M3",
+      0.14
+    ],
+    "M3.S": [
+      "spacing",
+      "M3",
+      0.14
+    ],
+    "V2.W": [
+      "exact_width",
+      "V2",
+      0.14
+    ],
+    "V2.S": [
+      "spacing",
+      "V2",
+      0.16
+    ],
+    "M2.ENC.V2": [
+      "enclosure",
+      "M2",
+      "V2",
+      0.04
+    ],
+    "M3.ENC.V2": [
+      "enclosure",
+      "M3",
+      "V2",
+      0.04
+    ],
+    "M4.W": [
+      "width",
+      "M4",
+      0.28
+    ],
+    "M4.S": [
+      "spacing",
+      "M4",
+      0.28
+    ],
+    "V3.W": [
+      "exact_width",
+      "V3",
+      0.18
+    ],
+    "V3.S": [
+      "spacing",
+      "V3",
+      0.2
+    ],
+    "M3.ENC.V3": [
+      "enclosure",
+      "M3",
+      "V3",
+      0.04
+    ],
+    "M4.ENC.V3": [
+      "enclosure",
+      "M4",
+      "V3",
+      0.05
+    ]
+  }
+}

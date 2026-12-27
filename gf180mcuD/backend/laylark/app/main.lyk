@@ -1,0 +1,48 @@
+from __future__ import laylark_0_2
+
+load("@cmos/iface.lyk", "MetalStack", "PlanarMos")
+load("@binding/impl.lyk", "Candidate")
+
+
+@cell(tech=(PlanarMos, MetalStack), name="CORE_PAIR_{nf}")
+def pair(w: num, l: num, nf: int) -> Structure:
+    t = tech()
+    n = place(t.core_nmos(w, l, nf))
+    p = place(t.core_pmos(w, l, nf), y=10)
+    sd = 0
+    extras = 0
+    for inst in [n, p]:
+        if not t.mos_terms(inst, "g"):
+            fail("no gate terminal")
+        for role in ["s", "d"]:
+            access = t.mos_access(inst, role, t.l_m1)
+            if not access:
+                fail("missing M1 source or drain")
+            sd += len(access)
+        for role in ["g", "b"]:
+            extras += len(t.mos_access(inst, role, t.l_m1))
+        names = [k for role in ["g", "s", "d", "b"] for k in t.mos_terms(inst, role)]
+        if len(names) != len(inst.pins) or any([k not in names for k in inst.pins]):
+            fail("native MOS terminal omitted or mapped twice")
+    # The fixture uses the default contacted source and drain on every column.
+    if sd != 2 * (nf + 1):
+        fail("unexpected source/drain access count")
+    assert_count(sel.self_pins(layer=t.l_m1), sd + extras, name="m1_access")
+
+
+@cell(tech=MetalStack, name="VIA_STEPS")
+def steps() -> Structure:
+    t = tech()
+    metals = t.routing_layers()
+    for i in range(len(metals) - 1):
+        place(t.adjacent_via(metals[i], metals[i + 1]), x=5 * i)
+    for i in range(len(metals)):
+        count = 1 if i == 0 or i == len(metals) - 1 else 2
+        assert_count(sel.self(metals[i]), count, name="landing_" + str(i + 1))
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid)
+def main():
+    for nf in [1, 2, 3]:
+        place(pair(1, 0.5, nf))
+    place(steps())

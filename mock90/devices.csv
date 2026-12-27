@@ -1,0 +1,9 @@
+cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join
+nch,nch,MOCK90_nch,D G S B,spice,nch,nch,exact
+pch,pch,MOCK90_pch,D G S B,spice,pch,pch,exact
+nch_lvt,nch_lvt,MOCK90_nch_lvt,D G S B,spice,nch_lvt,nch_lvt,exact
+pch_lvt,pch_lvt,MOCK90_pch_lvt,D G S B,spice,pch_lvt,pch_lvt,exact
+nch_hvt,nch_hvt,MOCK90_nch_hvt,D G S B,spice,nch_hvt,nch_hvt,exact
+pch_hvt,pch_hvt,MOCK90_pch_hvt,D G S B,spice,pch_hvt,pch_hvt,exact
+rpoly,rpoly,MOCK90_rpoly,A B,spice,rpoly,rpoly,exact
+mom,mom,MOCK90_mom,A B,spice,mom,mom,exact

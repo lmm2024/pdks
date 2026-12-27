@@ -1,0 +1,54 @@
+# mock90 | 1P4M teaching CMOS
+
+**Placeholder only. Never use for tapeout.** Nominal supply 1.2 V. See
+[provenance](ORIGIN.md), [manifest](pdk.json), [device map](devices.csv)
+and [process data](process.json). This directory works without the generator.
+
+## Quick start
+
+Run from this directory. The output directory should be new.
+
+~~~sh
+python frontend/models/verify.py
+python frontend/callbacks/callback.py solve --cell nch --set w=2 --set nf=2
+rnl check frontend/symbols/example.sp
+rnl check backend/laylark/app/ota.spi
+laylark build --config backend/laylark/ota.json --out-dir ../mock90-ota --check --check-level full --fail-on violation,unchecked
+python verification/run_klayout.py drc --gds backend/samples/ota.gds --top ota --json
+python verification/run_klayout.py lvs --gds backend/samples/ota.gds --top ota --schematic backend/laylark/app/ota.spi --subckt ota --json
+python verification/run_klayout.py --self-test
+~~~
+
+Set NGSPICE_CLI to use another ngspice executable. The verifier uses a temporary
+directory for simulator logs. For one corner, run `ngspice -n -b smoke.cir` from
+a writable copy of frontend/models retaining the relative OTA include.
+The model library is `frontend/models/models.lib`, sections tt, ss, ff.
+Load only one pack's cards at once. SPICE lengths are in metres with suffixes.
+RNL package `pdk-mock90` version 0.1 uses the same model names. SPICE R/C primitives use positional pins. Bind their symbols explicitly
+with @SET-SYMBOL as in [rc.spi](backend/laylark/app/rc.spi). The OTA input
+order is `inp inn out vbias vdd vss`.
+
+## Layout and parameter mapping
+
+Mount backend/laylark/tech as a placeholder root with alias pdk as shown
+in [ota.json](backend/laylark/ota.json). Load `@pdk/tech.lyk` and bind
+`Tech`. The samples are main (device gallery), ota (five transistors with
+explicit substrate and well ties), and rc (a resistor and comb capacitor).
+Use the included viewer styles. Production mode deliberately rejects these roots.
+
+- nch, pch, nch_lvt, pch_lvt, nch_hvt and pch_hvt take total w, l in um
+  and integer nf. Width snaps first, then each finger snaps. Netlist one
+  finger's width with m=nf. NMOS and PMOS accept width per finger instead.
+  D/S accesses are on M1 and G on PO. B is a well or substrate access.
+  The caller must route multiple fingers. tap(well) provides a body tie.
+- rpoly(w, l) uses um and 100 ohm/square nominal. mom(l, m, botLayer, topLayer)
+  uses finger length in um, number of fingers and inclusive 1-based metals.
+  The geometric SPICE C card uses effective width (m-1) times layer count
+  in um and length l minus finger width in um, at 0.2 fF per square um.
+  MOM m is not SPICE multiplicity. The callback returns spice_um for both.
+- via(i, cols, rows) uses 0 for M1-M2, 1 for M2-M3 and 2 for M3-M4.
+  The callback bounds w/l at 10000 um and nf/m at 256 as teaching limits.
+  Large designs remain subject to tool budgets.
+
+[DRC scope](verification/drc/README.md) and [LVS scope](verification/lvs/README.md)
+describe the checked geometries. No PEX or silicon characterization is provided.

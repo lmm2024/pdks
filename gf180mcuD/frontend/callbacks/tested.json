@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "operation": "solve",
+  "provider": "gf180mcuD",
+  "engine": "Magic Tcl",
+  "status": "ok",
+  "result": {
+    "cell": "nfet_03v3",
+    "changes": [
+      [
+        "w",
+        "1"
+      ],
+      [
+        "nf",
+        "2"
+      ]
+    ],
+    "values": {
+      "w": "1",
+      "l": "0.280",
+      "m": "1",
+      "nf": "2",
+      "diffcov": "100",
+      "polycov": "100",
+      "guard": "1",
+      "glc": "1",
+      "grc": "1",
+      "gtc": "1",
+      "gbc": "1",
+      "tbcov": "100",
+      "rlcov": "100",
+      "topc": "1",
+      "botc": "1",
+      "poverlap": "0",
+      "doverlap": "1",
+      "lmin": "0.28",
+      "wmin": "0.22",
+      "class": "mosfet",
+      "full_metal": "1",
+      "viasrc": "0",
+      "viadrn": "0",
+      "viagate": "0",
+      "viagb": "0",
+      "viagr": "0",
+      "viagl": "0",
+      "viagt": "0",
+      "doports": "1",
+      "compatible": "nfet_03v3 nfet_05v0 nfet_06v0 nfet_06v0_nvt"
+    },
+    "warnings": []
+  }
+}

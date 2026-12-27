@@ -1,0 +1,324 @@
+{
+  "node": "mock40",
+  "package": "pdk-mock40",
+  "version": "0.1",
+  "count": 8,
+  "cells": [
+    {
+      "cell": "nch",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_nch",
+      "model": "nch",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "nmos",
+      "selectors": [
+        "nch"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "pch",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_pch",
+      "model": "pch",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "pmos",
+      "selectors": [
+        "pch"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "nch_lvt",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_nch_lvt",
+      "model": "nch_lvt",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "nmos",
+      "selectors": [
+        "nch_lvt"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "pch_lvt",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_pch_lvt",
+      "model": "pch_lvt",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "pmos",
+      "selectors": [
+        "pch_lvt"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "nch_hvt",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_nch_hvt",
+      "model": "nch_hvt",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "nmos",
+      "selectors": [
+        "nch_hvt"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "pch_hvt",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "symbol": "MOCK40_pch_hvt",
+      "model": "pch_hvt",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2,
+          "y": -3,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2,
+          "y": 0,
+          "direction": "input"
+        },
+        {
+          "name": "S",
+          "x": 2,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2,
+          "y": 0,
+          "direction": "inout"
+        }
+      ],
+      "family": "pmos",
+      "selectors": [
+        "pch_hvt"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "rpoly",
+      "terminals": [
+        "A",
+        "B"
+      ],
+      "symbol": "MOCK40_rpoly",
+      "model": "rpoly",
+      "pins": [
+        {
+          "name": "A",
+          "x": 0,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0,
+          "y": -3,
+          "direction": "inout"
+        }
+      ],
+      "family": "resistor",
+      "selectors": [
+        "rpoly"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    },
+    {
+      "cell": "mom",
+      "terminals": [
+        "A",
+        "B"
+      ],
+      "symbol": "MOCK40_mom",
+      "model": "mom",
+      "pins": [
+        {
+          "name": "A",
+          "x": 0,
+          "y": 3,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0,
+          "y": -3,
+          "direction": "inout"
+        }
+      ],
+      "family": "capacitor",
+      "selectors": [
+        "mom"
+      ],
+      "order": "spice",
+      "source": "synthetic"
+    }
+  ]
+}

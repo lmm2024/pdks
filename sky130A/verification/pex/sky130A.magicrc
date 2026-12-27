@@ -1,0 +1,42 @@
+puts stdout "Sourcing design .magicrc for technology sky130A ..."
+
+# Put grid on 0.005 pitch.  This is important, as some commands don't
+# rescale the grid automatically (such as lef read?).
+
+set scalefac [tech lambda]
+if {[lindex $scalefac 1] < 2} {
+    scalegrid 1 2
+}
+
+# drc off
+drc euclidean on
+# Change this to a fixed number for repeatable behavior with GDS writes
+# e.g., "random seed 12345"
+catch {random seed}
+
+# Turn off the scale option on ext2spice or else it conflicts with the
+# scale in the model files.
+ext2spice scale off
+
+# Experimental package location derived from this rcfile.
+set _base [file normalize [file join [file dirname [info script]] .. ..]]
+set PDKPATH $_base
+# loading technology
+tech load [file join $_base verification shared magic sky130A.tech]
+
+# halt on error
+if {[tech name] != "sky130A"} {quit -noprompt}
+
+# load device generator
+source [file join $_base frontend callbacks vendor magic sky130A.tcl]
+
+
+# set units to lambda grid 
+snap lambda
+
+# set sky130 standard power, ground, and substrate names
+set VDD VPWR
+set GND VGND
+set SUB VSUBS
+
+addpath [file join $_base verification shared mag sky130_fd_pr]

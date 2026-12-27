@@ -1,0 +1,153 @@
+from __future__ import laylark_0_2
+
+# Proposal for Laylark 0.2. All dimensions in um, nf counts physical fingers.
+
+
+@abstract
+class PlanarMos(BaseTech):
+    # Return the native Structure directly. Do not add a wrapper cell or
+    # re-render pins. Binding another class may change generated GDS names.
+    def core_nmos(self, w: num, l: num, nf: int=1) -> Structure:
+        ABSTRACT
+
+    def core_pmos(self, w: num, l: num, nf: int=1) -> Structure:
+        ABSTRACT
+
+    # Keys in obj.pins, not net names. Empty b means an external body obligation.
+    def mos_terms(self, obj: Structure | Placement, role: str) -> tuple:
+        ABSTRACT
+
+    def mos_access(self, obj: Structure | Placement, role: str, ly: Layer) -> tuple:
+        return tuple([p for key in self.mos_terms(obj, role) for p in obj.pins[key] if p.layer == ly and p.shape != None])
+
+
+@abstract
+class MetalStack(BaseTech):
+    dbu: num = ABSTRACT
+    grid: num = ABSTRACT
+    l_m1: Layer = ABSTRACT
+    l_m2: Layer = ABSTRACT
+    l_m3: Layer = ABSTRACT
+    l_mtop: Layer = ABSTRACT
+
+    # Ordered routing metals, excluding local interconnect, pads and RDL.
+    def routing_layers(self) -> tuple:
+        ABSTRACT
+
+    def adjacent_via(self, lower: Layer, upper: Layer) -> Structure:
+        ABSTRACT
+
+    def MetalStack(self):
+        layers = self.routing_layers()
+        if len(layers) < 3 or layers[:3] != (self.l_m1, self.l_m2, self.l_m3) or layers[-1] != self.l_mtop:
+            fail("inconsistent routing metal roles")
+        for i in range(len(layers)):
+            if layers[i] in layers[:i]:
+                fail("duplicate routing metal")
+        if self.dbu <= 0 or self.grid <= 0 or round(self.grid, self.dbu) != self.grid:
+            fail("invalid process grid")
+
+
+@abstract
+class ViaArray(MetalStack):
+    def via_array(self, lower: Layer, upper: Layer, cols: int, rows: int) -> Structure:
+        ABSTRACT
+
+    def adjacent_via(self, lower: Layer, upper: Layer) -> Structure:
+        return self.via_array(lower, upper, 1, 1)
+
+
+@abstract
+class MosStrip(PlanarMos, MetalStack):
+    @cell
+    def NMOS_STRIP(self, w: num, l: num, nf: int, gate: str="t") -> Structure:
+        ABSTRACT
+
+    @cell
+    def PMOS_STRIP(self, w: num, l: num, nf: int, gate: str="t") -> Structure:
+        ABSTRACT
+
+
+@abstract
+class MimCap(MetalStack):
+    l_mim_bot: Layer = ABSTRACT
+    l_mim_pin: Layer = ABSTRACT
+    mim_w_min: num = ABSTRACT
+
+    @cell
+    def MIM(self, w: num, h: num) -> Structure:
+        ABSTRACT
+
+
+@abstract
+class PolyRes(MetalStack):
+    pres_w_min: num = ABSTRACT
+    pres_widths: tuple = ABSTRACT
+
+    @cell
+    def PRES(self, w: num, l: num, n: int=1) -> Structure:
+        ABSTRACT
+
+
+@abstract
+class MetalRules(MetalStack):
+    def metal_rules(self, ly: Layer) -> dict:
+        ABSTRACT
+
+    def metal_space(self, ly: Layer, width: num=0, length: num=0) -> num:
+        ABSTRACT
+
+
+@abstract
+class M1Mos(PlanarMos, MetalStack):
+    def m1_nmos(self, w: num, l: num, nf: int=1, gate: str="t") -> Structure:
+        ABSTRACT
+
+    def m1_pmos(self, w: num, l: num, nf: int=1, gate: str="t") -> Structure:
+        ABSTRACT
+
+
+@abstract
+class IoMos(PlanarMos):
+    # Local family identifier, never an inferred voltage rating.
+    io_family: str = ABSTRACT
+
+    def io_nmos(self, w: num, l: num, nf: int=1) -> Structure:
+        ABSTRACT
+
+    def io_pmos(self, w: num, l: num, nf: int=1) -> Structure:
+        ABSTRACT
+
+
+@abstract
+class WellTap(MetalStack):
+    @cell
+    def PTAP(self, l: num) -> Structure:
+        ABSTRACT
+
+    @cell
+    def NTAP(self, l: num) -> Structure:
+        ABSTRACT
+
+
+@abstract
+class GuardRing(MetalStack):
+    @cell
+    def PRING(self, w: num, h: num) -> Structure:
+        ABSTRACT
+
+    @cell
+    def NRING(self, w: num, h: num) -> Structure:
+        ABSTRACT
+
+
+@abstract
+class JunctionDiode(MetalStack):
+    anode_key: str = ABSTRACT
+    cathode_key: str = ABSTRACT
+
+    def nplus_diode(self, w: num, l: num) -> Structure:
+        ABSTRACT
+
+    def pplus_diode(self, w: num, l: num) -> Structure:
+        ABSTRACT

@@ -1,0 +1,12 @@
+* Series resistor and MOM shunt, three exposed nets.
+* @RNL(type="header") { @VERSION("0.4"); @USE-PACKAGE(name="rnl-std-basic", version="0.4"); @USE-PACKAGE(name="pdk-mock90", version="0.1", path="../../../frontend/symbols/symbols.rnl"); }
+.subckt rc vin vout ref
+R1 vin vout rpoly w=1u l=4u
+C1 vout ref mom w=3u l=4u
+* @RNL {
+*   #R1 @SET-SYMBOL(terminals=["A","B"]) $MOCK90_rpoly;
+*   #C1 @SET-SYMBOL(terminals=["A","B"]) $MOCK90_mom;
+*   #R1 @PLACE(0, 6); #C1 @PLACE(0, -6);
+*   &vout @WIRE {#R1:2 #C1:1};
+* }
+.ends rc

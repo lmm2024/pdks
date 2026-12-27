@@ -1,0 +1,26 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Build, release, and verification outputs
+dist/
+build/
+out/
+runs/
+release/
+*.tar.gz
+*.sha256
+
+# Local upstream overlays (fetched outside Git history for large open PDKs)
+sky130A/frontend/models/
+sky130A/verification/shared/
+gf180mcuD/frontend/models/
+gf180mcuD/verification/shared/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

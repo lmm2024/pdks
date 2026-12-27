@@ -1,0 +1,29 @@
+from __future__ import laylark_0_2
+
+load("@binding/impl.lyk", "Candidate")
+load("@cmos/iface.lyk", "IoMos", "MetalStack")
+
+
+@cell(tech=(IoMos, MetalStack), name="IO_PAIR")
+def io_pair() -> Structure:
+    t = tech()
+    if not t.io_family:
+        fail("name the selected I/O family")
+    n = place(t.io_nmos(2, 1, 2))
+    p = place(t.io_pmos(2, 1, 2), y=12)
+    for inst in [n, p]:
+        if not t.mos_terms(inst, "g"):
+            fail("missing I/O gate")
+        for role in ["s", "d"]:
+            if not t.mos_access(inst, role, t.l_m1):
+                fail("missing I/O metal access")
+    count = 0
+    for inst in [n, p]:
+        for key in inst.pins:
+            count += len(inst.pins[key])
+    assert_count(sel.self_pins(), count, name="io_access")
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid)
+def main():
+    place(io_pair())

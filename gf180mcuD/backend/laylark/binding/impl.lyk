@@ -1,0 +1,8 @@
+from __future__ import laylark_0_2
+
+load("@native/gf180mcud.lyk", "Gf180McuD")
+load("@cmos/bridge.lyk", "OpenFive")
+
+
+class Candidate(Gf180McuD, OpenFive):
+    io_family = "05v0"

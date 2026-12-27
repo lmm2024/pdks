@@ -1,0 +1,91 @@
+{
+  "schema": "plain-analog-pdk/1",
+  "id": "starter",
+  "title": "starter pack",
+  "version": "0.1.0",
+  "license": "MIT",
+  "license_files": [
+    "LICENSE"
+  ],
+  "pack_kind": "complete",
+  "maturity": "placeholder",
+  "description": "Replace the example stack, units, device and paths. Record rights in ORIGIN.md. Planned capabilities are deliberately unimplemented. Not for tapeout.",
+  "process": {
+    "stack": "1M",
+    "dbu_nm": 1,
+    "grid_nm": 5
+  },
+  "symbols": {
+    "package": "pdk-starter",
+    "version": "0.1",
+    "count": 1,
+    "pins": 2
+  },
+  "layouts": {
+    "main": 1
+  },
+  "capabilities": {
+    "models": {
+      "status": "planned",
+      "tool": "Unassigned",
+      "entries": [
+        "frontend/models/README.md"
+      ],
+      "notes": "Add redistributable model libraries and a measured corner bench."
+    },
+    "callbacks": {
+      "status": "planned",
+      "tool": "Unassigned",
+      "entries": [
+        "frontend/callbacks/README.md"
+      ],
+      "notes": "Implement unit conversion, grid snapping and bounds."
+    },
+    "drc": {
+      "status": "planned",
+      "tool": "Unassigned",
+      "entries": [
+        "verification/drc/README.md"
+      ],
+      "notes": "Add a rule deck with a deliberate failing spacing fixture."
+    },
+    "lvs": {
+      "status": "planned",
+      "tool": "Unassigned",
+      "entries": [
+        "verification/lvs/README.md"
+      ],
+      "notes": "Compare an extracted circuit to an independent reference."
+    },
+    "pex": {
+      "status": "planned",
+      "tool": "Unassigned",
+      "entries": [
+        "verification/pex/README.md"
+      ],
+      "notes": "Record extraction corners and explicit limitations."
+    },
+    "symbols": {
+      "status": "partial",
+      "tool": "RNL 0.4",
+      "entries": [
+        "frontend/symbols/symbols.rnl",
+        "frontend/symbols/catalog.json",
+        "frontend/symbols/example.sp"
+      ],
+      "notes": "Replace the example strip and recalculate symbol and pin counts."
+    },
+    "layout": {
+      "status": "partial",
+      "tool": "Laylark 0.2",
+      "entries": [
+        "backend/laylark/main.json",
+        "backend/laylark/tech/tech.lyk",
+        "backend/styles/viewer.styles.json"
+      ],
+      "notes": "Replace the teaching strip. Register one full-check count per case.",
+      "laylark_root": "backend/laylark/tech",
+      "laylark_entry": "tech.lyk"
+    }
+  }
+}

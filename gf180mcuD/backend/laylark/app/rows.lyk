@@ -1,0 +1,47 @@
+from __future__ import laylark_0_2
+
+load("@binding/impl.lyk", "Candidate")
+load("@cmos/iface.lyk", "GuardRing", "M1Mos", "MetalRules", "MosStrip", "WellTap")
+
+
+@cell(tech=(M1Mos, MetalRules), name="CONTACTED")
+def contacted() -> Structure:
+    t = tech()
+    a = place(t.m1_nmos(2, 0.5, 2, gate="t"))
+    b = place(t.m1_pmos(2, 0.5, 2, gate="b"), y=10)
+    if not t.mos_access(a, "g", t.l_m1) or not t.mos_access(b, "g", t.l_m1):
+        fail("gate not on M1")
+    for ly in t.routing_layers():
+        r = t.metal_rules(ly)
+        if r["w"] <= 0 or r["area"] <= 0 or t.metal_space(ly, r["w"]) < r["s"]:
+            fail("invalid metal rule")
+    assert_count(sel.self_pins(name="g", layer=t.l_m1), 2, name="contacted_gates")
+
+
+@cell(tech=MosStrip, name="STRIPS")
+def strips() -> Structure:
+    t = tech()
+    for row in [place(t.NMOS_STRIP(2, 0.5, 2, "tb")), place(t.PMOS_STRIP(2, 0.5, 2, "bt"), y=10)]:
+        for key in ["sd0", "sd1", "sd2", "g0", "g1"]:
+            if row.pins[key][0].layer != t.l_m1:
+                fail("strip access must be on M1")
+        if row.anchors["f0"] == row.anchors["f1"]:
+            fail("finger centers must be distinct")
+    assert_count(sel.self_pins(layer=t.l_m1), 10, name="strip_access")
+
+
+@cell(tech=(WellTap, GuardRing), name="WELL_CONTACTS")
+def wells() -> Structure:
+    t = tech()
+    place(t.PTAP(3))
+    place(t.NTAP(3), y=5)
+    place(t.PRING(10, 10), x=10)
+    place(t.NRING(10, 10), x=30)
+    assert_count(sel.self_pins(name="b", layer=t.l_m1), 4, name="body_contacts")
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid)
+def main():
+    place(contacted())
+    place(strips())
+    place(wells())

@@ -1,0 +1,32 @@
+{
+  "format": "laylark-layer-styles/1",
+  "title": "starter metal",
+  "base": "dark",
+  "patterns": {
+    "solid": {
+      "bitmap": [
+        "*"
+      ]
+    }
+  },
+  "lines": {
+    "solid": {
+      "dash": "*"
+    }
+  },
+  "layers": [
+    {
+      "source": {
+        "ld": [
+          10,
+          0
+        ]
+      },
+      "name": "M1 drawing",
+      "pattern": "solid",
+      "line": "solid",
+      "width": 1,
+      "color": "#4488cc"
+    }
+  ]
+}

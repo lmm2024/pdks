@@ -1,0 +1,2608 @@
+{
+  "node": "gf180mcuD",
+  "package": "pdk-gf180mcud",
+  "version": "0.1",
+  "count": 73,
+  "cells": [
+    {
+      "cell": "cap_mim_1f0fF",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_mim_1f0fF.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_mim_1f0fF",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_mim_1f0fF",
+      "selectors": [
+        "cap_mim_1f0fF"
+      ]
+    },
+    {
+      "cell": "cap_mim_1f5fF",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_mim_1f5fF.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_mim_1f5fF",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_mim_1f5fF",
+      "selectors": [
+        "cap_mim_1f5fF"
+      ]
+    },
+    {
+      "cell": "cap_mim_2f0fF",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_mim_2f0fF.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_mim_2f0fF",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_mim_2f0fF",
+      "selectors": [
+        "cap_mim_2f0fF"
+      ]
+    },
+    {
+      "cell": "cap_mim_2p0fF",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_mim_2p0fF.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_mim_2f0fF",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_mim_2p0fF",
+      "selectors": [
+        "cap_mim_2p0fF"
+      ]
+    },
+    {
+      "cell": "cap_mim_analog",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_mim_analog.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_mim_2f0_m3m4_noshield",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_mim_analog",
+      "selectors": [
+        "cap_mim_analog",
+        "cap_mim_2f0_m3m4_noshield"
+      ]
+    },
+    {
+      "cell": "cap_nmos_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_nmos_03v3.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_nmos_03v3",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_nmos_03v3",
+      "selectors": [
+        "cap_nmos_03v3"
+      ]
+    },
+    {
+      "cell": "cap_nmos_03v3_b",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_nmos_03v3_b.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_nmos_03v3_b",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_nmos_03v3_b",
+      "selectors": [
+        "cap_nmos_03v3_b"
+      ]
+    },
+    {
+      "cell": "cap_nmos_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_nmos_06v0.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_nmos_06v0",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_nmos_06v0",
+      "selectors": [
+        "cap_nmos_06v0"
+      ]
+    },
+    {
+      "cell": "cap_nmos_06v0_b",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_nmos_06v0_b.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_nmos_06v0_b",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_nmos_06v0_b",
+      "selectors": [
+        "cap_nmos_06v0_b"
+      ]
+    },
+    {
+      "cell": "cap_pmos_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_pmos_03v3.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_pmos_03v3",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_pmos_03v3",
+      "selectors": [
+        "cap_pmos_03v3"
+      ]
+    },
+    {
+      "cell": "cap_pmos_03v3_b",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_pmos_03v3_b.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_pmos_03v3_b",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_pmos_03v3_b",
+      "selectors": [
+        "cap_pmos_03v3_b"
+      ]
+    },
+    {
+      "cell": "cap_pmos_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_pmos_06v0.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_pmos_06v0",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_pmos_06v0",
+      "selectors": [
+        "cap_pmos_06v0"
+      ]
+    },
+    {
+      "cell": "cap_pmos_06v0_b",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/cap_pmos_06v0_b.sym",
+      "terminals": [
+        "G",
+        "B"
+      ],
+      "model": "cap_pmos_06v0_b",
+      "family": "moscap",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "G",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_cap_pmos_06v0_b",
+      "selectors": [
+        "cap_pmos_06v0_b"
+      ]
+    },
+    {
+      "cell": "diode_dw2ps",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_dw2ps.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_dw2ps",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_dw2ps",
+      "selectors": [
+        "diode_dw2ps"
+      ]
+    },
+    {
+      "cell": "diode_nd2ps_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_nd2ps_03v3.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_nd2ps_03v3",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_nd2ps_03v3",
+      "selectors": [
+        "diode_nd2ps_03v3"
+      ]
+    },
+    {
+      "cell": "diode_nd2ps_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_nd2ps_06v0.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_nd2ps_06v0",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_nd2ps_06v0",
+      "selectors": [
+        "diode_nd2ps_06v0"
+      ]
+    },
+    {
+      "cell": "diode_nw2ps_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_nw2ps_03v3.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_nw2ps_03v3",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_nw2ps_03v3",
+      "selectors": [
+        "diode_nw2ps_03v3"
+      ]
+    },
+    {
+      "cell": "diode_nw2ps_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_nw2ps_06v0.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_nw2ps_06v0",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_nw2ps_06v0",
+      "selectors": [
+        "diode_nw2ps_06v0"
+      ]
+    },
+    {
+      "cell": "diode_pd2nw_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_pd2nw_03v3.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_pd2nw_03v3",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_pd2nw_03v3",
+      "selectors": [
+        "diode_pd2nw_03v3"
+      ]
+    },
+    {
+      "cell": "diode_pd2nw_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_pd2nw_06v0.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_pd2nw_06v0",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_pd2nw_06v0",
+      "selectors": [
+        "diode_pd2nw_06v0"
+      ]
+    },
+    {
+      "cell": "diode_pw2dw",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/diode_pw2dw.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "diode_pw2dw",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_diode_pw2dw",
+      "selectors": [
+        "diode_pw2dw"
+      ]
+    },
+    {
+      "cell": "nfet3_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_03v3.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_03v3",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_03v3",
+      "selectors": [
+        "nfet3_03v3"
+      ]
+    },
+    {
+      "cell": "nfet3_03v3_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_03v3_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_03v3_dss",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_03v3_dss",
+      "selectors": [
+        "nfet3_03v3_dss"
+      ]
+    },
+    {
+      "cell": "nfet3_05v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_05v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_05v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_05v0",
+      "selectors": [
+        "nfet3_05v0"
+      ]
+    },
+    {
+      "cell": "nfet3_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_06v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_06v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_06v0",
+      "selectors": [
+        "nfet3_06v0"
+      ]
+    },
+    {
+      "cell": "nfet3_06v0_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_06v0_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_06v0_dss",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_06v0_dss",
+      "selectors": [
+        "nfet3_06v0_dss"
+      ]
+    },
+    {
+      "cell": "nfet3_06v0_nvt",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_06v0_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_06v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_06v0_nvt",
+      "selectors": [
+        "nfet3_06v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet3_10v0_asym",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet3_10v0_asym.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "nfet_10v0_asym",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_nfet3_10v0_asym",
+      "selectors": [
+        "nfet3_10v0_asym"
+      ]
+    },
+    {
+      "cell": "nfet_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_03v3.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_03v3",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_03v3",
+      "selectors": [
+        "nfet_03v3"
+      ]
+    },
+    {
+      "cell": "nfet_03v3_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_03v3_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_03v3_dss",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_03v3_dss",
+      "selectors": [
+        "nfet_03v3_dss"
+      ]
+    },
+    {
+      "cell": "nfet_05v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_05v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_05v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_05v0",
+      "selectors": [
+        "nfet_05v0"
+      ]
+    },
+    {
+      "cell": "nfet_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_06v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_06v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_06v0",
+      "selectors": [
+        "nfet_06v0"
+      ]
+    },
+    {
+      "cell": "nfet_06v0_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_06v0_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_06v0_dss",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_06v0_dss",
+      "selectors": [
+        "nfet_06v0_dss"
+      ]
+    },
+    {
+      "cell": "nfet_06v0_nvt",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_06v0_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_06v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_06v0_nvt",
+      "selectors": [
+        "nfet_06v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet_10v0_asym",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nfet_10v0_asym.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "nfet_10v0_asym",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_nfet_10v0_asym",
+      "selectors": [
+        "nfet_10v0_asym"
+      ]
+    },
+    {
+      "cell": "nplus_u",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nplus_u.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "nplus_u",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_nplus_u",
+      "selectors": [
+        "nplus_u"
+      ]
+    },
+    {
+      "cell": "npn_00p54x02p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_00p54x02p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_00p54x02p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_00p54x02p00",
+      "selectors": [
+        "npn_00p54x02p00"
+      ]
+    },
+    {
+      "cell": "npn_00p54x04p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_00p54x04p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_00p54x04p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_00p54x04p00",
+      "selectors": [
+        "npn_00p54x04p00"
+      ]
+    },
+    {
+      "cell": "npn_00p54x08p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_00p54x08p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_00p54x08p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_00p54x08p00",
+      "selectors": [
+        "npn_00p54x08p00"
+      ]
+    },
+    {
+      "cell": "npn_00p54x16p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_00p54x16p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_00p54x16p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_00p54x16p00",
+      "selectors": [
+        "npn_00p54x16p00"
+      ]
+    },
+    {
+      "cell": "npn_05p00x05p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_05p00x05p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_05p00x05p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_05p00x05p00",
+      "selectors": [
+        "npn_05p00x05p00"
+      ]
+    },
+    {
+      "cell": "npn_10p00x10p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npn_10p00x10p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E",
+        "S"
+      ],
+      "model": "npn_10p00x10p00",
+      "family": "vertical_npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_npn_10p00x10p00",
+      "selectors": [
+        "npn_10p00x10p00"
+      ]
+    },
+    {
+      "cell": "npolyf_s",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npolyf_s.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "npolyf_s",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_npolyf_s",
+      "selectors": [
+        "npolyf_s"
+      ]
+    },
+    {
+      "cell": "npolyf_u",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/npolyf_u.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "npolyf_u",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_npolyf_u",
+      "selectors": [
+        "npolyf_u"
+      ]
+    },
+    {
+      "cell": "nwell",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/nwell.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "nwell",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_nwell",
+      "selectors": [
+        "nwell"
+      ]
+    },
+    {
+      "cell": "pfet3_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_03v3.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_03v3",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_03v3",
+      "selectors": [
+        "pfet3_03v3"
+      ]
+    },
+    {
+      "cell": "pfet3_03v3_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_03v3_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_03v3_dss",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_03v3_dss",
+      "selectors": [
+        "pfet3_03v3_dss"
+      ]
+    },
+    {
+      "cell": "pfet3_05v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_05v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_05v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_05v0",
+      "selectors": [
+        "pfet3_05v0"
+      ]
+    },
+    {
+      "cell": "pfet3_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_06v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_06v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_06v0",
+      "selectors": [
+        "pfet3_06v0"
+      ]
+    },
+    {
+      "cell": "pfet3_06v0_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_06v0_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_06v0_dss",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_06v0_dss",
+      "selectors": [
+        "pfet3_06v0_dss"
+      ]
+    },
+    {
+      "cell": "pfet3_10v0_asym",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet3_10v0_asym.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "pfet_10v0_asym",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "GF180MCUD_pfet3_10v0_asym",
+      "selectors": [
+        "pfet3_10v0_asym"
+      ]
+    },
+    {
+      "cell": "pfet_03v3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_03v3.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_03v3",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_03v3",
+      "selectors": [
+        "pfet_03v3"
+      ]
+    },
+    {
+      "cell": "pfet_03v3_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_03v3_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_03v3_dss",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_03v3_dss",
+      "selectors": [
+        "pfet_03v3_dss"
+      ]
+    },
+    {
+      "cell": "pfet_05v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_05v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_05v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_05v0",
+      "selectors": [
+        "pfet_05v0"
+      ]
+    },
+    {
+      "cell": "pfet_06v0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_06v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_06v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_06v0",
+      "selectors": [
+        "pfet_06v0"
+      ]
+    },
+    {
+      "cell": "pfet_06v0_dss",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_06v0_dss.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_06v0_dss",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_06v0_dss",
+      "selectors": [
+        "pfet_06v0_dss"
+      ]
+    },
+    {
+      "cell": "pfet_10v0_asym",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pfet_10v0_asym.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "pfet_10v0_asym",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "GF180MCUD_pfet_10v0_asym",
+      "selectors": [
+        "pfet_10v0_asym"
+      ]
+    },
+    {
+      "cell": "pnp_05p00x00p42",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pnp_05p00x00p42.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E"
+      ],
+      "model": "pnp_05p00x00p42",
+      "family": "vertical_pnp",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_pnp_05p00x00p42",
+      "selectors": [
+        "pnp_05p00x00p42"
+      ]
+    },
+    {
+      "cell": "pnp_05p00x05p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pnp_05p00x05p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E"
+      ],
+      "model": "pnp_05p00x05p00",
+      "family": "vertical_pnp",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_pnp_05p00x05p00",
+      "selectors": [
+        "pnp_05p00x05p00"
+      ]
+    },
+    {
+      "cell": "pnp_10p00x00p42",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pnp_10p00x00p42.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E"
+      ],
+      "model": "pnp_10p00x00p42",
+      "family": "vertical_pnp",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_pnp_10p00x00p42",
+      "selectors": [
+        "pnp_10p00x00p42"
+      ]
+    },
+    {
+      "cell": "pnp_10p00x10p00",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pnp_10p00x10p00.sym",
+      "terminals": [
+        "C",
+        "B",
+        "E"
+      ],
+      "model": "pnp_10p00x10p00",
+      "family": "vertical_pnp",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "C",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "E",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_pnp_10p00x10p00",
+      "selectors": [
+        "pnp_10p00x10p00"
+      ]
+    },
+    {
+      "cell": "pplus_u",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/pplus_u.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "pplus_u",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_pplus_u",
+      "selectors": [
+        "pplus_u"
+      ]
+    },
+    {
+      "cell": "ppolyf_s",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_s.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_s",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_s",
+      "selectors": [
+        "ppolyf_s"
+      ]
+    },
+    {
+      "cell": "ppolyf_u",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u",
+      "selectors": [
+        "ppolyf_u"
+      ]
+    },
+    {
+      "cell": "ppolyf_u_1k",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u_1k.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u_1k",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u_1k",
+      "selectors": [
+        "ppolyf_u_1k"
+      ]
+    },
+    {
+      "cell": "ppolyf_u_1k_6p0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u_1k_6p0.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u_1k_6p0",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u_1k_6p0",
+      "selectors": [
+        "ppolyf_u_1k_6p0"
+      ]
+    },
+    {
+      "cell": "ppolyf_u_2k",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u_2k.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u_2k",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u_2k",
+      "selectors": [
+        "ppolyf_u_2k"
+      ]
+    },
+    {
+      "cell": "ppolyf_u_2k_6p0",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u_2k_6p0.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u_2k_6p0",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u_2k_6p0",
+      "selectors": [
+        "ppolyf_u_2k_6p0"
+      ]
+    },
+    {
+      "cell": "ppolyf_u_3k",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/ppolyf_u_3k.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "ppolyf_u_3k",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_ppolyf_u_3k",
+      "selectors": [
+        "ppolyf_u_3k"
+      ]
+    },
+    {
+      "cell": "rm1",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/rm1.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "rm1",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_rm1",
+      "selectors": [
+        "rm1"
+      ]
+    },
+    {
+      "cell": "rm2",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/rm2.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "rm2",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_rm2",
+      "selectors": [
+        "rm2"
+      ]
+    },
+    {
+      "cell": "rm3",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/rm3.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "rm3",
+      "family": "res",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_rm3",
+      "selectors": [
+        "rm3"
+      ]
+    },
+    {
+      "cell": "sc_diode",
+      "source": "../callbacks/vendor/xschem/gf180mcu_fd_pr/sc_diode.sym",
+      "terminals": [
+        "p",
+        "m"
+      ],
+      "model": "sc_diode",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "p",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "m",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "GF180MCUD_sc_diode",
+      "selectors": [
+        "sc_diode"
+      ]
+    }
+  ]
+}

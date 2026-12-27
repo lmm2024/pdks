@@ -1,0 +1,38 @@
+from __future__ import laylark_0_2
+
+load("@binding/impl.lyk", "Candidate")
+load("@cmos/iface.lyk", "M1Mos")
+
+
+@cell(tech=M1Mos, name="M1_ACCESS")
+def contact_probe() -> Structure:
+    t = tech()
+    count = 0
+    for i in range(3):
+        gate = ("t", "b", "tb")[i]
+        n = place(t.m1_nmos(2, 0.5, 3, gate), x=20 * i)
+        p = place(t.m1_pmos(2, 0.5, 3, gate), x=20 * i, y=12)
+        for inst in [n, p]:
+            source = t.mos_access(inst, "s", t.l_m1)
+            mid = region(source[0].shape).bbox().center[1]
+            for role in ["s", "d", "g"]:
+                keys = t.mos_terms(inst, role)
+                if not keys:
+                    fail("missing terminal")
+                for key in keys:
+                    pins = [pin for pin in inst.pins[key] if pin.layer == t.l_m1 and pin.shape != None]
+                    if not pins:
+                        fail("missing M1 access")
+                    if role == "g":
+                        pads = [region(q.shape).bbox() for q in pins]
+                        if ("t" in gate) != any([b.y0 > mid for b in pads]):
+                            fail("top gate access mismatch")
+                        if ("b" in gate) != any([b.y1 < mid for b in pads]):
+                            fail("bottom gate access mismatch")
+                    count += len(pins)
+    assert_count(sel.self_pins(layer=t.l_m1), count, name="metal_access")
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid)
+def main():
+    place(contact_probe())

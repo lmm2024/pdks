@@ -1,0 +1,2952 @@
+{
+  "node": "sky130A",
+  "package": "pdk-sky130a",
+  "version": "0.1",
+  "count": 76,
+  "cells": [
+    {
+      "cell": "cap_mim_m3_1",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/cap_mim_m3_1.sym",
+      "terminals": [
+        "c0",
+        "c1"
+      ],
+      "model": "sky130_fd_pr__cap_mim_m3_1",
+      "family": "capacitor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_cap_mim_m3_1",
+      "selectors": [
+        "cap_mim_m3_1",
+        "sky130_fd_pr__cap_mim_m3_1"
+      ]
+    },
+    {
+      "cell": "cap_mim_m3_2",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/cap_mim_m3_2.sym",
+      "terminals": [
+        "c0",
+        "c1"
+      ],
+      "model": "sky130_fd_pr__cap_mim_m3_2",
+      "family": "capacitor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_cap_mim_m3_2",
+      "selectors": [
+        "cap_mim_m3_2",
+        "sky130_fd_pr__cap_mim_m3_2"
+      ]
+    },
+    {
+      "cell": "cap_var_hvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/cap_var_hvt.sym",
+      "terminals": [
+        "c0",
+        "c1",
+        "b"
+      ],
+      "model": "sky130_fd_pr__cap_var_hvt",
+      "family": "varactor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "b",
+          "x": -4.0,
+          "y": -2.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_cap_var_hvt",
+      "selectors": [
+        "cap_var_hvt",
+        "sky130_fd_pr__cap_var_hvt"
+      ]
+    },
+    {
+      "cell": "cap_var_lvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/cap_var_lvt.sym",
+      "terminals": [
+        "c0",
+        "c1",
+        "b"
+      ],
+      "model": "sky130_fd_pr__cap_var_lvt",
+      "family": "varactor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "b",
+          "x": -4.0,
+          "y": -2.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_cap_var_lvt",
+      "selectors": [
+        "cap_var_lvt",
+        "sky130_fd_pr__cap_var_lvt"
+      ]
+    },
+    {
+      "cell": "diode",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/diode.sym",
+      "terminals": [
+        "d0",
+        "d1"
+      ],
+      "model": "sky130_fd_pr__diode_pw2nd_05v5",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "d0",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "d1",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_diode",
+      "selectors": [
+        "diode"
+      ]
+    },
+    {
+      "cell": "lvsdiode",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/lvsdiode.sym",
+      "terminals": [
+        "d0",
+        "d1"
+      ],
+      "model": "sky130_fd_pr__diode_pw2nd_05v5",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "d0",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "d1",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_lvsdiode",
+      "selectors": [
+        "lvsdiode"
+      ]
+    },
+    {
+      "cell": "nfet3_01v8",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_01v8.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_01v8",
+      "selectors": [
+        "nfet3_01v8"
+      ]
+    },
+    {
+      "cell": "nfet3_01v8_lvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_01v8_lvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_01v8_lvt",
+      "selectors": [
+        "nfet3_01v8_lvt"
+      ]
+    },
+    {
+      "cell": "nfet3_03v3_nvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_03v3_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_03v3_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_03v3_nvt",
+      "selectors": [
+        "nfet3_03v3_nvt"
+      ]
+    },
+    {
+      "cell": "nfet3_05v0_nvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_05v0_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_05v0_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_05v0_nvt",
+      "selectors": [
+        "nfet3_05v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet3_20v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_20v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_20v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_20v0",
+      "selectors": [
+        "nfet3_20v0"
+      ]
+    },
+    {
+      "cell": "nfet3_g5v0d10v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_g5v0d10v5.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d10v5",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_g5v0d10v5",
+      "selectors": [
+        "nfet3_g5v0d10v5"
+      ]
+    },
+    {
+      "cell": "nfet3_g5v0d16v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet3_g5v0d16v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d16v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_nfet3_g5v0d16v0",
+      "selectors": [
+        "nfet3_g5v0d16v0"
+      ]
+    },
+    {
+      "cell": "nfet_01v8",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_01v8.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_01v8",
+      "selectors": [
+        "nfet_01v8",
+        "sky130_fd_pr__nfet_01v8"
+      ]
+    },
+    {
+      "cell": "nfet_01v8_esd",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_01v8_esd.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__esd_nfet_01v8",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_01v8_esd",
+      "selectors": [
+        "nfet_01v8_esd",
+        "sky130_fd_pr__esd_nfet_01v8"
+      ]
+    },
+    {
+      "cell": "nfet_01v8_lvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_01v8_lvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_01v8_lvt",
+      "selectors": [
+        "nfet_01v8_lvt",
+        "sky130_fd_pr__nfet_01v8_lvt"
+      ]
+    },
+    {
+      "cell": "nfet_01v8_lvt_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_01v8_lvt_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8_lvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_01v8_lvt_nf",
+      "selectors": [
+        "nfet_01v8_lvt_nf"
+      ]
+    },
+    {
+      "cell": "nfet_01v8_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_01v8_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_01v8",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_01v8_nf",
+      "selectors": [
+        "nfet_01v8_nf"
+      ]
+    },
+    {
+      "cell": "nfet_03v3_nvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_03v3_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_03v3_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_03v3_nvt",
+      "selectors": [
+        "nfet_03v3_nvt",
+        "sky130_fd_pr__nfet_03v3_nvt"
+      ]
+    },
+    {
+      "cell": "nfet_03v3_nvt_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_03v3_nvt_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_03v3_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_03v3_nvt_nf",
+      "selectors": [
+        "nfet_03v3_nvt_nf"
+      ]
+    },
+    {
+      "cell": "nfet_05v0_nvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_05v0_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_05v0_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_05v0_nvt",
+      "selectors": [
+        "nfet_05v0_nvt",
+        "sky130_fd_pr__nfet_05v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet_05v0_nvt_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_05v0_nvt_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_05v0_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_05v0_nvt_nf",
+      "selectors": [
+        "nfet_05v0_nvt_nf"
+      ]
+    },
+    {
+      "cell": "nfet_20v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_20v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_20v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_20v0",
+      "selectors": [
+        "nfet_20v0",
+        "sky130_fd_pr__nfet_20v0"
+      ]
+    },
+    {
+      "cell": "nfet_20v0_iso",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_20v0_iso.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B",
+        "sub"
+      ],
+      "model": "sky130_fd_pr__nfet_20v0_iso",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "sub",
+          "x": -1.0,
+          "y": -2.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_20v0_iso",
+      "selectors": [
+        "nfet_20v0_iso",
+        "sky130_fd_pr__nfet_20v0_iso"
+      ]
+    },
+    {
+      "cell": "nfet_20v0_nvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_20v0_nvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_20v0_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_20v0_nvt",
+      "selectors": [
+        "nfet_20v0_nvt",
+        "sky130_fd_pr__nfet_20v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet_20v0_zvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_20v0_zvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_20v0_zvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_20v0_zvt",
+      "selectors": [
+        "nfet_20v0_zvt",
+        "sky130_fd_pr__nfet_20v0_zvt"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d10v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d10v5.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d10v5",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d10v5",
+      "selectors": [
+        "nfet_g5v0d10v5",
+        "sky130_fd_pr__nfet_g5v0d10v5"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d10v5_esd",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d10v5_esd.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__esd_nfet_g5v0d10v5",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d10v5_esd",
+      "selectors": [
+        "nfet_g5v0d10v5_esd",
+        "sky130_fd_pr__esd_nfet_g5v0d10v5"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d10v5_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d10v5_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d10v5",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d10v5_nf",
+      "selectors": [
+        "nfet_g5v0d10v5_nf"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d10v5_nvt_esd",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d10v5_nvt_esd.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__esd_nfet_05v0_nvt",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d10v5_nvt_esd",
+      "selectors": [
+        "nfet_g5v0d10v5_nvt_esd",
+        "sky130_fd_pr__esd_nfet_05v0_nvt"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d16v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d16v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d16v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d16v0",
+      "selectors": [
+        "nfet_g5v0d16v0",
+        "sky130_fd_pr__nfet_g5v0d16v0"
+      ]
+    },
+    {
+      "cell": "nfet_g5v0d16v0_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/nfet_g5v0d16v0_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__nfet_g5v0d16v0",
+      "family": "nmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_nfet_g5v0d16v0_nf",
+      "selectors": [
+        "nfet_g5v0d16v0_nf"
+      ]
+    },
+    {
+      "cell": "npn_05v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/npn_05v5.sym",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "s"
+      ],
+      "model": "sky130_fd_pr__npn_05v5_w1p00l2p00",
+      "family": "npn",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "b",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "e",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "s",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_npn_05v5",
+      "selectors": [
+        "npn_05v5",
+        "sky130_fd_pr__npn_05v5_w1p00l2p00"
+      ]
+    },
+    {
+      "cell": "pfet3_01v8",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_01v8.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_01v8",
+      "selectors": [
+        "pfet3_01v8"
+      ]
+    },
+    {
+      "cell": "pfet3_01v8_hvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_01v8_hvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_hvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_01v8_hvt",
+      "selectors": [
+        "pfet3_01v8_hvt"
+      ]
+    },
+    {
+      "cell": "pfet3_01v8_lvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_01v8_lvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_01v8_lvt",
+      "selectors": [
+        "pfet3_01v8_lvt"
+      ]
+    },
+    {
+      "cell": "pfet3_20v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_20v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_20v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_20v0",
+      "selectors": [
+        "pfet3_20v0"
+      ]
+    },
+    {
+      "cell": "pfet3_g5v0d10v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_g5v0d10v5.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d10v5",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_g5v0d10v5",
+      "selectors": [
+        "pfet3_g5v0d10v5"
+      ]
+    },
+    {
+      "cell": "pfet3_g5v0d16v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet3_g5v0d16v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d16v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "implicit_body": true,
+      "symbol": "SKY130A_pfet3_g5v0d16v0",
+      "selectors": [
+        "pfet3_g5v0d16v0"
+      ]
+    },
+    {
+      "cell": "pfet_01v8",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8",
+      "selectors": [
+        "pfet_01v8",
+        "sky130_fd_pr__pfet_01v8"
+      ]
+    },
+    {
+      "cell": "pfet_01v8_hvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8_hvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_hvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8_hvt",
+      "selectors": [
+        "pfet_01v8_hvt",
+        "sky130_fd_pr__pfet_01v8_hvt"
+      ]
+    },
+    {
+      "cell": "pfet_01v8_hvt_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8_hvt_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_hvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8_hvt_nf",
+      "selectors": [
+        "pfet_01v8_hvt_nf"
+      ]
+    },
+    {
+      "cell": "pfet_01v8_lvt",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8_lvt.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8_lvt",
+      "selectors": [
+        "pfet_01v8_lvt",
+        "sky130_fd_pr__pfet_01v8_lvt"
+      ]
+    },
+    {
+      "cell": "pfet_01v8_lvt_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8_lvt_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8_lvt",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8_lvt_nf",
+      "selectors": [
+        "pfet_01v8_lvt_nf"
+      ]
+    },
+    {
+      "cell": "pfet_01v8_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_01v8_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_01v8",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_01v8_nf",
+      "selectors": [
+        "pfet_01v8_nf"
+      ]
+    },
+    {
+      "cell": "pfet_20v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_20v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_20v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_20v0",
+      "selectors": [
+        "pfet_20v0",
+        "sky130_fd_pr__pfet_20v0"
+      ]
+    },
+    {
+      "cell": "pfet_g5v0d10v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_g5v0d10v5.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d10v5",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_g5v0d10v5",
+      "selectors": [
+        "pfet_g5v0d10v5",
+        "sky130_fd_pr__pfet_g5v0d10v5"
+      ]
+    },
+    {
+      "cell": "pfet_g5v0d10v5_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_g5v0d10v5_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d10v5",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_g5v0d10v5_nf",
+      "selectors": [
+        "pfet_g5v0d10v5_nf"
+      ]
+    },
+    {
+      "cell": "pfet_g5v0d16v0",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_g5v0d16v0.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d16v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_g5v0d16v0",
+      "selectors": [
+        "pfet_g5v0d16v0",
+        "sky130_fd_pr__pfet_g5v0d16v0"
+      ]
+    },
+    {
+      "cell": "pfet_g5v0d16v0_nf",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pfet_g5v0d16v0_nf.sym",
+      "terminals": [
+        "D",
+        "G",
+        "S",
+        "B"
+      ],
+      "model": "sky130_fd_pr__pfet_g5v0d16v0",
+      "family": "pmos",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "D",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "G",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "S",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": 2.0,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_pfet_g5v0d16v0_nf",
+      "selectors": [
+        "pfet_g5v0d16v0_nf"
+      ]
+    },
+    {
+      "cell": "photodiode",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/photodiode.sym",
+      "terminals": [
+        "d0",
+        "d1"
+      ],
+      "model": "sky130_fd_pr__photodiode",
+      "family": "diode",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "d0",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "d1",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_photodiode",
+      "selectors": [
+        "photodiode",
+        "sky130_fd_pr__photodiode"
+      ]
+    },
+    {
+      "cell": "pnp_05v5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/pnp_05v5.sym",
+      "terminals": [
+        "collector",
+        "base",
+        "emitter"
+      ],
+      "model": "sky130_fd_pr__pnp_05v5_W3p40L3p40",
+      "family": "pnp",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "collector",
+          "x": 2.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "base",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "name": "emitter",
+          "x": 2.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_pnp_05v5",
+      "selectors": [
+        "pnp_05v5",
+        "sky130_fd_pr__pnp_05v5_W3p40L3p40"
+      ]
+    },
+    {
+      "cell": "res_generic_l1",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_l1.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_l1",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_l1",
+      "selectors": [
+        "res_generic_l1",
+        "sky130_fd_pr__res_generic_l1"
+      ]
+    },
+    {
+      "cell": "res_generic_m1",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_m1.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_m1",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_m1",
+      "selectors": [
+        "res_generic_m1",
+        "sky130_fd_pr__res_generic_m1"
+      ]
+    },
+    {
+      "cell": "res_generic_m2",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_m2.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_m2",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_m2",
+      "selectors": [
+        "res_generic_m2",
+        "sky130_fd_pr__res_generic_m2"
+      ]
+    },
+    {
+      "cell": "res_generic_m3",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_m3.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_m3",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_m3",
+      "selectors": [
+        "res_generic_m3",
+        "sky130_fd_pr__res_generic_m3"
+      ]
+    },
+    {
+      "cell": "res_generic_m4",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_m4.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_m4",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_m4",
+      "selectors": [
+        "res_generic_m4",
+        "sky130_fd_pr__res_generic_m4"
+      ]
+    },
+    {
+      "cell": "res_generic_m5",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_m5.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_m5",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_m5",
+      "selectors": [
+        "res_generic_m5",
+        "sky130_fd_pr__res_generic_m5"
+      ]
+    },
+    {
+      "cell": "res_generic_nd",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_nd.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_generic_nd",
+      "family": "n_diffusion_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_nd",
+      "selectors": [
+        "res_generic_nd",
+        "sky130_fd_pr__res_generic_nd"
+      ]
+    },
+    {
+      "cell": "res_generic_pd",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_pd.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_generic_pd",
+      "family": "p_diffusion_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_pd",
+      "selectors": [
+        "res_generic_pd",
+        "sky130_fd_pr__res_generic_pd"
+      ]
+    },
+    {
+      "cell": "res_generic_po",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_generic_po.sym",
+      "terminals": [
+        "M",
+        "P"
+      ],
+      "model": "sky130_fd_pr__res_generic_po",
+      "family": "poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_generic_po",
+      "selectors": [
+        "res_generic_po",
+        "sky130_fd_pr__res_generic_po"
+      ]
+    },
+    {
+      "cell": "res_high_po",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po",
+      "selectors": [
+        "res_high_po",
+        "sky130_fd_pr__res_high_po"
+      ]
+    },
+    {
+      "cell": "res_high_po_0p35",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po_0p35.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po_0p35",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po_0p35",
+      "selectors": [
+        "res_high_po_0p35",
+        "sky130_fd_pr__res_high_po_0p35"
+      ]
+    },
+    {
+      "cell": "res_high_po_0p69",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po_0p69.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po_0p69",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po_0p69",
+      "selectors": [
+        "res_high_po_0p69",
+        "sky130_fd_pr__res_high_po_0p69"
+      ]
+    },
+    {
+      "cell": "res_high_po_1p41",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po_1p41.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po_1p41",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po_1p41",
+      "selectors": [
+        "res_high_po_1p41",
+        "sky130_fd_pr__res_high_po_1p41"
+      ]
+    },
+    {
+      "cell": "res_high_po_2p85",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po_2p85.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po_2p85",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po_2p85",
+      "selectors": [
+        "res_high_po_2p85",
+        "sky130_fd_pr__res_high_po_2p85"
+      ]
+    },
+    {
+      "cell": "res_high_po_5p73",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_high_po_5p73.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_high_po_5p73",
+      "family": "high_precision_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_high_po_5p73",
+      "selectors": [
+        "res_high_po_5p73",
+        "sky130_fd_pr__res_high_po_5p73"
+      ]
+    },
+    {
+      "cell": "res_iso_pw",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_iso_pw.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_iso_pw",
+      "family": "pwell_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_iso_pw",
+      "selectors": [
+        "res_iso_pw",
+        "sky130_fd_pr__res_iso_pw"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po",
+      "family": "high_precision_p-_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po",
+      "selectors": [
+        "res_xhigh_po",
+        "sky130_fd_pr__res_xhigh_po"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po_0p35",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po_0p35.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po_0p35",
+      "family": "high_precision_p-_poly_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po_0p35",
+      "selectors": [
+        "res_xhigh_po_0p35",
+        "sky130_fd_pr__res_xhigh_po_0p35"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po_0p69",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po_0p69.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po_0p69",
+      "family": "high_precision_poly_p-_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po_0p69",
+      "selectors": [
+        "res_xhigh_po_0p69",
+        "sky130_fd_pr__res_xhigh_po_0p69"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po_1p41",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po_1p41.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po_1p41",
+      "family": "high_precision_poly_p-_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po_1p41",
+      "selectors": [
+        "res_xhigh_po_1p41",
+        "sky130_fd_pr__res_xhigh_po_1p41"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po_2p85",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po_2p85.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po_2p85",
+      "family": "high_precision_poly_p-_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po_2p85",
+      "selectors": [
+        "res_xhigh_po_2p85",
+        "sky130_fd_pr__res_xhigh_po_2p85"
+      ]
+    },
+    {
+      "cell": "res_xhigh_po_5p73",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/res_xhigh_po_5p73.sym",
+      "terminals": [
+        "M",
+        "P",
+        "B"
+      ],
+      "model": "sky130_fd_pr__res_xhigh_po_5p73",
+      "family": "high_precision_poly_p-_resistor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "M",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "P",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "B",
+          "x": -2.0,
+          "y": 0.0,
+          "direction": "inout"
+        }
+      ],
+      "symbol": "SKY130A_res_xhigh_po_5p73",
+      "selectors": [
+        "res_xhigh_po_5p73",
+        "sky130_fd_pr__res_xhigh_po_5p73"
+      ]
+    },
+    {
+      "cell": "vpp_cap",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/vpp_cap.sym",
+      "terminals": [
+        "c0",
+        "c1",
+        "b"
+      ],
+      "model": "sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5",
+      "family": "capacitor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "b",
+          "x": -2.0,
+          "y": -1.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_vpp_cap",
+      "selectors": [
+        "vpp_cap"
+      ]
+    },
+    {
+      "cell": "vpp_cap_shield",
+      "source": "../callbacks/vendor/xschem/sky130_fd_pr/vpp_cap_shield.sym",
+      "terminals": [
+        "c0",
+        "c1",
+        "b",
+        "t"
+      ],
+      "model": "sky130_fd_pr__cap_vpp_11p5x11p7_l1m1m2m3m4_shieldm5",
+      "family": "capacitor",
+      "order": "xschem-pinlist",
+      "pins": [
+        {
+          "name": "c0",
+          "x": 0.0,
+          "y": 3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "c1",
+          "x": 0.0,
+          "y": -3.0,
+          "direction": "inout"
+        },
+        {
+          "name": "b",
+          "x": -2.0,
+          "y": -1.0,
+          "direction": "in"
+        },
+        {
+          "name": "t",
+          "x": -2.0,
+          "y": 1.0,
+          "direction": "in"
+        }
+      ],
+      "symbol": "SKY130A_vpp_cap_shield",
+      "selectors": [
+        "vpp_cap_shield"
+      ]
+    }
+  ]
+}

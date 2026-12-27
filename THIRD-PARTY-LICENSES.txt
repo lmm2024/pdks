@@ -1,0 +1,38 @@
+PlainAnalog PDK Repository — Third-Party Licenses and Attribution
+=================================================================
+
+PlainAnalog scripts, schemas, examples, and original pack code use the MIT
+License (see LICENSE). The seven teaching packs mini, mock180, mock130,
+mock90, mock65, mock40 and mock28 adapt ted-team/openpdk under MIT.
+Upstream: https://github.com/ted-team/openpdk
+Revision: ae7bd2d86f2cc6803fd210ce6a4a7c18d21b459b
+Included materials: drawing equations, process dimensions, layer pairs,
+display packets and rule tables. See scripts/openpdk/LICENSE.openpdk
+and the LICENSE.openpdk and ORIGIN.md in each teaching pack.
+
+Open foundry PDK adapter packs in this repository incorporate or adapt files
+derived from upstream open-source PDK projects under their respective licenses:
+
+1. SkyWater SKY130 Open PDK (`sky130A/`)
+   - Upstream: https://github.com/google/skywater-pdk
+   - Build / packaging origin: open_pdks (https://github.com/RTimothyEdwards/open_pdks)
+   - License: Apache License 2.0 (see `sky130A/LICENSE-PDK-APACHE-2.0`)
+   - Note on KLayout MR DRC deck (`sky130A/verification/drc/klayout/sky130A_mr.drc`):
+     Distributed by its upstream authors under the GNU General Public License v3.0
+     (see `sky130A/LICENSE-GPL-3.0`).
+
+2. GlobalFoundries GF180MCU Open PDK (`gf180mcuD/`)
+   - Upstream: https://github.com/google/gf180mcu-pdk
+   - Build / packaging origin: open_pdks (https://github.com/RTimothyEdwards/open_pdks)
+   - License: Apache License 2.0 (see `gf180mcuD/LICENSE-PDK-APACHE-2.0`)
+
+3. Laylark Open-PDK Case Generators (`sky130A/backend/laylark/`, `gf180mcuD/backend/laylark/`)
+   - Adapted from Laylark 0.2 open-PDK reference layouts (see each pack's `ORIGIN.md`
+     for exact upstream commit hashes and attribution).
+
+4. Xschem Symbol Geometry (`sky130A/frontend/symbols/`, `gf180mcuD/frontend/symbols/`)
+   - Converted to RNL 0.4 from open_pdks / xschem_sky130 and gf180mcu_fd_pr
+     symbol libraries under Apache License 2.0.
+
+No proprietary or NDA-restricted foundry data is included in or referenced by
+this repository.

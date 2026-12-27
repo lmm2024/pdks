@@ -1,0 +1,40 @@
+puts stdout "Sourcing design .magicrc for technology gf180mcuD ..."
+
+# Put internal grid on 0.005 pitch.  This is important to match vendor file
+# input (as opposed to SCMOS-style layout.  The default lambda grid is 0.05um).
+
+set scalefac [tech lambda]
+if {[lindex $scalefac 1] < 10} {
+    scalegrid 1 10
+}
+
+# drc off
+drc euclidean on
+# Change this to a fixed number for repeatable behavior with GDS writes
+# e.g., "random seed 12345"
+catch {random seed}
+
+# Experimental package location derived from this rcfile.
+set _base [file normalize [file join [file dirname [info script]] .. ..]]
+set PDKPATH $_base
+# loading technology
+tech load [file join $_base verification shared magic gf180mcuD.tech]
+
+# halt on error
+if {[tech name] != "gf180mcuD"} {quit -noprompt}
+
+# load device generator
+source [file join $_base frontend callbacks vendor magic gf180mcuD.tcl]
+
+# load bind keys
+# source $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD-BindKeys
+
+# set units to lambda grid 
+snap lambda
+
+# set gf180mcu standard power, ground, and substrate names
+set VDD VDD
+set GND VSS
+set SUB VSUBS
+
+addpath [file join $_base verification shared mag gf180mcu_fd_pr]

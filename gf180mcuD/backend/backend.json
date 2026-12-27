@@ -1,0 +1,16 @@
+{
+  "stack": "5M",
+  "entries": 19,
+  "cases": {
+    "main": 8,
+    "io": 1,
+    "access": 1,
+    "rows": 3,
+    "passives": 2,
+    "ota": 25
+  },
+  "stacks": 0,
+  "ota_magic": [
+    "0"
+  ]
+}

@@ -1,0 +1,23 @@
+from __future__ import laylark_0_2
+
+load("@binding/impl.lyk", "Candidate")
+load("@cmos/iface.lyk", "MimCap", "PolyRes")
+
+
+@cell(tech=(MimCap, PolyRes), name="PASSIVE_PAIR")
+def passives() -> Structure:
+    t = tech()
+    cap = place(t.MIM(6, 6))
+    res = place(t.PRES(t.pres_w_min, 4, 3), x=30)
+    for k in ["top", "bot"]:
+        if cap.pins[k][0].layer != t.l_mim_pin:
+            fail("unexpected capacitor terminal layer")
+    for k in ["a", "b"]:
+        if res.pins[k][0].layer != t.l_m1:
+            fail("unexpected resistor terminal layer")
+    assert_count(sel.self_pins(layer=t.l_m1), 2, name="resistor_ends")
+
+
+@entry(tech=Candidate, dbu=Candidate.dbu, grid=Candidate.grid)
+def main():
+    place(passives())

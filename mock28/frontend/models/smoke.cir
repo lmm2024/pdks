@@ -1,0 +1,34 @@
+* Synthetic OTA with independent VT and passive test branches.
+.lib "models.lib" tt
+.include "../../backend/laylark/app/ota.spi"
+.param supply=0.9
+VDD vdd 0 {supply}
+VP ip 0 dc {0.68*supply} ac 1 pulse({0.68*supply} {0.681*supply} 2n 0.1n 0.1n 10n 20n)
+VN im 0 {0.68*supply}
+VB bias 0 {0.36*supply}
+XAMP ip im output bias vdd 0 ota
+CL output 0 100f
+* Physical rpoly W=1 L=4, four MOM fingers, 4 um overlap on one metal.
+R1 vdd rc rpoly w=1u l=4u
+C1 rc 0 mom w=3u l=4u
+RP rc 0 400
+MNL nl vdd 0   0   nch_lvt w=1u l=1u
+MNH nh vdd 0   0   nch_hvt w=1u l=1u
+MPL pl 0   vdd vdd pch_lvt w=2u l=1u
+MPH ph 0   vdd vdd pch_hvt w=2u l=1u
+RNL nl vdd 5k
+RNH nh vdd 5k
+RPL pl 0 5k
+RPH ph 0 5k
+.control
+op
+print v(output) v(rc) v(nl) v(nh) v(pl) v(ph) i(vdd)
+ac dec 10 1k 1g
+let gain = mag(v(output))
+meas ac gain_1k find gain at=1k
+tran 0.1n 40n
+meas tran peak max v(output)
+meas tran low min v(output)
+quit
+.endc
+.end

@@ -1,0 +1,56 @@
+from __future__ import laylark_0_2
+
+load("iface.lyk", "GuardRing", "IoMos", "M1Mos", "MetalRules", "MimCap", "MosStrip", "PlanarMos", "PolyRes", "WellTap")
+
+
+# Implementation helpers for the six existing libraries, not requirements
+# on other PDKs. Only use this mapping on the explicitly qualified MOS families.
+@abstract
+class NativeMos(PlanarMos):
+    _term_map: dict = ABSTRACT
+    _numbered: bool = False
+
+    def core_nmos(self, w: num, l: num, nf: int=1) -> Structure:
+        return self.NMOS(w=w, l=l, nf=nf)
+
+    def core_pmos(self, w: num, l: num, nf: int=1) -> Structure:
+        return self.PMOS(w=w, l=l, nf=nf)
+
+    def mos_terms(self, obj: Structure | Placement, role: str) -> tuple:
+        if role not in self._term_map:
+            fail("unknown core MOS terminal role")
+        raw = self._term_map[role]
+        if raw == None:
+            return ()
+        return tuple([k for k in obj.pins if k == raw or (self._numbered and k.startswith(raw + "_"))])
+
+
+@abstract
+class OpenFive(NativeMos, IoMos, MosStrip, M1Mos, MetalRules, WellTap, GuardRing, MimCap, PolyRes):
+    _term_map = {"g": "g", "s": "s", "d": "d", "b": None}
+
+    def io_nmos(self, w: num, l: num, nf: int=1) -> Structure:
+        return self.NMOS_HV(w=w, l=l, nf=nf)
+
+    def io_pmos(self, w: num, l: num, nf: int=1) -> Structure:
+        return self.PMOS_HV(w=w, l=l, nf=nf)
+
+    def m1_nmos(self, w: num, l: num, nf: int=1, gate: str="t") -> Structure:
+        if gate not in ("t", "b", "tb"):
+            fail("a metal gate contact is required")
+        return self.NMOS(w=w, l=l, nf=nf, gate=gate)
+
+    def m1_pmos(self, w: num, l: num, nf: int=1, gate: str="t") -> Structure:
+        if gate not in ("t", "b", "tb"):
+            fail("a metal gate contact is required")
+        return self.PMOS(w=w, l=l, nf=nf, gate=gate)
+
+    def routing_layers(self) -> tuple:
+        return (self.l_m1, self.l_m2, self.l_m3, self.l_m4, self.l_m5)
+
+    def adjacent_via(self, lower: Layer, upper: Layer) -> Structure:
+        metals = self.routing_layers()
+        for i in range(len(metals) - 1):
+            if lower == metals[i] and upper == metals[i + 1]:
+                return self.VIA(lower, upper)
+        fail("expected adjacent routing metals in ascending order")
