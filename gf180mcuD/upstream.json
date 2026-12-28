@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk-upstream/1",
   "id": "gf180mcuD",
-  "description": "Upstream open_pdks gf180mcuD model and Magic tech trees excluded from Git history for uniform lean adapter packaging (~1.1 MB vs ~4.5 MB raw). Overlay locally or bundle into GitHub Releases with `python pdk.py pack gf180mcuD --out dist --upstream-dir <gf180mcuD_root>`.",
+  "description": "Only device models require an upstream overlay. The selected standard cells are included.",
   "provenance": {
     "foundry": "GlobalFoundries",
     "pdk_repo": "https://github.com/google/gf180mcu-pdk",
@@ -35,19 +35,13 @@
         "frontend/models/libs.tech/xyce/sm141064.xyce"
       ],
       "purpose": "ngspice and Xyce foundry SPICE models (MOS, resistors, MIM caps, BJTs)"
-    },
-    {
-      "target_path": "verification/shared",
-      "upstream_subpaths": [
-        "libs.tech/magic",
-        "libs.ref/gf180mcu_fd_pr/mag"
-      ],
-      "approx_size_mb": 0.23,
-      "entries": [
-        "verification/shared/magic/gf180mcuD.tech",
-        "verification/shared/magic/gf180mcuD-extract.tech"
-      ],
-      "purpose": "Magic DRC/LVS/PEX technology files and primitive .mag cells"
     }
-  ]
+  ],
+  "stdcells": {
+    "repo": "https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0",
+    "revision": "43beb45e4d323a76239de436db2df6732e9a689b",
+    "license": "Apache-2.0",
+    "catalog": "stdcells/catalog.json",
+    "scope": "Selected masters. See the upstream repository for the full library."
+  }
 }

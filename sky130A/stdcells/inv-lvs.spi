@@ -1,0 +1,5 @@
+* Standalone INV_X1 LVS reference derived from the native CDL. See README.md.
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+M1 Y A VGND VNB sky130_fd_pr__nfet_01v8 w=0.65u l=0.15u
+M2 Y A VPWR VPB sky130_fd_pr__pfet_01v8_hvt w=1u l=0.15u
+.ends sky130_fd_sc_hd__inv_1

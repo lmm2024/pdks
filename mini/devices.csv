@@ -1,9 +1,0 @@
-cell,model,rnl_symbol,terminal_order,order_source,callback_key,laylark_method,join
-nch,nch,MINI_nch,D G S B,spice,nch,nch,exact
-pch,pch,MINI_pch,D G S B,spice,pch,pch,exact
-nch_lvt,nch_lvt,MINI_nch_lvt,D G S B,spice,nch_lvt,nch_lvt,exact
-pch_lvt,pch_lvt,MINI_pch_lvt,D G S B,spice,pch_lvt,pch_lvt,exact
-nch_hvt,nch_hvt,MINI_nch_hvt,D G S B,spice,nch_hvt,nch_hvt,exact
-pch_hvt,pch_hvt,MINI_pch_hvt,D G S B,spice,pch_hvt,pch_hvt,exact
-rpoly,rpoly,MINI_rpoly,A B,spice,rpoly,rpoly,exact
-mom,mom,MINI_mom,A B,spice,mom,mom,exact

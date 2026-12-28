@@ -24,7 +24,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install klayout
           sudo apt-get update
-          sudo apt-get install -y ngspice
+          sudo apt-get install -y ngspice python3-tk
 
       - name: Install RNL Core CLI (v0.7.0)
         run: |
@@ -46,15 +46,17 @@ jobs:
 
       - name: Check RNL symbols across all packs
         run: |
-          for pdk in mini mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
+          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
+            (cd "$pdk/stdcells" && rnl check symbols.rnl && rnl check example.sp)
             (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
           done
 
       - name: Exercise models, physical checks and independent archives
         run: |
-          for pdk in mini mock180 mock130 mock90 mock65 mock40 mock28; do
+          for pdk in mock180 mock130 mock90 mock65 mock40 mock28; do
             rnl check "$pdk/backend/laylark/app/ota.spi"
             rnl check "$pdk/backend/laylark/app/rc.spi"
+            python -B "$pdk/stdcells/test_logic.py"
             python -B "$pdk/frontend/models/verify.py"
             python -B "$pdk/verification/run_klayout.py" --self-test
             python -B pdk.py pack "$pdk" --out dist

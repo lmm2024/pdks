@@ -17,22 +17,28 @@
   - Derived from Laylark 0.2 open-PDK GF180MCU reference generators adapted to the
     5-metal `gf180mcuD` stack (`Gf180McuD`, `OpenCmos`, `Cmos5M`, 5T-OTA + MIM case,
     tap and passive fixtures).
-- **Magic Tcl Callbacks & Verification Decks** (`frontend/callbacks/`, `verification/`):
-  - Extracted from `open_pdks` `gf180mcuD` Magic Tcl device generators, Netgen LVS setup,
-    and KLayout GF180MCU DRC/LVS decks (`gf180mcu_fd_pv`). Relative paths are used in
-    `gf180mcuD.magicrc` so the pack has no hardcoded host paths.
+- **Parameter routines** use defaults, checks, recalc procedures and unit helpers
+  adapted from the pinned open_pdks distribution. The bundled Tcl subset
+  leaves out interactive drawing and runs in a display-free interpreter.
+- **KLayout runsets** come from this open process distribution. The portable
+  entry points keep the original Ruby checks and extraction intact. They
+  normalize Windows paths and obtain log memory usage from KLayout.
+- **Interconnect** uses [published nominal data and conversions](verification/pex/README.md).
+- **Standard cells** come from [the pinned library](https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0/tree/43beb45e4d323a76239de436db2df6732e9a689b)
+  under [Apache-2.0](stdcells/LICENSE). [Source hashes](stdcells/sources.json)
+  identify original GDS, CDL and LEF files. The importer converts MOS calls
+  to device subcircuits, normalizes dimensions, expands multiplicity and
+  represents a CDL short by 1 milliohm. Wrappers map pins and supply ties.
+  Portable Verilog, symbols and placement metadata are generated here.
 
 ## Licenses
 
 - GlobalFoundries GF180MCU PDK, `open_pdks`, `gf180mcu_fd_pr`, `gf180mcu_fd_pv`,
-  Netgen setup, and KLayout DRC/LVS decks: **Apache License 2.0** (full text in
+  and KLayout DRC/LVS decks: **Apache License 2.0** (full text in
   [`LICENSE-PDK-APACHE-2.0`](LICENSE-PDK-APACHE-2.0)).
 - PlainAnalog packaging scripts and manifests: **MIT License** (see repository root `LICENSE`).
 
-## Excluded Upstream Trees
+## External model overlay
 
-For consistent lean adapter packaging alongside `sky130A`, upstream foundry SPICE models
-(`frontend/models/`, ~3.1 MB) and Magic tech files (`verification/shared/`, ~0.23 MB) are
-excluded from Git and indexed in [`upstream.json`](upstream.json). Full bundled tarballs
-are assembled for GitHub Releases using
-`python pdk.py pack gf180mcuD --out dist --upstream-dir <local_gf180mcuD_dir>`.
+The upstream SPICE device model tree is excluded from Git.
+See [upstream.json](upstream.json) for model directories and the full cell library.

@@ -51,4 +51,11 @@ Use the included viewer styles. Production mode deliberately rejects these roots
   Large designs remain subject to tool budgets.
 
 [DRC scope](verification/drc/README.md) and [LVS scope](verification/lvs/README.md)
-describe the checked geometries. No PEX or silicon characterization is provided.
+describe the checked geometries. See the [nominal RC stack](verification/pex/README.md)
+and [21 standard cells](stdcells/README.md) for mixed-signal examples.
+
+~~~sh
+python stdcells/test_logic.py
+rnl check stdcells/example.sp
+pa-verify pex --pdk . --gds backend/samples/ota.gds --top ota --mode rc --out ../mock40-post.sp --json
+~~~

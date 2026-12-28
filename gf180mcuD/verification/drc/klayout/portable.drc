@@ -1,0 +1,4 @@
+# Use Ruby-style path separators so the upstream rule registry glob
+# finds all decks on Windows. Keep the upstream file and options intact.
+path = File.join(__dir__.tr(92.chr, '/'), 'gf180mcu.drc')
+instance_eval(File.read(path), path, 1)

@@ -3,11 +3,12 @@
   "id": "sky130A",
   "version": "0.1.0",
   "title": "SkyWater SKY130A (5M Open PDK Adapter Pack)",
-  "description": "PlainAnalog adapter pack for SkyWater 130 nm CMOS (sky130A, 5-metal stack with MIM and local interconnect): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, Magic/Netgen/KLayout verification decks, and upstream model manifest.",
+  "description": "PlainAnalog adapter pack for SkyWater 130 nm CMOS (sky130A, 5-metal stack with MIM and local interconnect): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, KLayout verification decks, and upstream model manifest.",
   "license": "Apache-2.0 (KLayout MR DRC deck: GPL-3.0-only)",
   "license_files": [
     "LICENSE-PDK-APACHE-2.0",
-    "LICENSE-GPL-3.0"
+    "LICENSE-GPL-3.0",
+    "stdcells/LICENSE"
   ],
   "pack_kind": "adapter",
   "process": {
@@ -48,16 +49,15 @@
       "notes": "Upstream open_pdks sky130A SPICE model tree (~53.6 MB) is excluded from Git history and declared in upstream.json. Overlay frontend/models/ from open_pdks or Volare (or download the bundled GitHub Release tarball) to simulate with ngspice."
     },
     "callbacks": {
-      "status": "partial",
-      "tool": "Magic Tcl / Python",
+      "status": "ready",
+      "tool": "Python 3.9+ / Tcl",
       "entries": [
         "frontend/callbacks/callback.py",
         "frontend/callbacks/tested.json",
-        "frontend/callbacks/vendor/magic_callback.py",
         "frontend/callbacks/vendor/checked-cells.json",
-        "frontend/callbacks/vendor/magic/sky130A.tcl"
+        "frontend/callbacks/vendor/parameters.tcl"
       ],
-      "notes": "Covers 60 open_pdks Magic Tcl defaults/check device generators (dimensions in um). Requires Magic with Tcl and the upstream Magic tech overlay (verification/shared/, see upstream.json)."
+      "notes": "60 open_pdks parameter callbacks via tkinter.Tcl(). No GUI or upstream overlay required."
     },
     "symbols": {
       "status": "ready",
@@ -91,34 +91,70 @@
       "laylark_entry": "native/sky130a.lyk"
     },
     "drc": {
-      "status": "partial",
-      "tool": "Magic / KLayout",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "strmrun",
+      "deck": "verification/drc/klayout/sky130A_mr.drc",
+      "vars": {
+        "input": "{input}",
+        "top_cell": "{top}",
+        "report": "{report}",
+        "feol": "true",
+        "beol": "true",
+        "offgrid": "true"
+      },
       "entries": [
-        "verification/drc/sky130A.magicrc",
         "verification/drc/klayout/sky130A_mr.drc",
         "verification/drc/klayout/sky130A.lydrc"
       ],
-      "notes": "Includes KLayout DRC decks (sky130A_mr.drc, sky130A.lydrc) and Magic rcfile. Magic DRC additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+      "notes": "Official Ruby rules. Top-level context and enabled options affect results."
     },
     "lvs": {
-      "status": "partial",
-      "tool": "Magic + Netgen / KLayout",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "strmrun",
+      "deck": "verification/lvs/klayout/sky130.lvs",
+      "vars": {
+        "input": "{input}",
+        "top_cell": "{top}",
+        "report": "{report}",
+        "schematic": "{schematic}",
+        "target_netlist": "{extracted}",
+        "run_mode": "deep",
+        "lvs_sub": "VSS"
+      },
       "entries": [
-        "verification/lvs/netgen/sky130A_setup.tcl",
-        "verification/lvs/klayout/sky130.lvs",
-        "verification/drc/sky130A.magicrc"
+        "verification/lvs/klayout/sky130.lvs"
       ],
-      "notes": "Includes Netgen setup and KLayout LVS deck. Magic extraction + Netgen LVS additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+      "notes": "Supply a matching top-level SPICE netlist with explicit device dimensions, bulk pins and compatible model names. See README.md."
     },
     "pex": {
-      "status": "external",
-      "tool": "Magic",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "pa-verify-pex",
       "entries": [
-        "verification/pex/sky130A.magicrc",
-        "verification/pex/plates.tcl",
-        "upstream.json"
+        "verification/pex/stack.json",
+        "verification/pex/README.md"
       ],
-      "notes": "Magic parasitic capacitance extraction rcfile and plate fixture included; requires upstream Magic extraction tech files in verification/shared/ (see upstream.json)."
+      "notes": "Nominal 2.5D interconnect estimate. See the stack notes for exclusions."
+    },
+    "stdcells": {
+      "status": "ready",
+      "tool": "Laylark 0.2 / RNL 0.4 / SPICE",
+      "cell_count": 21,
+      "entries": [
+        "stdcells/catalog.json",
+        "stdcells/README.md",
+        "stdcells/cells.sp",
+        "stdcells/cells.v",
+        "stdcells/symbols.rnl",
+        "stdcells/example.sp",
+        "stdcells/cells.lyk",
+        "stdcells/eval-config.json",
+        "stdcells/sources.json",
+        "stdcells/inv-lvs.spi"
+      ],
+      "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
     }
   },
   "upstream": "upstream.json",

@@ -35,6 +35,12 @@ class CallbackTests(unittest.TestCase):
                 sample = pdk.read_json(path / "frontend/callbacks/tested.json")["result"]
                 self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
                 cell = sample["cell"]
+                solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
+                self.assertEqual(solved["result"]["values"], sample["values"])
+                report = subprocess.check_output([sys.executable, "-B", "callback.py", "verify"],
+                                                 cwd=path / "frontend/callbacks")
+                self.assertEqual(json.loads(report)["result"]["defaults"],
+                                 {"sky130A": 60, "gf180mcuD": 53}[node])
             else:
                 cell = "nch"
             self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")

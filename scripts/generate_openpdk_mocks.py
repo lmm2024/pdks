@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "scripts/openpdk"
 sys.path.insert(0, str(ROOT))
 import pdk
+import generate_logic
+from interconnect import extra_views, synthetic
 
 NODES = pdk.read_json(SRC / "nodes.json")
 LAYERS = pdk.read_json(SRC / "layers.json")
@@ -102,7 +104,7 @@ def symbols(dest, name):
 
 
 def styles(name):
-    # All seven public display tables have identical drawing packets.
+    # All six public display tables have identical drawing packets.
     result = pdk.read_json(SRC/"display.json")
     result["title"] = name + " / 1P4M"
     return result
@@ -166,13 +168,12 @@ def generate(name, node):
     write(d/"ORIGIN.md", f"""# {name} provenance
 
 The public [OpenPDK snapshot](https://github.com/ted-team/openpdk/tree/{REV}/pdks/{name})
-and its MIT SDK supply the layer pairs, display packets, rule table, nominal supply (with the SDK
-default for mini), dimensions and device geometry. See LICENSE.openpdk.
+and its MIT SDK supply the layer pairs, display packets, rule table, nominal supply, dimensions and device geometry. See LICENSE.openpdk.
 The shared implementation ports the layout equations into Laylark and adds
 explicit body access, tap generation, routing and connectivity.
 
 PlainAnalog supplies independent synthetic BSIM3 curves, the R/C mapping,
-symbols, callbacks, examples and limited physical checks under LICENSE.
+standard cells, RC estimates, symbols, callbacks and limited physical checks under LICENSE.
 The ngspice parameters are teaching choices, not the upstream transistor cards.
 No measurements or manufacturing qualification are implied.
 """)
@@ -201,7 +202,9 @@ literal w/l, vertical single-finger MOS (four terminals), horizontal rpoly
 and regular rectangular MOM combs. See the rc example for the equivalent
 width and length of a comb. No general SPICE elaboration, parasitics,
 finger reduction or device matching by tolerance is provided.""")
-    write(d/"verification/pex/README.md", "# PEX\n\nNo extraction deck. Simulations use schematic models only.")
+    write(d/"verification/pex/README.md", source("pex.md"))
+    write(d/"verification/pex/stack.json", synthetic(process))
+    generate_logic.generate(name)
     def cap(tool, entries, notes, status="ready", **fields):
         return dict(status=status, tool=tool, entries=entries, notes=notes, **fields)
     caps = dict(
@@ -215,11 +218,13 @@ finger reduction or device matching by tolerance is provided.""")
             "backend/laylark/tech/tech.lyk","backend/laylark/tech/devices.lyk","backend/styles/viewer.styles.json"],
             "Four-metal placeholder. MOS width is total width. Development builds only.",
             laylark_root="backend/laylark/tech", laylark_entry="tech.lyk"),
-        drc=cap("KLayout Python",["verification/run_klayout.py","verification/drc/README.md","process.json"],
-                "Rectilinear teaching rules with vertical gate extensions. No signoff.", "partial"),
-        lvs=cap("KLayout Python",["verification/run_klayout.py","verification/lvs/README.md"],
-                "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.", "partial"),
-        pex=cap("None",["verification/pex/README.md"],"No calibrated parasitic extraction.", "none"))
+        drc=cap("pa-verify",["verification/run_klayout.py","verification/drc/README.md","process.json"],
+                "Rectilinear teaching rules with vertical gate extensions. No signoff.",
+                runner="python", script="verification/run_klayout.py"),
+        lvs=cap("pa-verify",["verification/run_klayout.py","verification/lvs/README.md"],
+                "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.",
+                runner="python", script="verification/run_klayout.py"),
+        **extra_views())
     drc = [dict(name=k, gds=f"backend/samples/{k}.gds", top_cell=v) for k,v in SAMPLES.items()]
     lvs = [dict(case, reference_netlist=f"backend/laylark/app/{case['name']}.spi",
                 reference_subckt=case["name"]) for case in drc[1:]]
@@ -227,7 +232,7 @@ finger reduction or device matching by tolerance is provided.""")
         title=f"{name} synthetic teaching CMOS",description="Placeholder only. Not for tapeout.",
         license="MIT",license_files=["LICENSE","LICENSE.openpdk"],pack_kind="complete",maturity="placeholder",
         process=dict(stack="1P4M",dbu_nm=1,grid_nm=round(1000*node["grid"]),nominal_vdd_v=node["vdd"],
-                     feature_size_nm=int(name[4:]) if name!="mini" else 180),
+                     feature_size_nm=int(name[4:])),
         symbols=syms, layouts=results, capabilities=caps,
         verification=dict(klayout_runner="verification/run_klayout.py",drc_cases=drc,lvs_cases=lvs)))
     write(d/"README.md", source("pack.md.in").replace("@ID@",name).replace("@VDD@",str(node["vdd"])))
@@ -237,7 +242,7 @@ finger reduction or device matching by tolerance is provided.""")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("names", nargs="*", help="node identifiers, default all seven")
+    parser.add_argument("names", nargs="*", help="node identifiers, default all six")
     args = parser.parse_args()
     for key in args.names or NODES:
         if key not in NODES:

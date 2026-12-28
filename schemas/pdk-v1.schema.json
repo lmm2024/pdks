@@ -165,9 +165,10 @@
         "callbacks": { "$ref": "#/$defs/capability" },
         "symbols": { "$ref": "#/$defs/capability" },
         "layout": { "$ref": "#/$defs/layout" },
-        "drc": { "$ref": "#/$defs/capability" },
-        "lvs": { "$ref": "#/$defs/capability" },
-        "pex": { "$ref": "#/$defs/capability" }
+        "drc": { "$ref": "#/$defs/verification" },
+        "lvs": { "$ref": "#/$defs/verification" },
+        "pex": { "$ref": "#/$defs/verification" },
+        "stdcells": { "$ref": "#/$defs/stdcells" }
       }
     },
     "upstream": {
@@ -199,6 +200,32 @@
         "laylark_root": ["laylark_entry"],
         "laylark_entry": ["laylark_root"]
       },
+      "unevaluatedProperties": false
+    },
+    "verification": {
+      "$ref": "#/$defs/fields",
+      "properties": {
+        "runner": { "enum": ["python", "strmrun", "pa-verify-pex"] },
+        "script": { "type": "string", "minLength": 1 },
+        "deck": { "type": "string", "minLength": 1 },
+        "vars": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["runner"], "properties": { "runner": { "const": "python" } } },
+          "then": { "required": ["script"] }
+        },
+        {
+          "if": { "required": ["runner"], "properties": { "runner": { "const": "strmrun" } } },
+          "then": { "required": ["deck", "vars"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "stdcells": {
+      "$ref": "#/$defs/fields",
+      "properties": { "cell_count": { "type": "integer", "minimum": 0 } },
+      "required": ["cell_count"],
       "unevaluatedProperties": false
     },
     "fields": {

@@ -17,24 +17,28 @@
   - Derived from Laylark 0.2 open-PDK SKY130 reference generators (`Sky130A`, `OpenCmos`,
     `Cmos5M`, 5T-OTA + MIM case, tap and passive fixtures), encoding open SKY130A
     layer numbers and public design rules.
-- **Magic Tcl Callbacks & Verification Decks** (`frontend/callbacks/`, `verification/`):
-  - Extracted from `open_pdks` `sky130A` Magic Tcl device generators, Netgen LVS setup,
-    and KLayout DRC/LVS rule decks. Relative paths are used in `sky130A.magicrc` so the
-    pack has no hardcoded host paths.
+- **Parameter routines** use defaults, checks, recalc procedures and unit helpers
+  adapted from the pinned open_pdks distribution. The bundled Tcl subset
+  leaves out interactive drawing and runs in a display-free interpreter.
+- **KLayout runsets** come from this open process distribution. The original MR and LVS decks are the entry points.
+- **Interconnect** uses [published nominal data and conversions](verification/pex/README.md).
+- **Standard cells** come from [the pinned library](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd/tree/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1)
+  under [Apache-2.0](stdcells/LICENSE). [Source hashes](stdcells/sources.json)
+  identify original GDS, CDL and LEF files. The importer converts MOS calls
+  to device subcircuits, normalizes dimensions, expands multiplicity and
+  represents a CDL short by 1 milliohm. Wrappers map pins and supply ties.
+  Portable Verilog, symbols and placement metadata are generated here.
 
 ## Licenses
 
-- SkyWater SKY130 PDK, `open_pdks`, `xschem_sky130`, Netgen setup, and KLayout LVS decks:
+- SkyWater SKY130 PDK, `open_pdks`, `xschem_sky130`, and KLayout LVS decks:
   **Apache License 2.0** (full text in [`LICENSE-PDK-APACHE-2.0`](LICENSE-PDK-APACHE-2.0)).
 - KLayout SKY130 MR DRC deck (`verification/drc/klayout/sky130A_mr.drc`):
   **GNU General Public License v3.0** as distributed by its upstream authors (full text in
   [`LICENSE-GPL-3.0`](LICENSE-GPL-3.0)).
 - PlainAnalog packaging scripts and manifests: **MIT License** (see repository root `LICENSE`).
 
-## Excluded Large Upstream Trees
+## External model overlay
 
-To keep the `plain-analog/pdks` Git history lean (~1.3 MB for this adapter pack vs ~63 MB
-full), raw upstream SPICE models (`frontend/models/`, ~53.6 MB) and Magic `.tech`/`.mag`
-primitives (`verification/shared/`, ~8.6 MB) are excluded from Git and indexed in
-[`upstream.json`](upstream.json). Full bundled tarballs are assembled for GitHub Releases
-using `python pdk.py pack sky130A --out dist --upstream-dir <local_sky130A_dir>`.
+The upstream SPICE device model tree is excluded from Git.
+See [upstream.json](upstream.json) for model directories and the full cell library.

@@ -1,0 +1,420 @@
+{
+  "schema": "plain-analog-stdcells/1",
+  "pdk_id": "mock40",
+  "package": "logic-mock40",
+  "cells": {
+    "INV_X1": {
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 3.08,
+      "height_um": 14.56,
+      "devices": 2,
+      "gds": "gds/INV_X1.gds",
+      "master": "INV_X1"
+    },
+    "INV_X2": {
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 3.08,
+      "height_um": 14.56,
+      "devices": 2,
+      "gds": "gds/INV_X2.gds",
+      "master": "INV_X2"
+    },
+    "INV_X4": {
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 3.08,
+      "height_um": 14.56,
+      "devices": 2,
+      "gds": "gds/INV_X4.gds",
+      "master": "INV_X4"
+    },
+    "BUF_X1": {
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 4.76,
+      "height_um": 14.56,
+      "devices": 4,
+      "gds": "gds/BUF_X1.gds",
+      "master": "BUF_X1"
+    },
+    "BUF_X2": {
+      "ports": [
+        "A",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 4.76,
+      "height_um": 14.56,
+      "devices": 4,
+      "gds": "gds/BUF_X2.gds",
+      "master": "BUF_X2"
+    },
+    "NAND2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 4.76,
+      "height_um": 14.56,
+      "devices": 4,
+      "gds": "gds/NAND2.gds",
+      "master": "NAND2"
+    },
+    "NAND3": {
+      "ports": [
+        "A",
+        "B",
+        "C",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 6.44,
+      "height_um": 14.56,
+      "devices": 6,
+      "gds": "gds/NAND3.gds",
+      "master": "NAND3"
+    },
+    "NOR2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 4.76,
+      "height_um": 14.56,
+      "devices": 4,
+      "gds": "gds/NOR2.gds",
+      "master": "NOR2"
+    },
+    "NOR3": {
+      "ports": [
+        "A",
+        "B",
+        "C",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 6.44,
+      "height_um": 14.56,
+      "devices": 6,
+      "gds": "gds/NOR3.gds",
+      "master": "NOR3"
+    },
+    "AND2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 6.44,
+      "height_um": 14.56,
+      "devices": 6,
+      "gds": "gds/AND2.gds",
+      "master": "AND2"
+    },
+    "OR2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 6.44,
+      "height_um": 14.56,
+      "devices": 6,
+      "gds": "gds/OR2.gds",
+      "master": "OR2"
+    },
+    "XOR2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 14.84,
+      "height_um": 14.56,
+      "devices": 16,
+      "gds": "gds/XOR2.gds",
+      "master": "XOR2"
+    },
+    "XNOR2": {
+      "ports": [
+        "A",
+        "B",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 16.52,
+      "height_um": 14.56,
+      "devices": 18,
+      "gds": "gds/XNOR2.gds",
+      "master": "XNOR2"
+    },
+    "MUX2": {
+      "ports": [
+        "A",
+        "B",
+        "S",
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "A",
+        "B",
+        "S"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 13.16,
+      "height_um": 14.56,
+      "devices": 14,
+      "gds": "gds/MUX2.gds",
+      "master": "MUX2"
+    },
+    "DFF": {
+      "ports": [
+        "D",
+        "CLK",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CLK"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 33.32,
+      "height_um": 14.56,
+      "devices": 38,
+      "gds": "gds/DFF.gds",
+      "master": "DFF"
+    },
+    "DFFR": {
+      "ports": [
+        "D",
+        "CLK",
+        "RESET_B",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "CLK",
+        "RESET_B"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 40.04,
+      "height_um": 14.56,
+      "devices": 46,
+      "gds": "gds/DFFR.gds",
+      "master": "DFFR"
+    },
+    "DLATCH": {
+      "ports": [
+        "D",
+        "GATE",
+        "Q",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [
+        "D",
+        "GATE"
+      ],
+      "outputs": [
+        "Q"
+      ],
+      "width_um": 16.52,
+      "height_um": 14.56,
+      "devices": 18,
+      "gds": "gds/DLATCH.gds",
+      "master": "DLATCH"
+    },
+    "TIEHI": {
+      "ports": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 3.08,
+      "height_um": 14.56,
+      "devices": 2,
+      "gds": "gds/TIEHI.gds",
+      "master": "TIEHI"
+    },
+    "TIELO": {
+      "ports": [
+        "Y",
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [
+        "Y"
+      ],
+      "width_um": 3.08,
+      "height_um": 14.56,
+      "devices": 2,
+      "gds": "gds/TIELO.gds",
+      "master": "TIELO"
+    },
+    "TAP": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 1.4,
+      "height_um": 14.56,
+      "devices": 0,
+      "gds": "gds/TAP.gds",
+      "master": "TAP"
+    },
+    "FILL": {
+      "ports": [
+        "VDD",
+        "VSS"
+      ],
+      "inputs": [],
+      "outputs": [],
+      "width_um": 1.4,
+      "height_um": 14.56,
+      "devices": 0,
+      "gds": "gds/FILL.gds",
+      "master": "FILL"
+    }
+  }
+}

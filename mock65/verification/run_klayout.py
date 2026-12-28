@@ -221,7 +221,7 @@ def schematic(path, subckt):
                 ports = t[2:]
             continue
         if t[0] == ".ends":
-            require(devices, "empty schematic")
+            require(devices or set(ports) == {"vdd", "vss"}, "empty electrical subcircuit")
             return ports, devices
         count = {"m":4, "r":2, "c":2}.get(t[0][0])
         require(count and len(t) >= count+4, "expected flat MOS/R/C and W,L")

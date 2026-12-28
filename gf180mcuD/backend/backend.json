@@ -9,8 +9,5 @@
     "passives": 2,
     "ota": 25
   },
-  "stacks": 0,
-  "ota_magic": [
-    "0"
-  ]
+  "stacks": 0
 }

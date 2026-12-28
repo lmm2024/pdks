@@ -1,0 +1,251 @@
+{
+  "schema": "plain-analog-pex-stack/1",
+  "pdk_id": "gf180mcuD",
+  "source": "foundry-published",
+  "dbu_um": 0.001,
+  "substrate_net": "VSS",
+  "layers": [
+    {
+      "name": "Poly2",
+      "gds": [
+        30,
+        0
+      ],
+      "r_sheet_ohm_sq": 7.3,
+      "c_area_fF_um2": 0.11067,
+      "c_fringe_fF_um": 0.050695,
+      "c_lateral_fF_um_at_min_s": 0.07060759,
+      "min_space_um": 0.24,
+      "max_coupling_dist_um": 8
+    },
+    {
+      "name": "Metal1",
+      "gds": [
+        34,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.09,
+      "c_area_fF_um2": 0.029304,
+      "c_fringe_fF_um": 0.040002,
+      "c_lateral_fF_um_at_min_s": 0.12839394,
+      "min_space_um": 0.23,
+      "max_coupling_dist_um": 8,
+      "label_gds": [
+        34,
+        10
+      ]
+    },
+    {
+      "name": "Metal2",
+      "gds": [
+        36,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.09,
+      "c_area_fF_um2": 0.015016,
+      "c_fringe_fF_um": 0.033938,
+      "c_lateral_fF_um_at_min_s": 0.11563131,
+      "min_space_um": 0.28,
+      "max_coupling_dist_um": 8,
+      "label_gds": [
+        36,
+        10
+      ]
+    },
+    {
+      "name": "Metal3",
+      "gds": [
+        42,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.09,
+      "c_area_fF_um2": 0.010094,
+      "c_fringe_fF_um": 0.030707,
+      "c_lateral_fF_um_at_min_s": 0.11646795,
+      "min_space_um": 0.28,
+      "max_coupling_dist_um": 8,
+      "label_gds": [
+        42,
+        10
+      ]
+    },
+    {
+      "name": "Metal4",
+      "gds": [
+        46,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.09,
+      "c_area_fF_um2": 0.007602,
+      "c_fringe_fF_um": 0.028614,
+      "c_lateral_fF_um_at_min_s": 0.11638491,
+      "min_space_um": 0.28,
+      "max_coupling_dist_um": 8,
+      "label_gds": [
+        46,
+        10
+      ]
+    },
+    {
+      "name": "Metal5",
+      "gds": [
+        81,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.04,
+      "c_area_fF_um2": 0.005798,
+      "c_fringe_fF_um": 0.030791,
+      "c_lateral_fF_um_at_min_s": 0.14037887,
+      "min_space_um": 0.46,
+      "max_coupling_dist_um": 8,
+      "label_gds": [
+        81,
+        10
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "name": "Contact_poly",
+      "gds": [
+        33,
+        0
+      ],
+      "lower": "Poly2",
+      "upper": "Metal1",
+      "r_via_ohm": 5.9
+    },
+    {
+      "name": "Via1",
+      "gds": [
+        35,
+        0
+      ],
+      "lower": "Metal1",
+      "upper": "Metal2",
+      "r_via_ohm": 4.5
+    },
+    {
+      "name": "Via2",
+      "gds": [
+        38,
+        0
+      ],
+      "lower": "Metal2",
+      "upper": "Metal3",
+      "r_via_ohm": 4.5
+    },
+    {
+      "name": "Via3",
+      "gds": [
+        40,
+        0
+      ],
+      "lower": "Metal3",
+      "upper": "Metal4",
+      "r_via_ohm": 4.5
+    },
+    {
+      "name": "Via4",
+      "gds": [
+        41,
+        0
+      ],
+      "lower": "Metal4",
+      "upper": "Metal5",
+      "r_via_ohm": 4.5
+    }
+  ],
+  "overlaps": [
+    {
+      "lower": "Poly2",
+      "upper": "Metal1",
+      "c_overlap_fF_um2": 0.051434
+    },
+    {
+      "lower": "Poly2",
+      "upper": "Metal2",
+      "c_overlap_fF_um2": 0.019263
+    },
+    {
+      "lower": "Metal1",
+      "upper": "Metal2",
+      "c_overlap_fF_um2": 0.059027
+    },
+    {
+      "lower": "Poly2",
+      "upper": "Metal3",
+      "c_overlap_fF_um2": 0.01185
+    },
+    {
+      "lower": "Metal1",
+      "upper": "Metal3",
+      "c_overlap_fF_um2": 0.020238
+    },
+    {
+      "lower": "Metal2",
+      "upper": "Metal3",
+      "c_overlap_fF_um2": 0.059027
+    },
+    {
+      "lower": "Poly2",
+      "upper": "Metal4",
+      "c_overlap_fF_um2": 0.008557
+    },
+    {
+      "lower": "Metal1",
+      "upper": "Metal4",
+      "c_overlap_fF_um2": 0.012212
+    },
+    {
+      "lower": "Metal2",
+      "upper": "Metal4",
+      "c_overlap_fF_um2": 0.020238
+    },
+    {
+      "lower": "Metal3",
+      "upper": "Metal4",
+      "c_overlap_fF_um2": 0.059027
+    },
+    {
+      "lower": "Poly2",
+      "upper": "Metal5",
+      "c_overlap_fF_um2": 0.006337
+    },
+    {
+      "lower": "Metal1",
+      "upper": "Metal5",
+      "c_overlap_fF_um2": 0.008142
+    },
+    {
+      "lower": "Metal2",
+      "upper": "Metal5",
+      "c_overlap_fF_um2": 0.011067
+    },
+    {
+      "lower": "Metal3",
+      "upper": "Metal5",
+      "c_overlap_fF_um2": 0.017276
+    },
+    {
+      "lower": "Metal4",
+      "upper": "Metal5",
+      "c_overlap_fF_um2": 0.039351
+    }
+  ],
+  "exclude_device_regions": [
+    {
+      "op": "and",
+      "layers": [
+        [
+          22,
+          0
+        ],
+        "Poly2"
+      ],
+      "apply_to": [
+        "Poly2"
+      ]
+    }
+  ]
+}

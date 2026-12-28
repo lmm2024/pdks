@@ -1,0 +1,250 @@
+{
+  "repo": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd",
+  "revision": "ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1",
+  "files": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "cdl/sky130_fd_sc_hd__and2_1.cdl": {
+      "path": "cells/and2/sky130_fd_sc_hd__and2_1.cdl",
+      "sha256": "51e6a3456fb7592f528d94b4f9d829239302df62ad554738de09ce6872bc363a"
+    },
+    "gds/sky130_fd_sc_hd__and2_1.gds": {
+      "path": "cells/and2/sky130_fd_sc_hd__and2_1.gds",
+      "sha256": "b2a64fe2166993041a7b5ee3c7723ef798e9e2c6bd127ae18fb3236d0611fe13"
+    },
+    "lef/sky130_fd_sc_hd__and2_1.lef": {
+      "path": "cells/and2/sky130_fd_sc_hd__and2_1.lef",
+      "sha256": "4f82ff0260110fd38c0b5b0647a363cfcb38b564935360b5b670a5079a909847"
+    },
+    "cdl/sky130_fd_sc_hd__buf_1.cdl": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_1.cdl",
+      "sha256": "7e36a1f1837be6f8bb6d6610435439a9b47c0c8c77dd0e73ca2e4ba529d79965"
+    },
+    "gds/sky130_fd_sc_hd__buf_1.gds": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_1.gds",
+      "sha256": "4df7281cfcd0736f786b33fd7056943d6e4ea094e6d062b900ae41552e2ba927"
+    },
+    "lef/sky130_fd_sc_hd__buf_1.lef": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_1.lef",
+      "sha256": "b1ec46a3a9c50de049cdc54a5ab9bf68119902e26719e17c2a827b1ba4574f00"
+    },
+    "cdl/sky130_fd_sc_hd__buf_2.cdl": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_2.cdl",
+      "sha256": "89621a6cab11f7edadef7b845b0ba2ca599b21df0b3f80eeb7c77f73b665dc75"
+    },
+    "gds/sky130_fd_sc_hd__buf_2.gds": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_2.gds",
+      "sha256": "1c2439dd0a7216c9ef818e67249ecde76731d68d9b79001b84b63b74ee1b05d6"
+    },
+    "lef/sky130_fd_sc_hd__buf_2.lef": {
+      "path": "cells/buf/sky130_fd_sc_hd__buf_2.lef",
+      "sha256": "d3c031f32a33fc7525aeb0346b29f0b3314a9fad75d2b316e20857a4ab9d95b8"
+    },
+    "cdl/sky130_fd_sc_hd__conb_1.cdl": {
+      "path": "cells/conb/sky130_fd_sc_hd__conb_1.cdl",
+      "sha256": "fc771347082fec3c3255b35d975cd88ccef87aa5a00e433bc45b3864f85df644"
+    },
+    "gds/sky130_fd_sc_hd__conb_1.gds": {
+      "path": "cells/conb/sky130_fd_sc_hd__conb_1.gds",
+      "sha256": "10101c0ecbdaa9ade3e7b46840d5135bc129b87afa086f73e8c3f37f0a290e95"
+    },
+    "lef/sky130_fd_sc_hd__conb_1.lef": {
+      "path": "cells/conb/sky130_fd_sc_hd__conb_1.lef",
+      "sha256": "23090525e5813532125b8707a990704106b0e1ac582ad271a11e0f34c2dc94c3"
+    },
+    "cdl/sky130_fd_sc_hd__dfrtp_1.cdl": {
+      "path": "cells/dfrtp/sky130_fd_sc_hd__dfrtp_1.cdl",
+      "sha256": "9a8da1ec566124c4e991830de70b970fa583eab55cd926e6f440074aa1249de0"
+    },
+    "gds/sky130_fd_sc_hd__dfrtp_1.gds": {
+      "path": "cells/dfrtp/sky130_fd_sc_hd__dfrtp_1.gds",
+      "sha256": "b4a6eb777d472a888bb7bfafff997379f47188f57f4655876b1a6f03791be741"
+    },
+    "lef/sky130_fd_sc_hd__dfrtp_1.lef": {
+      "path": "cells/dfrtp/sky130_fd_sc_hd__dfrtp_1.lef",
+      "sha256": "80cb1c9d58a6e86a586275f94971f95a900c3d3ddd5ab000387849f7ddc96eb5"
+    },
+    "cdl/sky130_fd_sc_hd__dfxtp_1.cdl": {
+      "path": "cells/dfxtp/sky130_fd_sc_hd__dfxtp_1.cdl",
+      "sha256": "16f6c7c676baa9df36011453e0de5368ce4e786f611fdd78104c56c4627cad2f"
+    },
+    "gds/sky130_fd_sc_hd__dfxtp_1.gds": {
+      "path": "cells/dfxtp/sky130_fd_sc_hd__dfxtp_1.gds",
+      "sha256": "2b0eaaeedd5b7b2c359942098aee0cef69387108e02e10bc09940680e4cc7ec3"
+    },
+    "lef/sky130_fd_sc_hd__dfxtp_1.lef": {
+      "path": "cells/dfxtp/sky130_fd_sc_hd__dfxtp_1.lef",
+      "sha256": "fc7b01be5e30691de4455f55cec6bb5cd7d954af0be4553198580b74c17db529"
+    },
+    "cdl/sky130_fd_sc_hd__dlxtp_1.cdl": {
+      "path": "cells/dlxtp/sky130_fd_sc_hd__dlxtp_1.cdl",
+      "sha256": "38a949c2ec5e4dc4118c4a1e0601b7a67223db4b1ae68a6f26de8960b3f0349b"
+    },
+    "gds/sky130_fd_sc_hd__dlxtp_1.gds": {
+      "path": "cells/dlxtp/sky130_fd_sc_hd__dlxtp_1.gds",
+      "sha256": "895aa5336bea95cc6fecc48291b71e9089b0d4f0231024f8d0038b7a5413b452"
+    },
+    "lef/sky130_fd_sc_hd__dlxtp_1.lef": {
+      "path": "cells/dlxtp/sky130_fd_sc_hd__dlxtp_1.lef",
+      "sha256": "44e16f7e65d0e4babcbbf82ecaec743dd5490c55f49f8bc87ad195557a71cf38"
+    },
+    "cdl/sky130_fd_sc_hd__fill_1.cdl": {
+      "path": "cells/fill/sky130_fd_sc_hd__fill_1.cdl",
+      "sha256": "2b343fb761fcca032e5b2bd739afed716898c1b3adb4d5a262b796bc5d6ad25c"
+    },
+    "gds/sky130_fd_sc_hd__fill_1.gds": {
+      "path": "cells/fill/sky130_fd_sc_hd__fill_1.gds",
+      "sha256": "9f718b6252a027fc769c2e4298c182e1c4ee3b160fefcd6acf7d947d5c6c3453"
+    },
+    "lef/sky130_fd_sc_hd__fill_1.lef": {
+      "path": "cells/fill/sky130_fd_sc_hd__fill_1.lef",
+      "sha256": "48bfefe5924f5ab5622fb59dd561e81447a9dfe85707da192e41ff5dcf8e5901"
+    },
+    "cdl/sky130_fd_sc_hd__inv_1.cdl": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_1.cdl",
+      "sha256": "bc28a91411253180800c07f4933bd656ee691fd284a5840c12a86366da299441"
+    },
+    "gds/sky130_fd_sc_hd__inv_1.gds": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_1.gds",
+      "sha256": "18a9cfa399957c7c7b5fc75175e03fc921d56ecc6b8de8fae34ba301bb7914c4"
+    },
+    "lef/sky130_fd_sc_hd__inv_1.lef": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_1.lef",
+      "sha256": "271694f8d1223b72fd14af21c5666b28649c39083d60e9525b208a7fa3cef5ea"
+    },
+    "cdl/sky130_fd_sc_hd__inv_2.cdl": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_2.cdl",
+      "sha256": "4d4ad8b85d284702689627832122620e224052965d189486a0bd38c04f4af91e"
+    },
+    "gds/sky130_fd_sc_hd__inv_2.gds": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_2.gds",
+      "sha256": "58e09b87dc824ce037411e5a17386b0f6ce56aa87b940b29922c559538833ac2"
+    },
+    "lef/sky130_fd_sc_hd__inv_2.lef": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_2.lef",
+      "sha256": "b4937523713766ee3900e24318a5e617763045507b7b83dd0d77701d8a10d1d4"
+    },
+    "cdl/sky130_fd_sc_hd__inv_4.cdl": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_4.cdl",
+      "sha256": "1b1020e963ff4a06d471be2bdee4814250d2355de3d73b6262314762380e6074"
+    },
+    "gds/sky130_fd_sc_hd__inv_4.gds": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_4.gds",
+      "sha256": "1e0fb091a3e4583297e7124d68542e4f29ee6d1f711e80dcb41fc1ed8465c0ce"
+    },
+    "lef/sky130_fd_sc_hd__inv_4.lef": {
+      "path": "cells/inv/sky130_fd_sc_hd__inv_4.lef",
+      "sha256": "36ad5230d6162fd746d188525c7b60161eb7c3b686e907edbbfb1d5e4b5fbaf2"
+    },
+    "cdl/sky130_fd_sc_hd__mux2_1.cdl": {
+      "path": "cells/mux2/sky130_fd_sc_hd__mux2_1.cdl",
+      "sha256": "227a36075f790b7b0b691aa161d63c0bb933cca7843e8063e39790c1ac166b13"
+    },
+    "gds/sky130_fd_sc_hd__mux2_1.gds": {
+      "path": "cells/mux2/sky130_fd_sc_hd__mux2_1.gds",
+      "sha256": "339f47325f296c37f6b6039a7c47859ce457abb44443925ca288ed2ff8624c1c"
+    },
+    "lef/sky130_fd_sc_hd__mux2_1.lef": {
+      "path": "cells/mux2/sky130_fd_sc_hd__mux2_1.lef",
+      "sha256": "a08ee90e9fbb1fcb1a99f06ac9f2697ef8d0db9f5d9a455884f34ff8c4375b64"
+    },
+    "cdl/sky130_fd_sc_hd__nand2_1.cdl": {
+      "path": "cells/nand2/sky130_fd_sc_hd__nand2_1.cdl",
+      "sha256": "e548fa0d678907d98c27c164542b30d9e0e4dbb86308c474c9e5e7b40f0e4a1c"
+    },
+    "gds/sky130_fd_sc_hd__nand2_1.gds": {
+      "path": "cells/nand2/sky130_fd_sc_hd__nand2_1.gds",
+      "sha256": "4e7fa6255df901f59151791d6e8ff4c421b63c1ea3822d6d5d25b48221782a3a"
+    },
+    "lef/sky130_fd_sc_hd__nand2_1.lef": {
+      "path": "cells/nand2/sky130_fd_sc_hd__nand2_1.lef",
+      "sha256": "f3b99f7946a7e667aa21041a989c0c7b46dfa25596f80b9cea56edfb60363e0e"
+    },
+    "cdl/sky130_fd_sc_hd__nand3_1.cdl": {
+      "path": "cells/nand3/sky130_fd_sc_hd__nand3_1.cdl",
+      "sha256": "f357367c627689925518c54777441e094187fd655ce2ae20b26912d768af1045"
+    },
+    "gds/sky130_fd_sc_hd__nand3_1.gds": {
+      "path": "cells/nand3/sky130_fd_sc_hd__nand3_1.gds",
+      "sha256": "676d2d6701b1c5a920c6d88209d339080475b6710b698fae6bb4ac8a8abed0cc"
+    },
+    "lef/sky130_fd_sc_hd__nand3_1.lef": {
+      "path": "cells/nand3/sky130_fd_sc_hd__nand3_1.lef",
+      "sha256": "bcd289619c361c578078bb386e99ba0c7036cfcccefca5726cec4f351d0c8d92"
+    },
+    "cdl/sky130_fd_sc_hd__nor2_1.cdl": {
+      "path": "cells/nor2/sky130_fd_sc_hd__nor2_1.cdl",
+      "sha256": "83d569b90872f212d6fc4aaee59c9588da1b7174aaacfcca99fe7d484741939f"
+    },
+    "gds/sky130_fd_sc_hd__nor2_1.gds": {
+      "path": "cells/nor2/sky130_fd_sc_hd__nor2_1.gds",
+      "sha256": "e2a0ac40a5dca6d94c0a7cfc604d0ad17487350d85cec3a97b5225fbf577c78f"
+    },
+    "lef/sky130_fd_sc_hd__nor2_1.lef": {
+      "path": "cells/nor2/sky130_fd_sc_hd__nor2_1.lef",
+      "sha256": "59469f3a3f60edc147d2d1f3df1b55d3e4b0cae63166dc16949be605ac9604c6"
+    },
+    "cdl/sky130_fd_sc_hd__nor3_1.cdl": {
+      "path": "cells/nor3/sky130_fd_sc_hd__nor3_1.cdl",
+      "sha256": "7dccc727589a28b48fb05ee0c08f4fbf21e2006e0fb350dd0e95abd92adcedb4"
+    },
+    "gds/sky130_fd_sc_hd__nor3_1.gds": {
+      "path": "cells/nor3/sky130_fd_sc_hd__nor3_1.gds",
+      "sha256": "acdb6c831d29447ca6b3443f3790af91043b191d76477f8224080d4dd5db05de"
+    },
+    "lef/sky130_fd_sc_hd__nor3_1.lef": {
+      "path": "cells/nor3/sky130_fd_sc_hd__nor3_1.lef",
+      "sha256": "68b1ce0bd12bbba0ec46525dbd8726c1923cc04d170f191fb1ed72ed5b769055"
+    },
+    "cdl/sky130_fd_sc_hd__or2_1.cdl": {
+      "path": "cells/or2/sky130_fd_sc_hd__or2_1.cdl",
+      "sha256": "c24b382d3e594058c91c619d9f8d2bf6bbeaf5d29c31382762bf176eea8914c1"
+    },
+    "gds/sky130_fd_sc_hd__or2_1.gds": {
+      "path": "cells/or2/sky130_fd_sc_hd__or2_1.gds",
+      "sha256": "78a97f1cae8fbea87dd0c0f26dea08f7050cec527f6fdd9b5924c91d46b962d3"
+    },
+    "lef/sky130_fd_sc_hd__or2_1.lef": {
+      "path": "cells/or2/sky130_fd_sc_hd__or2_1.lef",
+      "sha256": "ede0c9485909035555186ff0821e85794c85147aaaac10f15d881d8ac3cdc910"
+    },
+    "cdl/sky130_fd_sc_hd__tapvpwrvgnd_1.cdl": {
+      "path": "cells/tapvpwrvgnd/sky130_fd_sc_hd__tapvpwrvgnd_1.cdl",
+      "sha256": "c9da1410487db99d2284bdebc276ad8902f7ce46f011e65624cabd0679728034"
+    },
+    "gds/sky130_fd_sc_hd__tapvpwrvgnd_1.gds": {
+      "path": "cells/tapvpwrvgnd/sky130_fd_sc_hd__tapvpwrvgnd_1.gds",
+      "sha256": "642f8841345c7c09ec910fe7893ae803ab760606adfab65229e2aedb055005a5"
+    },
+    "lef/sky130_fd_sc_hd__tapvpwrvgnd_1.lef": {
+      "path": "cells/tapvpwrvgnd/sky130_fd_sc_hd__tapvpwrvgnd_1.lef",
+      "sha256": "6386798102b4aa328f024982a18331c45432970e1f2f77ba90b0eb306c1e17ad"
+    },
+    "cdl/sky130_fd_sc_hd__xnor2_1.cdl": {
+      "path": "cells/xnor2/sky130_fd_sc_hd__xnor2_1.cdl",
+      "sha256": "d1505dc2d949a7c81206dfbde6487b867f2c677ef85c87f5dd73b118f12be68b"
+    },
+    "gds/sky130_fd_sc_hd__xnor2_1.gds": {
+      "path": "cells/xnor2/sky130_fd_sc_hd__xnor2_1.gds",
+      "sha256": "525351dd689f25ef37b1af9a490ada28b1729cffd78768f8fad7062906539b8b"
+    },
+    "lef/sky130_fd_sc_hd__xnor2_1.lef": {
+      "path": "cells/xnor2/sky130_fd_sc_hd__xnor2_1.lef",
+      "sha256": "e96217a2feff03f1ced70e714101271735b00d3f5605069a1eae43bb0c29ac5b"
+    },
+    "cdl/sky130_fd_sc_hd__xor2_1.cdl": {
+      "path": "cells/xor2/sky130_fd_sc_hd__xor2_1.cdl",
+      "sha256": "c9af954c010abeff373926d9478c09396ecc3263f1e9ed522a217173c272dd93"
+    },
+    "gds/sky130_fd_sc_hd__xor2_1.gds": {
+      "path": "cells/xor2/sky130_fd_sc_hd__xor2_1.gds",
+      "sha256": "55121c19b85161197e406a0bd2139adcb36e26f355a8fc45a3c17323477395a9"
+    },
+    "lef/sky130_fd_sc_hd__xor2_1.lef": {
+      "path": "cells/xor2/sky130_fd_sc_hd__xor2_1.lef",
+      "sha256": "f5ba40b454992c3255b77052d3f819844ec4f1b12882c86a9ae5df03479a25dd"
+    }
+  }
+}

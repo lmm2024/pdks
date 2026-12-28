@@ -160,7 +160,7 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
 
     caps = info.get("capabilities")
     if isinstance(caps, dict):
-        for key in CAPABILITY_KEYS:
+        for key in CAPABILITY_KEYS + (("stdcells",) if "stdcells" in caps else ()):
             cap = caps.get(key)
             if not isinstance(cap, dict):
                 errors.append(f"capabilities.{key} missing")
@@ -183,6 +183,16 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
                         errors.append(f"capabilities.layout: {exc}")
             entries = cap.get("entries")
             if isinstance(entries, list):
+                if key in ("drc", "lvs") and "runner" in cap:
+                    field = {"python": "script", "strmrun": "deck"}.get(cap["runner"])
+                    check(bool(field) and cap.get(field) in entries,
+                          f"capabilities.{key}: declare the runner file in entries")
+                    if field == "deck":
+                        check(isinstance(cap.get("vars"), dict),
+                              f"capabilities.{key}: deck variables required")
+                if key == "stdcells":
+                    check(isinstance(cap.get("cell_count"), int) and cap["cell_count"] >= 0,
+                          "capabilities.stdcells: expected a nonnegative cell_count")
                 for entry in entries:
                     try:
                         _ensure_inside(pdk_dir, entry)
@@ -207,7 +217,7 @@ def _pack_files_for_hashes(pdk_dir: Path, pack_kind: str) -> list[Path]:
     skip_dirs = {"__pycache__"}
     if pack_kind == "adapter":
         # Upstream overlay folders are excluded from Git SHA256SUMS for adapter packs
-        skip_prefixes = {("frontend", "models"), ("verification", "shared")}
+        skip_prefixes = {("frontend", "models")}
     else:
         skip_prefixes = set()
 
@@ -338,6 +348,36 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
         "layouts": len(info["layouts"]),
     }
 
+    caps = info["capabilities"]
+    try:
+        if caps["pex"].get("runner") == "pa-verify-pex":
+            stack = read_json(_ensure_inside(pdk_dir, "verification/pex/stack.json"))
+            if stack["schema"] != "plain-analog-pex-stack/1" or stack["pdk_id"] != info["id"]:
+                raise ValueError("PEX stack version or pack mismatch")
+            layers = {row["name"] for row in stack["layers"]}
+            if not layers or len(layers) != len(stack["layers"]):
+                raise ValueError("empty or duplicated RC layer")
+            for row in stack["vias"] + stack["overlaps"]:
+                if not {row["lower"], row["upper"]} <= layers:
+                    raise ValueError("unknown RC conductor")
+            result["checks"]["pex_stack"] = {"ok": True, "layers": len(layers), "vias": len(stack["vias"])}
+        if "stdcells/catalog.json" in caps.get("stdcells", {}).get("entries", []):
+            logic = pdk_dir / "stdcells"
+            catalog = read_json(logic / "catalog.json")
+            count = len(catalog["cells"])
+            if catalog["pdk_id"] != info["id"] or count != caps["stdcells"]["cell_count"]:
+                raise ValueError("standard-cell catalog mismatch")
+            for item in catalog["cells"].values():
+                _ensure_inside(logic, item["gds"])
+                for view in ("cdl", "lef"):
+                    if view in item:
+                        _ensure_inside(logic, item[view])
+            result["checks"]["stdcells"] = {"ok": True, "cells": count}
+    except (KeyError, TypeError, RuntimeError, ValueError, OSError) as exc:
+        result["ok"] = False
+        result["errors"].append(f"invalid pack data: {exc}")
+        return result
+
     # Verify SHA256SUMS
     if verify_hashes:
         sums_path = pdk_dir / "SHA256SUMS"
@@ -404,6 +444,13 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
                 if json.loads(run_cmd(argv, cb).stdout)["status"] != "ok":
                     raise RuntimeError(f"callback failed: {entry['cell']}")
             result["checks"]["callbacks"] = {"ok": True, "cells": len(cells)}
+
+        if "frontend/callbacks/vendor/parameters.tcl" in info["capabilities"]["callbacks"]["entries"]:
+            cb = pdk_dir / "frontend/callbacks"
+            report = json.loads(run_cmd([sys.executable, "-B", "callback.py", "verify"], cb).stdout)
+            if report["status"] != "ok":
+                raise RuntimeError("native parameter verification failed")
+            result["checks"]["callbacks"] = {"ok": True, **report["result"]}
 
         # 2. Laylark checks
         laylark_bin = resolve_tool("laylark", "LAYLARK_CLI")

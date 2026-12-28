@@ -41,7 +41,7 @@ as editable instructions.
 ## 2. Build a synthetic process
 
 Use [mock180](../mock180/README.md) as a complete example. The same
-[generator](../scripts/generate_openpdk_mocks.py) builds all seven packs.
+[generator](../scripts/generate_openpdk_mocks.py) builds all six packs.
 The checked-in inputs in [scripts/openpdk](../scripts/openpdk) are sufficient
 to regenerate them offline with Python and Laylark. The generator rewrites
 managed files. Edit shared inputs first and use a clean working copy.
@@ -120,8 +120,8 @@ layer and datatype. Check fallbacks, visibility, drawing order and any
 unusual bitmap size manually. It does not execute technology procedures,
 infer design rules or generate PCells.
 
-For adapters the hash and archive commands exclude frontend/models and
-verification/shared. Keep tracked instructions outside those trees.
+For adapters the hash and archive commands exclude the frontend/models overlay.
+Keep tracked instructions outside this tree.
 Use `pdk.py pack ID --out dist --upstream-dir ROOT` only for a reviewed,
 redistributable overlay. Verify the resulting tar member list and licenses.
 
@@ -176,9 +176,8 @@ Edits are applied in order. The JSON response keeps the provider's `result`.
 For MOS dimensions, `summary` gives `w_finger_um`, `w_total_um`, `l_um`
 and `nf` after grid adjustment. It is null when these fields do not apply
 or are unavailable. The synthetic example has total width 8 and finger
-width 4 in micrometres. Magic adapters report generator availability
-offline with `info`. Their `solve` operation requires Magic and the local
-technology overlay. Finger count is distinct from instance multiplicity.
+width 4 in micrometres. Both open adapters use a local Tcl interpreter via
+Python tkinter without a display or external model installation. Finger count is distinct from instance multiplicity.
 
 - Exercise both polarities at minimum digital length and representative
   analog lengths (4 to 8 times the minimum within the supported range).

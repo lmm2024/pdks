@@ -37,15 +37,13 @@ python mock180/verification/run_klayout.py lvs --gds out/ota/layout.gds --top ot
 
 ## Catalog
 
-The seven [OpenPDK](https://github.com/ted-team/openpdk) packs each ship
+The six [OpenPDK](https://github.com/ted-team/openpdk) packs each ship
 eight devices, 17 drawing layers, four metals, a 1 nm DBU, three simulation
 corners and three layout suites. The node names identify teaching examples.
-The two independent open-process adapters rely on external overlays for
-large models and some verification tools.
+Only device simulation on the two adapters needs an upstream model overlay.
 
 | Pack | Kind | Nominal VDD | Grid | Scope |
 | --- | --- | --- | --- | --- |
-| [mini](mini/README.md) | complete | 1.2 V | 5 nm | Compact teaching example |
 | [mock180](mock180/README.md) | complete | 1.8 V | 5 nm | Primary reference |
 | [mock130](mock130/README.md) | complete | 1.2 V | 5 nm | Synthetic |
 | [mock90](mock90/README.md) | complete | 1.2 V | 5 nm | Synthetic |
@@ -69,7 +67,57 @@ large models and some verification tools.
   for SPICE conversion, passive dimensions and connection conventions.
 - The three suites are main (gallery), ota and rc. The latter two include
   independent flat SPICE references. The headless runner checks a limited
-  geometry and connectivity subset. No mock includes PEX or signoff decks.
+  geometry and connectivity subset. These checks have no signoff qualification.
+
+## Native callbacks and verification
+
+Both adapters include the open parameter procedures and use the Tcl
+interpreter in Python's `tkinter` without creating a window. Install
+`python3-tk` where packaged separately. No layout engine is needed for
+parameter editing. See [SKY130A](sky130A/README.md) and
+[GF180MCU D](gf180mcuD/README.md) for native deck invocations and
+SPICE preparation.
+
+Each manifest declares a `pa-verify` runner. Teaching DRC/LVS uses Python
+and KLayout. Open adapters use the headless Ruby engine with DRC/LVS
+support. All eight packs supply a 2.5D RC stack. Use the matching tools
+distribution with PEX support. The RC tables omit device parasitics and
+the extraction estimates require circuit-level review.
+
+~~~sh
+python pdk.py callback sky130A solve --cell sky130_fd_pr__nfet_01v8 --set w=1 --set nf=2 --json
+pa-verify pex --pdk mock180 --gds mock180/backend/samples/ota.gds --top ota --mode rc --out out/post.sp --json
+~~~
+
+## Mixed-signal logic
+
+Every pack has 21 portable interfaces under `stdcells/`. Use
+[catalog.json](mock180/stdcells/catalog.json) for the ordered pins and
+GDS master. Start with [an example row](mock180/stdcells/README.md).
+For circuit simulation include one pack's `cells.sp` and the matching
+device models. For placement load `stdcell` from `cells.lyk`. Select
+one library at a time to avoid collisions between portable names.
+Functional Verilog has no timing annotation.
+
+~~~sh
+python -B scripts/verify_logic.py
+python -B scripts/verify_logic.py mock180 --pa-verify <path-to-pa-verify>
+~~~
+
+The first command builds and replays all cell assertions, compares the
+generated masks with the reference GDS, and checks pin and RNL coverage.
+It runs transistor-level truth vectors and per-cell DRC/LVS on teaching
+packs. The second routes physical checks through the installed CLI.
+For adapter simulation,
+use `python -B scripts/test_adapter_logic.py ID VARIANT_ROOT` with the
+matching open_pdks model installation. These suites run separately from
+`pdk.py check --tools`.
+
+Rebuild teaching packs with `python -B scripts/generate_openpdk_mocks.py`.
+For each open adapter, download the commit tarball named in its
+`stdcells/sources.json` from the upstream repository. Run
+`python -B scripts/import_logic.py ID ARCHIVE` then review and update
+the pack hashes. Keep the native cell names and supply mappings intact.
 
 ## Build and convert
 

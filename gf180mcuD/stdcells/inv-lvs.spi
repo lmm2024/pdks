@@ -1,0 +1,5 @@
+* Standalone INV_X1 LVS reference derived from the native CDL. See README.md.
+.subckt gf180mcu_fd_sc_mcu7t5v0__inv_1 I ZN VDD SUB VSS
+M1 ZN I VSS SUB nfet_05v0 w=0.82u l=0.6u
+M2 ZN I VDD VNW pfet_05v0 w=1.22u l=0.5u
+.ends gf180mcu_fd_sc_mcu7t5v0__inv_1

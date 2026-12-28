@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "operation": "solve",
   "provider": "sky130A",
-  "engine": "Magic Tcl",
+  "engine": "Upstream parameter reference",
   "status": "ok",
   "result": {
     "cell": "sky130_fd_pr__nfet_01v8",

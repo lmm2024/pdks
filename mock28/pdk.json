@@ -80,31 +80,53 @@
       "laylark_entry": "tech.lyk"
     },
     "drc": {
-      "status": "partial",
-      "tool": "KLayout Python",
+      "status": "ready",
+      "tool": "pa-verify",
       "entries": [
         "verification/run_klayout.py",
         "verification/drc/README.md",
         "process.json"
       ],
-      "notes": "Rectilinear teaching rules with vertical gate extensions. No signoff."
+      "notes": "Rectilinear teaching rules with vertical gate extensions. No signoff.",
+      "runner": "python",
+      "script": "verification/run_klayout.py"
     },
     "lvs": {
-      "status": "partial",
-      "tool": "KLayout Python",
+      "status": "ready",
+      "tool": "pa-verify",
       "entries": [
         "verification/run_klayout.py",
         "verification/lvs/README.md"
       ],
-      "notes": "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L."
+      "notes": "Flat single-finger MOS, rectangular poly resistors and regular combs with literal W/L.",
+      "runner": "python",
+      "script": "verification/run_klayout.py"
     },
     "pex": {
-      "status": "none",
-      "tool": "None",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "pa-verify-pex",
       "entries": [
+        "verification/pex/stack.json",
         "verification/pex/README.md"
       ],
-      "notes": "No calibrated parasitic extraction."
+      "notes": "Nominal 2.5D interconnect estimate. See the stack notes for exclusions."
+    },
+    "stdcells": {
+      "status": "ready",
+      "tool": "Laylark 0.2 / RNL 0.4 / SPICE",
+      "cell_count": 21,
+      "entries": [
+        "stdcells/catalog.json",
+        "stdcells/README.md",
+        "stdcells/cells.sp",
+        "stdcells/cells.v",
+        "stdcells/symbols.rnl",
+        "stdcells/example.sp",
+        "stdcells/cells.lyk",
+        "stdcells/eval-config.json"
+      ],
+      "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
     }
   },
   "verification": {

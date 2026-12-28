@@ -18,7 +18,7 @@ class Devices(BaseTech):
     cuts: tuple = ABSTRACT
 
 
-    # All seven OA mapfiles agree. These are stream layers, not OA layer IDs.
+    # All six OA mapfiles agree. These are stream layers, not OA layer IDs.
     l_od = layer(1, 0)
     l_po = layer(2, 0)
     l_ct = layer(3, 0)

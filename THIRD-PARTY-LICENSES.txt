@@ -2,7 +2,7 @@ PlainAnalog PDK Repository — Third-Party Licenses and Attribution
 =================================================================
 
 PlainAnalog scripts, schemas, examples, and original pack code use the MIT
-License (see LICENSE). The seven teaching packs mini, mock180, mock130,
+License (see LICENSE). The six teaching packs mock180, mock130,
 mock90, mock65, mock40 and mock28 adapt ted-team/openpdk under MIT.
 Upstream: https://github.com/ted-team/openpdk
 Revision: ae7bd2d86f2cc6803fd210ce6a4a7c18d21b459b
@@ -34,5 +34,15 @@ derived from upstream open-source PDK projects under their respective licenses:
    - Converted to RNL 0.4 from open_pdks / xschem_sky130 and gf180mcu_fd_pr
      symbol libraries under Apache License 2.0.
 
-No proprietary or NDA-restricted foundry data is included in or referenced by
-this repository.
+5. Apache-2.0 standard-cell masters and derived views
+   - https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd
+   - https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0
+   - See stdcells/LICENSE, stdcells/sources.json and ORIGIN.md in each adapter.
+
+6. Open process RC data
+   - Nominal numeric tables from https://github.com/iic-jku/kpex
+   - Revision 5180f83e48cf36fec330e1067001fbc0ccbb32e6
+   - See verification/pex/README.md for per-process sources and unit conversions.
+     No extractor implementation is bundled.
+
+No proprietary or NDA-restricted foundry data is included.

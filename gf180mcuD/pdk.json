@@ -3,10 +3,11 @@
   "id": "gf180mcuD",
   "version": "0.1.0",
   "title": "GlobalFoundries GF180MCU D (5M Open PDK Adapter Pack)",
-  "description": "PlainAnalog adapter pack for GlobalFoundries 180 nm MCU CMOS (gf180mcuD, 5-metal stack with 1.1 um top metal and 2 fF/um^2 MIM capacitors): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, Magic/Netgen/KLayout verification decks, and upstream model manifest.",
+  "description": "PlainAnalog adapter pack for GlobalFoundries 180 nm MCU CMOS (gf180mcuD, 5-metal stack with 1.1 um top metal and 2 fF/um^2 MIM capacitors): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, KLayout verification decks, and upstream model manifest.",
   "license": "Apache-2.0",
   "license_files": [
-    "LICENSE-PDK-APACHE-2.0"
+    "LICENSE-PDK-APACHE-2.0",
+    "stdcells/LICENSE"
   ],
   "pack_kind": "adapter",
   "process": {
@@ -47,16 +48,15 @@
       "notes": "Upstream open_pdks gf180mcuD ngspice/Xyce model tree (~3.1 MB) is excluded from Git history and declared in upstream.json. Note: MOS models require an ngspice build supporting mulu0 (ngspice 38+ or Xyce)."
     },
     "callbacks": {
-      "status": "partial",
-      "tool": "Magic Tcl / Python",
+      "status": "ready",
+      "tool": "Python 3.9+ / Tcl",
       "entries": [
         "frontend/callbacks/callback.py",
         "frontend/callbacks/tested.json",
-        "frontend/callbacks/vendor/magic_callback.py",
         "frontend/callbacks/vendor/checked-cells.json",
-        "frontend/callbacks/vendor/magic/gf180mcuD.tcl"
+        "frontend/callbacks/vendor/parameters.tcl"
       ],
-      "notes": "Covers 53 open_pdks Magic Tcl defaults/check device generators (dimensions in um). Requires Magic with Tcl and the upstream Magic tech overlay (verification/shared/, see upstream.json)."
+      "notes": "53 open_pdks parameter callbacks via tkinter.Tcl(). No GUI or upstream overlay required."
     },
     "symbols": {
       "status": "ready",
@@ -90,33 +90,75 @@
       "laylark_entry": "native/gf180mcud.lyk"
     },
     "drc": {
-      "status": "partial",
-      "tool": "Magic / KLayout",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "strmrun",
+      "deck": "verification/drc/klayout/portable.drc",
+      "vars": {
+        "input": "{input}",
+        "topcell": "{top}",
+        "report": "{report}",
+        "variant": "D",
+        "run_mode": "deep",
+        "workers": "1"
+      },
       "entries": [
-        "verification/drc/gf180mcuD.magicrc",
+        "verification/drc/klayout/portable.drc",
         "verification/drc/klayout/gf180mcu.drc"
       ],
-      "notes": "Includes KLayout GF180MCU DRC deck (gf180mcu.drc + rule_decks/) and Magic rcfile. Magic DRC additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+      "notes": "Official Ruby rules. Top-level context and enabled options affect results."
     },
     "lvs": {
-      "status": "partial",
-      "tool": "Magic + Netgen / KLayout",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "strmrun",
+      "deck": "verification/lvs/klayout/portable.lvs",
+      "vars": {
+        "input": "{input}",
+        "topcell": "{top}",
+        "report": "{report}",
+        "schematic": "{schematic}",
+        "target_netlist": "{extracted}",
+        "run_mode": "deep",
+        "metal_top": "11K",
+        "metal_level": "5LM",
+        "mim_option": "B",
+        "mim_cap": "2",
+        "schematic_translate": "false"
+      },
       "entries": [
-        "verification/lvs/netgen/gf180mcuD_setup.tcl",
-        "verification/lvs/klayout/gf180mcu.lvs",
-        "verification/drc/gf180mcuD.magicrc"
+        "verification/lvs/klayout/portable.lvs",
+        "verification/lvs/klayout/gf180mcu.lvs"
       ],
-      "notes": "Includes Netgen setup and KLayout LVS deck (gf180mcu.lvs + rule_decks/). Magic extraction + Netgen LVS additionally requires the upstream verification/shared/ Magic tech overlay declared in upstream.json."
+      "notes": "Supply a matching top-level SPICE netlist with explicit device dimensions, bulk pins and compatible model names. See README.md."
     },
     "pex": {
-      "status": "external",
-      "tool": "Magic",
+      "status": "ready",
+      "tool": "pa-verify",
+      "runner": "pa-verify-pex",
       "entries": [
-        "verification/pex/gf180mcuD.magicrc",
-        "verification/pex/plates.tcl",
-        "upstream.json"
+        "verification/pex/stack.json",
+        "verification/pex/README.md"
       ],
-      "notes": "Magic parasitic capacitance extraction rcfile and plate fixture included; requires upstream Magic extraction tech files in verification/shared/ (see upstream.json)."
+      "notes": "Nominal 2.5D interconnect estimate. See the stack notes for exclusions."
+    },
+    "stdcells": {
+      "status": "ready",
+      "tool": "Laylark 0.2 / RNL 0.4 / SPICE",
+      "cell_count": 21,
+      "entries": [
+        "stdcells/catalog.json",
+        "stdcells/README.md",
+        "stdcells/cells.sp",
+        "stdcells/cells.v",
+        "stdcells/symbols.rnl",
+        "stdcells/example.sp",
+        "stdcells/cells.lyk",
+        "stdcells/eval-config.json",
+        "stdcells/sources.json",
+        "stdcells/inv-lvs.spi"
+      ],
+      "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
     }
   },
   "upstream": "upstream.json",

@@ -1,0 +1,203 @@
+{
+  "schema": "plain-analog-pex-stack/1",
+  "pdk_id": "mock28",
+  "source": "synthetic-scaled",
+  "dbu_um": 0.001,
+  "substrate_net": "VSS",
+  "layers": [
+    {
+      "name": "PO",
+      "gds": [
+        2,
+        0
+      ],
+      "r_sheet_ohm_sq": 22.819165,
+      "c_area_fF_um2": 0.258617,
+      "c_fringe_fF_um": 0.05,
+      "c_lateral_fF_um_at_min_s": 0.087577,
+      "min_space_um": 0.08,
+      "max_coupling_dist_um": 0.96,
+      "label_gds": [
+        2,
+        0
+      ]
+    },
+    {
+      "name": "M1",
+      "gds": [
+        10,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.215514,
+      "c_area_fF_um2": 0.078599,
+      "c_fringe_fF_um": 0.037,
+      "c_lateral_fF_um_at_min_s": 0.114647,
+      "min_space_um": 0.05,
+      "max_coupling_dist_um": 0.6,
+      "label_gds": [
+        10,
+        0
+      ]
+    },
+    {
+      "name": "M2",
+      "gds": [
+        12,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.202837,
+      "c_area_fF_um2": 0.045638,
+      "c_fringe_fF_um": 0.034,
+      "c_lateral_fF_um_at_min_s": 0.1242,
+      "min_space_um": 0.05,
+      "max_coupling_dist_um": 0.6,
+      "label_gds": [
+        12,
+        0
+      ]
+    },
+    {
+      "name": "M3",
+      "gds": [
+        14,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.13945,
+      "c_area_fF_um2": 0.02789,
+      "c_fringe_fF_um": 0.031,
+      "c_lateral_fF_um_at_min_s": 0.143308,
+      "min_space_um": 0.05,
+      "max_coupling_dist_um": 0.6,
+      "label_gds": [
+        14,
+        0
+      ]
+    },
+    {
+      "name": "M4",
+      "gds": [
+        16,
+        0
+      ],
+      "r_sheet_ohm_sq": 0.086206,
+      "c_area_fF_um2": 0.017748,
+      "c_fringe_fF_um": 0.03,
+      "c_lateral_fF_um_at_min_s": 0.164008,
+      "min_space_um": 0.1,
+      "max_coupling_dist_um": 1.2,
+      "label_gds": [
+        16,
+        0
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "name": "CT",
+      "gds": [
+        3,
+        0
+      ],
+      "lower": "PO",
+      "upper": "M1",
+      "r_via_ohm": 20.283702
+    },
+    {
+      "name": "V1",
+      "gds": [
+        11,
+        0
+      ],
+      "lower": "M1",
+      "upper": "M2",
+      "r_via_ohm": 11.409582
+    },
+    {
+      "name": "V2",
+      "gds": [
+        13,
+        0
+      ],
+      "lower": "M2",
+      "upper": "M3",
+      "r_via_ohm": 8.113481
+    },
+    {
+      "name": "V3",
+      "gds": [
+        15,
+        0
+      ],
+      "lower": "M3",
+      "upper": "M4",
+      "r_via_ohm": 5.324472
+    }
+  ],
+  "overlaps": [
+    {
+      "lower": "PO",
+      "upper": "M1",
+      "c_overlap_fF_um2": 0.124238
+    },
+    {
+      "lower": "PO",
+      "upper": "M2",
+      "c_overlap_fF_um2": 0.062119
+    },
+    {
+      "lower": "PO",
+      "upper": "M3",
+      "c_overlap_fF_um2": 0.041413
+    },
+    {
+      "lower": "PO",
+      "upper": "M4",
+      "c_overlap_fF_um2": 0.031059
+    },
+    {
+      "lower": "M1",
+      "upper": "M2",
+      "c_overlap_fF_um2": 0.124238
+    },
+    {
+      "lower": "M1",
+      "upper": "M3",
+      "c_overlap_fF_um2": 0.062119
+    },
+    {
+      "lower": "M1",
+      "upper": "M4",
+      "c_overlap_fF_um2": 0.041413
+    },
+    {
+      "lower": "M2",
+      "upper": "M3",
+      "c_overlap_fF_um2": 0.124238
+    },
+    {
+      "lower": "M2",
+      "upper": "M4",
+      "c_overlap_fF_um2": 0.062119
+    },
+    {
+      "lower": "M3",
+      "upper": "M4",
+      "c_overlap_fF_um2": 0.124238
+    }
+  ],
+  "exclude_device_regions": [
+    {
+      "op": "and",
+      "layers": [
+        [
+          1,
+          0
+        ],
+        "PO"
+      ],
+      "apply_to": [
+        "PO"
+      ]
+    }
+  ]
+}

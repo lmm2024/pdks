@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "operation": "solve",
   "provider": "gf180mcuD",
-  "engine": "Magic Tcl",
+  "engine": "Upstream parameter reference",
   "status": "ok",
   "result": {
     "cell": "nfet_03v3",

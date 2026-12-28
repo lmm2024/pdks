@@ -1,0 +1,9 @@
+# The upstream logger reads a padded memory field from a Unix process
+# report. Supply only that field from KLayout's portable memory counter.
+def `(command)
+  return super unless command == "pmap #{Process.pid} | tail -1"
+
+  ' ' * 10 + (RBA::Timer.memory_size / 1024).to_s + 'K'
+end
+
+# %include gf180mcu.lvs
