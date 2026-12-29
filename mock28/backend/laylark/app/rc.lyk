@@ -15,7 +15,9 @@ def filter_cell() -> Structure:
     for net, access in (("vin", r.pins["A"][0]), ("vout", c.pins["A"][0]), ("ref", c.pins["B"][0])):
         b = access.shape
         place(pin(net, layer=access.layer, shape=b), render_pin=False)
-        place(text((round(b.center[0], t.grid), round(b.center[1], t.grid)), net), layer=access.layer)
+        # Keep the vout label on its M2 via landing outside the MOM marker.
+        pos = (x, 0.5) if net == "vout" else (round(b.center[0], t.grid), round(b.center[1], t.grid))
+        place(text(pos, net), layer=access.layer)
         assert_connected(net, expect=1, name="access_" + net)
     assert_isolated(expect=3, name="series_rc")
 

@@ -19,6 +19,12 @@ fits and this reduced model are estimates without signoff qualification.
   capacitance belongs in the MOS models. Confirm net labels, split poly
   and body ties in the application. Diffusion, wells, special resistors
   and capacitor plates are outside the routing model.
+* Remove met3 under capm (89/44) and met4 under capm2 (97/44). These
+  markers identify the two MIM options in the LVS deck. The routing pad
+  above each plate stays in the estimate. This also keeps the top-plate
+  vias from shorting to the bottom metal during extraction.
+  Keep the explicit capacitor in the schematic and label its access wires
+  outside the plate. This geometric mask covers the regular PCell geometry.
 
 From the pack directory, run the following example.
 

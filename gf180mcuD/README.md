@@ -20,7 +20,33 @@ python pdk.py check gf180mcuD --tools --hashes --json
 python pdk.py callback gf180mcuD solve --cell nfet_03v3 --set w=1 --set nf=2 --json
 python gf180mcuD/frontend/callbacks/callback.py verify
 python scripts/verify_logic.py gf180mcuD
-python pdk.py pack gf180mcuD --out dist --upstream-dir <open_pdks_variant_root>
+python pdk.py pack gf180mcuD --out dist
+~~~
+
+## Fetch simulation models
+
+From a repository checkout, run this one command with [uv](https://docs.astral.sh/uv/).
+
+~~~sh
+uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
+~~~
+
+With Python 3.14+ or the Python zstandard package installed, the shorter
+command is `python -B pdk.py fetch-models gf180mcuD`. Both use the
+[pinned Volare release](https://github.com/chipfoundry/volare/releases/tag/gf180mcu-c6d73a35f524070e85faff4a6a9eef49553ebc2b)
+directly. The helper downloads common.tar.zst (334 MB),
+checks each SHA-256 and streams just the listed model directories into
+`gf180mcuD/frontend/models/` (about 2.1 MB). It leaves any existing overlay
+untouched. This avoids global variant switching and Windows file locks
+(WinError 32) during `volare enable`.
+
+In [upstream.json](upstream.json), `volare.commit` identifies the model
+download. `provenance.open_pdks_commit` records the original adapter source
+snapshot. Use the release URL or the helper for models.
+
+~~~sh
+python -B scripts/test_adapter_logic.py gf180mcuD gf180mcuD/frontend/models
+python -B pdk.py pack gf180mcuD --out dist --upstream-dir gf180mcuD/frontend/models
 ~~~
 
 ## Physical verification

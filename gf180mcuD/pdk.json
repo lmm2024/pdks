@@ -45,7 +45,7 @@
       "entries": [
         "upstream.json"
       ],
-      "notes": "Upstream open_pdks gf180mcuD ngspice/Xyce model tree (~3.1 MB) is excluded from Git history and declared in upstream.json. Note: MOS models require an ngspice build supporting mulu0 (ngspice 38+ or Xyce)."
+      "notes": "External simulation models. Run python -B pdk.py fetch-models gf180mcuD from the repository root. See README.md for Zstandard dependencies. MOS models require mulu0 support (ngspice 38+ or Xyce)."
     },
     "callbacks": {
       "status": "ready",

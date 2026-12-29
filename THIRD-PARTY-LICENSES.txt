@@ -45,4 +45,7 @@ derived from upstream open-source PDK projects under their respective licenses:
    - See verification/pex/README.md for per-process sources and unit conversions.
      No extractor implementation is bundled.
 
-No proprietary or NDA-restricted foundry data is included.
+The optional simulation overlays are downloaded from public releases of
+https://github.com/chipfoundry/volare. See each adapter's upstream.json for
+the model archive digests. Model files remain outside the Git distribution
+and retain their upstream licenses. All bundled process data is public.

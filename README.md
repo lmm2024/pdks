@@ -41,6 +41,10 @@ The six [OpenPDK](https://github.com/ted-team/openpdk) packs each ship
 eight devices, 17 drawing layers, four metals, a 1 nm DBU, three simulation
 corners and three layout suites. The node names identify teaching examples.
 Only device simulation on the two adapters needs an upstream model overlay.
+Use the [sky130A](sky130A/README.md#fetch-simulation-models) or
+[gf180mcuD](gf180mcuD/README.md#fetch-simulation-models) one-command download.
+The helper verifies release archives before installing the selected variant
+under its local `frontend/models/` directory.
 
 | Pack | Kind | Nominal VDD | Grid | Scope |
 | --- | --- | --- | --- | --- |
@@ -102,13 +106,15 @@ Functional Verilog has no timing annotation.
 ~~~sh
 python -B scripts/verify_logic.py
 python -B scripts/verify_logic.py mock180 --pa-verify <path-to-pa-verify>
+python -B scripts/test_pex.py --pa-verify <path-to-pa-verify>
 ~~~
 
 The first command builds and replays all cell assertions, compares the
 generated masks with the reference GDS, and checks pin and RNL coverage.
 It runs transistor-level truth vectors and per-cell DRC/LVS on teaching
 packs. The second routes physical checks through the installed CLI.
-For adapter simulation,
+The third checks MOM leads, resistor nets, MIM plate isolation and all
+21 mock180 standard-cell RC estimates. For adapter simulation,
 use `python -B scripts/test_adapter_logic.py ID VARIANT_ROOT` with the
 matching open_pdks model installation. These suites run separately from
 `pdk.py check --tools`.

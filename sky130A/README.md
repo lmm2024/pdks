@@ -20,7 +20,33 @@ python pdk.py check sky130A --tools --hashes --json
 python pdk.py callback sky130A solve --cell sky130_fd_pr__nfet_01v8 --set w=1 --set nf=2 --json
 python sky130A/frontend/callbacks/callback.py verify
 python scripts/verify_logic.py sky130A
-python pdk.py pack sky130A --out dist --upstream-dir <open_pdks_variant_root>
+python pdk.py pack sky130A --out dist
+~~~
+
+## Fetch simulation models
+
+From a repository checkout, run this one command with [uv](https://docs.astral.sh/uv/).
+
+~~~sh
+uv run --no-project --with zstandard python -B pdk.py fetch-models sky130A
+~~~
+
+With Python 3.14+ or the Python zstandard package installed, the shorter
+command is `python -B pdk.py fetch-models sky130A`. Both use the
+[pinned Volare release](https://github.com/chipfoundry/volare/releases/tag/sky130-c6d73a35f524070e85faff4a6a9eef49553ebc2b)
+directly. The helper downloads common.tar.zst and sky130_fd_pr.tar.zst (20.8 MB total),
+checks each SHA-256 and streams just the listed model directories into
+`sky130A/frontend/models/` (about 54.8 MB). It leaves any existing overlay
+untouched. This avoids global variant switching and Windows file locks
+(WinError 32) during `volare enable`.
+
+In [upstream.json](upstream.json), `volare.commit` identifies the model
+download. `provenance.open_pdks_commit` records the original adapter source
+snapshot. Use the release URL or the helper for models.
+
+~~~sh
+python -B scripts/test_adapter_logic.py sky130A sky130A/frontend/models
+python -B pdk.py pack sky130A --out dist --upstream-dir sky130A/frontend/models
 ~~~
 
 ## Physical verification

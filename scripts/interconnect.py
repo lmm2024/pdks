@@ -40,7 +40,14 @@ def synthetic(spec):
             for name, r in zip(("CT", "V1", "V2", "V3"), (8, 4.5, 3.2, 2.1))]
     overlaps = [(names[i], names[j], round(.049 * scale / (j-i), 6))
                 for i, j in combinations(range(5), 2)]
-    return stack(node, layers, cuts, overlaps, gds["OD"], "synthetic-scaled")
+    data = stack(node, layers, cuts, overlaps, gds["OD"], "synthetic-scaled")
+    # Each MOM can use any contiguous metal range, including M1 alone.
+    # RES interrupts the poly strip between the two contact heads.
+    data["exclude_device_regions"].extend([
+        dict(gds=gds["MOM"], apply_to=names[1:]),
+        dict(gds=gds["RES"], apply_to=["PO"]),
+    ])
+    return data
 
 
 def extra_views():

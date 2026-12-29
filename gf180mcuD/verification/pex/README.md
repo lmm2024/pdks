@@ -19,6 +19,12 @@ fits and this reduced model are estimates without signoff qualification.
   capacitance belongs in the MOS models. Confirm net labels, split poly
   and body ties in the application. Diffusion, wells, special resistors
   and capacitor plates are outside the routing model.
+* Remove Metal4 under the overlap of FuseTop (75/0) and CAP_MK (117/5)
+  for the variant D option B MIM. The top plate and its vias are separate
+  from Metal4. Requiring the capacitor marker avoids clipping unrelated
+  FuseTop regions. The Metal5 routing pad stays in the estimate.
+  Keep the explicit capacitor in the schematic and label its access wires
+  outside the plate. This geometric mask covers the regular PCell geometry.
 
 From the pack directory, run the following example.
 

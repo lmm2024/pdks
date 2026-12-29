@@ -46,7 +46,7 @@
       "entries": [
         "upstream.json"
       ],
-      "notes": "Upstream open_pdks sky130A SPICE model tree (~53.6 MB) is excluded from Git history and declared in upstream.json. Overlay frontend/models/ from open_pdks or Volare (or download the bundled GitHub Release tarball) to simulate with ngspice."
+      "notes": "External simulation models. Run python -B pdk.py fetch-models sky130A from the repository root. See README.md for Zstandard dependencies."
     },
     "callbacks": {
       "status": "ready",

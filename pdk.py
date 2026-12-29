@@ -1,4 +1,4 @@
-"""PlainAnalog PDK Pack CLI (plain-analog-pdk/1). Python 3.9+ stdlib only.
+"""PlainAnalog PDK Pack CLI (plain-analog-pdk/1). Python 3.9+ (model downloads need Zstandard).
 
 Commands:
   python pdk.py list [--json]
@@ -7,6 +7,7 @@ Commands:
   python pdk.py device <id> <cell> [--json]
   python pdk.py init <id> --kind complete|adapter|synthetic [--out parent]
   python pdk.py check [id|directory] [--tools] [--hashes] [--json]
+  python pdk.py fetch-models sky130A|gf180mcuD
   python pdk.py pack <id> --out DIR [--upstream-dir PATH] [--json]
   python pdk.py hashes [id] [--write]
 """
@@ -675,6 +676,64 @@ def _add_file_to_tar(tar: tarfile.TarFile, arcname: str, data: bytes, mode: int 
     tar.addfile(ti, io.BytesIO(data))
 
 
+def _extract_models(stream, stage: Path, variant: str, subpaths: list[str]) -> None:
+    prefixes = tuple(f"{variant}/{sub}/" for sub in subpaths)
+    with tarfile.open(fileobj=stream, mode="r|") as tar:
+        for member in tar:
+            if not member.name.startswith(prefixes) or member.isdir():
+                continue
+            # Only write regular files within the selected model directories.
+            parts = member.name.split("/")[1:]
+            if not member.isfile() or any(p in ("", ".", "..") or "\\" in p or ":" in p for p in parts):
+                raise ValueError(f"Invalid model file in release: {member.name}")
+            dest = stage.joinpath(*parts)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with tar.extractfile(member) as src, dest.open("xb") as out:
+                shutil.copyfileobj(src, out)
+
+
+def fetch_models(pdk_dir: Path) -> Path:
+    """Install a verified Volare subset without activating a global variant."""
+    from urllib.request import urlopen
+
+    meta = read_json(pdk_dir / "upstream.json")
+    volare = meta["volare"]
+    overlay, = meta["overlays"]
+    target = pdk_dir / "frontend/models"
+    if overlay["target_path"] != "frontend/models" or volare["variant"] != pdk_dir.name:
+        raise ValueError("Model overlay does not match this adapter")
+    if target.exists():
+        raise RuntimeError(f"{target} already exists. Move it aside before fetching a new overlay.")
+    try:
+        from compression.zstd import open as open_zstd  # Python 3.14+
+    except ImportError:
+        try:
+            from zstandard import open as open_zstd
+        except ImportError as exc:
+            raise RuntimeError("Use Python 3.14+ or install zstandard with python -m pip install zstandard") from exc
+
+    # Stage on the same filesystem so a failed download cannot expose a partial tree.
+    with tempfile.TemporaryDirectory(dir=pdk_dir.parent, prefix=".volare-") as tmp:
+        stage = Path(tmp) / "models"
+        archive = Path(tmp) / "asset.tar.zst"
+        for asset in volare["assets"]:
+            print(f"Fetching {asset['url']}", file=sys.stderr)
+            with urlopen(asset["url"], timeout=120) as src, archive.open("wb") as out:
+                shutil.copyfileobj(src, out, length=1024 * 1024)
+            if sha256_file(archive) != asset["sha256"]:
+                raise ValueError(f"SHA-256 mismatch for {asset['url']}")
+            with open_zstd(archive, "rb") as stream:
+                _extract_models(stream, stage, volare["variant"], overlay["upstream_subpaths"])
+        for sub in overlay["upstream_subpaths"]:
+            if not (stage / sub).is_dir():
+                raise ValueError(f"Missing model directory: {sub}")
+        for entry in overlay["entries"]:
+            if not (stage / Path(entry).relative_to(overlay["target_path"])).is_file():
+                raise ValueError(f"Missing model entry: {entry}")
+        stage.rename(target)
+    return target
+
+
 def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Path | None, as_json: bool) -> int:
     pdk_dir = pdks[pdk_id]
     info = read_json(pdk_dir / "pdk.json")
@@ -825,6 +884,9 @@ def main(argv: list[str] | None = None) -> int:
     p_chk.add_argument("--hashes", action="store_true", help="Verify all files against SHA256SUMS")
     p_chk.add_argument("--json", action="store_true")
 
+    p_fetch = sub.add_parser("fetch-models", help="Download the pinned model overlay into frontend/models")
+    p_fetch.add_argument("id", choices=["sky130A", "gf180mcuD"])
+
     p_pack = sub.add_parser("pack", help="Build a reproducible release .tar.gz + .sha256")
     p_pack.add_argument("id", choices=sorted(pdks))
     p_pack.add_argument("--out", type=Path, default=HERE / "dist", help="Output directory for tarball and checksum")
@@ -861,6 +923,12 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_device(pdks, args.id, args.cell, args.json)
     if args.cmd == "hashes":
         return cmd_hashes(pdks, args.id, args.write)
+    if args.cmd == "fetch-models":
+        try:
+            print(f"Installed models in {fetch_models(pdks[args.id])}")
+        except (OSError, RuntimeError, ValueError, tarfile.TarError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.cmd == "pack":
         return cmd_pack(pdks, args.id, args.out, args.upstream_dir, args.json)
 
