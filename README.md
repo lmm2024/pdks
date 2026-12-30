@@ -125,6 +125,55 @@ For each open adapter, download the commit tarball named in its
 `python -B scripts/import_logic.py ID ARCHIVE` then review and update
 the pack hashes. Keep the native cell names and supply mappings intact.
 
+## Export a client stub
+
+Run the exporter on the machine that holds the complete pack. Give it a
+pack ID or a pack directory and an empty destination outside that pack.
+
+~~~sh
+python -B pdk.py export-stub mock180 --out out/mock180-stub --tar out/mock180-stub.tar.gz --json
+python -B pdk.py check out/mock180-stub --tools --hashes --json
+python -B scripts/test_stub.py
+~~~
+
+The optional archive uses the PDK ID as its top directory. The stub retains
+the original ID and version, declares `pack_kind: stub` and requires
+`maturity: placeholder`. Keep it separate from installed physical packs.
+Use the same `@pdk` slot on both sides. Read the relative root and entry
+from `capabilities.layout` in each manifest. For example, a client can run
+
+~~~sh
+toa --offline --no-workspace verify --types --rnl-path out/mock180-stub/frontend/symbols --mount pdk=out/mock180-stub/backend/laylark/stub PATH_TO_OBJECT
+~~~
+
+Replace `PATH_TO_OBJECT` with the layout object path. Mark that root as
+`placeholder` in the assembled evaluation config before invoking Laylark.
+Never promote a client stub based on a project's requested maturity.
+
+The exporter reads declarations without running source callbacks or layout
+generators. It mirrors the entry path, checks inherited method signatures
+and layer names, substitutes synthetic defaults and virtual layers, and
+compares the result with the source interface. The API digest covers the
+contract, including required and keyword-only arguments. The client can
+check the digest and file inventory without access to the original.
+The packed symbol view preserves drawing coordinates and terminal order.
+The optional standard-cell view contains portable logic interfaces and
+functional Verilog. Only explicit numeric W/L bounds in micrometres and
+finger-count bounds in the device table are eligible for export.
+
+Review the exported names, interfaces and symbol drawings before sharing.
+The stub intentionally discloses these fields. A hash alone cannot authorize
+a client or attest that the remote pack is genuine. Bind jobs to an approved
+server pack revision. Keep source models, callbacks, real layout evaluation,
+rule decks, mapping, extraction, detailed diagnostics and derived files on
+the server. Only release approved summaries and opaque job references.
+
+Ordinary `laylark check` checks imports. Placeholder pins are illustrative.
+Designs that inspect physical regions, routing rules or exact pin shapes may
+fail `--deep` locally. Reassemble with the real mount and run full checks
+on the server. The exporter targets the declarative Laylark and RNL subsets
+used by these packs. Unsupported syntax or a layer collision aborts export.
+
 ## Build and convert
 
 - [Engineer guide](docs/HOW_TO_BUILD_A_PDK.md)

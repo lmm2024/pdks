@@ -38,6 +38,18 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/rnl" --version
 
+      - name: Test client interfaces with Laylark and TOA
+        run: |
+          curl -fsSL --retry 3 -o /tmp/laylark.tar.gz \
+            "https://github.com/layout-lark/laylark/releases/download/core-v0.2.2/laylark-x86_64-unknown-linux-musl.tar.gz"
+          echo "24222e576c1ddf7fe4fa39a9c5a52850b8826f9f355565424fee69ecd5b3d5db  /tmp/laylark.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/laylark.tar.gz -C "$HOME/.local/bin" laylark
+          curl -fsSL --retry 3 -o /tmp/toa.tar.gz \
+            "https://github.com/true-openaccess/toa/releases/download/v0.3.3/toa-v0.3.3-x86_64-unknown-linux-musl.tar.gz"
+          echo "64dbf5ac7a41f0a53db8dceec0dd858307b8010e89e88e11a0a610a26ba1c4de  /tmp/toa.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/toa.tar.gz -C "$HOME/.local/bin" --strip-components=1 --wildcards '*/toa*'
+          python -B scripts/test_stub.py
+
       - name: List and validate all PDK packs (manifest + SHA256SUMS)
         run: |
           python -B pdk.py list --json

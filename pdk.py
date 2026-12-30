@@ -8,6 +8,7 @@ Commands:
   python pdk.py init <id> --kind complete|adapter|synthetic [--out parent]
   python pdk.py check [id|directory] [--tools] [--hashes] [--json]
   python pdk.py fetch-models sky130A|gf180mcuD
+  python pdk.py export-stub <id|dir> --out DIR [--tar FILE] [--json]
   python pdk.py pack <id> --out DIR [--upstream-dir PATH] [--json]
   python pdk.py hashes [id] [--write]
 """
@@ -32,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 SCHEMA_VERSION = "plain-analog-pdk/1"
 CAPABILITY_KEYS = ("models", "callbacks", "symbols", "layout", "drc", "lvs", "pex")
 CAPABILITY_STATUSES = ("ready", "partial", "external", "planned", "none")
-PACK_KINDS = ("complete", "adapter")
+PACK_KINDS = ("complete", "adapter", "stub")
 FIXED_TAR_MTIME = 1767225600  # 2026-01-01T00:00:00Z for reproducible tarballs
 
 
@@ -109,17 +110,25 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
             errors.append(msg)
 
     check(info.get("schema") == SCHEMA_VERSION, f"schema must be '{SCHEMA_VERSION}'")
-    expected_id = "starter" if pdk_dir == HERE / "_template" else pdk_dir.name
-    check(info.get("id") == expected_id, f"id '{info.get('id')}' must match folder '{pdk_dir.name}'")
+    stub = info.get("pack_kind") == "stub"
+    if stub:
+        # Export destinations can be named independently of the selected PDK.
+        check(info.get("maturity") == "placeholder", "stub maturity must be placeholder")
+    else:
+        expected_id = "starter" if pdk_dir == HERE / "_template" else pdk_dir.name
+        check(info.get("id") == expected_id, f"id '{info.get('id')}' must match folder '{pdk_dir.name}'")
     check(isinstance(info.get("version"), str) and bool(info["version"]), "version must be non-empty string")
     check(isinstance(info.get("title"), str) and bool(info["title"]), "title must be non-empty string")
-    check(isinstance(info.get("license"), str) and bool(info["license"]), "license must be non-empty string")
+    if not stub:
+        check(isinstance(info.get("license"), str) and bool(info["license"]), "license must be non-empty string")
     check(info.get("pack_kind") in PACK_KINDS, f"pack_kind must be one of {PACK_KINDS}")
 
     check(info.get("maturity", "reviewed") in ("placeholder", "release", "reviewed"), "invalid maturity")
-    check(bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", expected_id)), "invalid pack ID")
+    check(bool(re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", str(info.get("id") or ""))), "invalid pack ID")
     lic_files = info.get("license_files")
-    if isinstance(lic_files, list) and lic_files:
+    if stub:
+        check(lic_files is None, "stub must not include source license files")
+    elif isinstance(lic_files, list) and lic_files:
         for lf in lic_files:
             try:
                 _ensure_inside(pdk_dir, lf)
@@ -128,7 +137,10 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
     else:
         errors.append("license_files must be a non-empty list")
 
-    for req_file in ("README.md", "ORIGIN.md", "devices.csv", "SHA256SUMS"):
+    required = ["devices.csv", "SHA256SUMS"]
+    if not stub:
+        required.extend(["README.md", "ORIGIN.md"])
+    for req_file in required:
         check((pdk_dir / req_file).is_file(), f"missing required file: {req_file}")
 
     proc = info.get("process")
@@ -149,7 +161,9 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
         errors.append("symbols object required")
 
     layouts = info.get("layouts")
-    if isinstance(layouts, dict) and layouts:
+    if stub:
+        check(layouts == {}, "stubs cannot declare physical examples")
+    elif isinstance(layouts, dict) and layouts:
         for case, expected in layouts.items():
             check(isinstance(expected, int) and expected >= 0, f"layouts.{case} must be int >= 0")
             try:
@@ -336,6 +350,16 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
         result["errors"].extend(manifest_errors)
         return result
 
+    is_stub = info["pack_kind"] == "stub"
+    if is_stub:
+        from scripts.stub import audit
+        try:
+            result["checks"]["interface"] = audit(pdk_dir.resolve())
+        except (ValueError, KeyError, OSError, SyntaxError, TypeError) as exc:
+            result["ok"] = False
+            result["errors"].append(f"invalid client interface: {exc}")
+            return result
+
     # Verify symbol catalog consistency
     cat = read_json(pdk_dir / "frontend" / "symbols" / "catalog.json")
     cells = cat.get("cells", [])
@@ -378,11 +402,12 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             count = len(catalog["cells"])
             if catalog["pdk_id"] != info["id"] or count != caps["stdcells"]["cell_count"]:
                 raise ValueError("standard-cell catalog mismatch")
-            for item in catalog["cells"].values():
-                _ensure_inside(logic, item["gds"])
-                for view in ("cdl", "lef"):
-                    if view in item:
-                        _ensure_inside(logic, item[view])
+            if not is_stub:
+                for item in catalog["cells"].values():
+                    _ensure_inside(logic, item["gds"])
+                    for view in ("cdl", "lef"):
+                        if view in item:
+                            _ensure_inside(logic, item[view])
             result["checks"]["stdcells"] = {"ok": True, "cells": count}
     except (KeyError, TypeError, RuntimeError, ValueError, OSError) as exc:
         result["ok"] = False
@@ -427,7 +452,12 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             return result
         sym_dir = pdk_dir / "frontend" / "symbols"
         placeholder = info.get("maturity") == "placeholder"
-        files = [sym_dir / "symbols.rnl", sym_dir / "example.sp"]
+        if is_stub:
+            files = [sym_dir / "symbols.rnl"]
+            if "stdcells" in caps:
+                files.append(pdk_dir / "stdcells/symbols.rnl")
+        else:
+            files = [sym_dir / "symbols.rnl", sym_dir / "example.sp"]
         ver = info.get("verification", {})
         if placeholder:
             files.extend(_ensure_inside(pdk_dir, c["reference_netlist"]) for c in ver.get("lvs_cases", []))
@@ -470,6 +500,12 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             result["errors"].append("laylark CLI not found (set LAYLARK_CLI or install laylark on PATH)")
             return result
         lay_work = pdk_dir / "backend" / "laylark"
+        if is_stub:
+            layout = caps["layout"]
+            root = pdk_dir / layout["laylark_root"]
+            run_cmd([laylark_bin, "check", layout["laylark_entry"]], root)
+            result["checks"]["laylark"] = {"ok": True, "scope": "interface", "cases": []}
+            return result
         lay_results = []
         for case, expected_n in info["layouts"].items():
             lay_results.append(check_laylark_case(laylark_bin, lay_work, case, expected_n, placeholder))
@@ -744,12 +780,26 @@ def fetch_models(pdk_dir: Path) -> Path:
     return target
 
 
+def write_archive(archive_path: Path, pdk_id: str, members: dict[str, bytes], *, exclusive=False):
+    with archive_path.open("xb" if exclusive else "wb") as raw_fh:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=FIXED_TAR_MTIME) as gz:
+            with tarfile.open(fileobj=gz, mode="w") as tar:
+                for rel_posix in sorted(members):
+                    mode = 0o755 if rel_posix.endswith((".py", ".sh")) else 0o644
+                    _add_file_to_tar(tar, f"{pdk_id}/{rel_posix}", members[rel_posix], mode=mode)
+
+
 def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Path | None, as_json: bool) -> int:
     pdk_dir = pdks[pdk_id]
     info = read_json(pdk_dir / "pdk.json")
     version = info["version"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    suffix = "full" if upstream_dir else ("complete" if info["pack_kind"] == "complete" else "adapter")
+    if info["pack_kind"] == "stub":
+        from scripts.stub import audit
+        audit(pdk_dir.resolve())
+        if upstream_dir:
+            raise ValueError("Stub packs cannot carry an upstream overlay")
+    suffix = "full" if upstream_dir else info["pack_kind"]
     archive_name = f"{pdk_id}-{version}-{suffix}.tar.gz"
     archive_path = out_dir / archive_name
     sha_path = out_dir / f"{archive_name}.sha256"
@@ -791,12 +841,7 @@ def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Pa
     ]
     members["SHA256SUMS"] = ("\n".join(sum_lines) + "\n").encode("utf-8")
 
-    with archive_path.open("wb") as raw_fh:
-        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=FIXED_TAR_MTIME) as gz:
-            with tarfile.open(fileobj=gz, mode="w") as tar:
-                for rel_posix in sorted(members):
-                    mode = 0o755 if rel_posix.endswith((".py", ".sh")) else 0o644
-                    _add_file_to_tar(tar, f"{pdk_id}/{rel_posix}", members[rel_posix], mode=mode)
+    write_archive(archive_path, pdk_id, members)
 
     archive_sha = sha256_file(archive_path)
     sha_path.write_bytes(f"{archive_sha}  {archive_name}\n".encode("utf-8"))
@@ -907,12 +952,29 @@ def main(argv: list[str] | None = None) -> int:
     p_hash.add_argument("id", nargs="?", help="Pack identifier or local pack directory")
     p_hash.add_argument("--write", action="store_true", help="Write updated SHA256SUMS files")
 
+    p_stub = sub.add_parser("export-stub", help="Export an interface-only client pack")
+    p_stub.add_argument("id", help="Pack ID or source directory")
+    p_stub.add_argument("--out", type=Path, required=True, help="Exact destination directory")
+    p_stub.add_argument("--tar", type=Path, help="Optional new .tar.gz file")
+    p_stub.add_argument("--json", action="store_true")
+
     p_init = sub.add_parser("init", help="Create a new placeholder pack under a parent directory")
     p_init.add_argument("id")
     p_init.add_argument("--kind", choices=("complete", "adapter", "synthetic"), required=True)
     p_init.add_argument("--out", type=Path, default=HERE)
     p_init.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.cmd == "export-stub":
+        from scripts.stub import export
+        try:
+            result = export(pdks.get(args.id, Path(args.id)), args.out, args.tar, sys.modules[__name__])
+        except (OSError, ValueError, TypeError, KeyError, SyntaxError, RuntimeError) as exc:
+            if args.json:
+                print(json.dumps({"ok": False, "error": str(exc)}))
+                return 1
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2) if args.json else f"Exported {result['id']} to {args.out}")
+        return 0
     if args.cmd == "init":
         return cmd_init(args.id, args.kind, args.out, args.json)
     if args.cmd in ("check", "hashes") and args.id and args.id not in pdks:

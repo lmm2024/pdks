@@ -110,7 +110,7 @@ def verilog(part):
     return "module " + part + "(" + ", ".join(header) + ");\n" + (("  " + body + "\n") if body else "") + "endmodule\n"
 
 
-def symbols(dest, node):
+def symbols(dest, node, *, include_example=True):
     pkg = "logic-" + node.lower()
     lines = ['@RNL(type="header") {', '  @VERSION("0.4");', f'  @PACKAGE(name="{pkg}", version="1.0");']
     body = []
@@ -138,6 +138,7 @@ def symbols(dest, node):
         example.append(f"X{i} " + " ".join(f"{x}{i}" for x in ports(part)) + " " + part)
         positions.append(f"*   #X{i} @PLACE({i % 5 * 32}, {-(i // 5) * 24});")
     write(dest/"symbols.rnl", "\n".join(lines+["}", "@RNL {"]+body+["}"]))
-    write(dest/"example.sp", "\n".join(example+["* @RNL {"]+positions+["* }", ".end"]))
+    if include_example:
+        write(dest/"example.sp", "\n".join(example+["* @RNL {"]+positions+["* }", ".end"]))
     write(dest/"cells.v", "// Technology-independent functional models. No delays.\n"+"\n".join(map(verilog, FUNCTIONS)))
     return pkg

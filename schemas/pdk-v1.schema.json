@@ -9,14 +9,37 @@
     "id",
     "version",
     "title",
-    "license",
-    "license_files",
     "pack_kind",
     "process",
     "symbols",
     "layouts",
     "capabilities"
   ],
+  "if": { "properties": { "pack_kind": { "const": "stub" } } },
+  "then": {
+    "required": ["maturity"],
+    "properties": {
+      "maturity": { "const": "placeholder" },
+      "layouts": { "maxProperties": 0 },
+      "capabilities": {
+        "properties": {
+          "layout": {
+            "required": ["laylark_root", "laylark_entry", "laylark_class", "stub_api_sha256"],
+            "properties": { "laylark_root": { "const": "backend/laylark/stub" } }
+          },
+          "models": { "$ref": "#/$defs/remote" },
+          "callbacks": { "$ref": "#/$defs/remote" },
+          "drc": { "$ref": "#/$defs/remote" },
+          "lvs": { "$ref": "#/$defs/remote" },
+          "pex": { "$ref": "#/$defs/remote" }
+        }
+      }
+    }
+  },
+  "else": {
+    "required": ["license", "license_files"],
+    "properties": { "layouts": { "minProperties": 1 } }
+  },
   "additionalProperties": false,
   "properties": {
     "schema": {
@@ -56,8 +79,8 @@
     },
     "pack_kind": {
       "type": "string",
-      "enum": ["complete", "adapter"],
-      "description": "'complete' includes self-contained simulation models and verification decks; 'adapter' tracks PlainAnalog adapters in Git while referencing large upstream foundry trees in upstream.json."
+      "enum": ["complete", "adapter", "stub"],
+      "description": "'complete' includes self-contained simulation models and verification decks; 'adapter' tracks PlainAnalog adapters in Git while referencing large upstream foundry trees in upstream.json. A stub carries just a client interface."
     },
     "process": {
       "type": "object",
@@ -112,7 +135,6 @@
     "layouts": {
       "type": "object",
       "description": "Map of Laylark config case names (under backend/laylark/<case>.json) to expected satisfied assertion counts at full check level.",
-      "minProperties": 1,
       "additionalProperties": {
         "type": "integer",
         "minimum": 0
@@ -190,6 +212,9 @@
     }
   },
   "$defs": {
+    "remote": {
+      "properties": { "status": { "const": "external" }, "entries": { "maxItems": 0 } }
+    },
     "capability": {
       "$ref": "#/$defs/fields",
       "unevaluatedProperties": false
@@ -197,6 +222,8 @@
     "layout": {
       "$ref": "#/$defs/fields",
       "properties": {
+        "laylark_class": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$" },
+        "stub_api_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "laylark_root": {
           "type": "string",
           "minLength": 1,
