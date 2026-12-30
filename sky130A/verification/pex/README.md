@@ -25,6 +25,11 @@ fits and this reduced model are estimates without signoff qualification.
   vias from shorting to the bottom metal during extraction.
   Keep the explicit capacitor in the schematic and label its access wires
   outside the plate. This geometric mask covers the regular PCell geometry.
+* The resistor markers 66/13 through 72/13 cut only their respective
+  conductors (poly, li1 and met1 through met5). Diffusion (65/20) is
+  outside this stack, so its 65/13 marker does not cut routing layers.
+  Keep the explicit resistor in the schematic. Contacts and routing on
+  the two ends remain available to RC extraction.
 
 From the pack directory, run the following example.
 

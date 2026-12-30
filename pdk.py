@@ -161,6 +161,16 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
 
     caps = info.get("capabilities")
     if isinstance(caps, dict):
+        sim = caps.get("simulation", {})
+        if not isinstance(sim, dict):
+            errors.append("capabilities.simulation must be an object")
+        elif "spinit" in sim:
+            path = sim["spinit"]
+            # External overlays can be absent during pack validation.
+            if (not isinstance(path, str) or not path or ":" in path or "\\" in path
+                    or path.startswith("/") or any(part in ("", ".", "..") for part in path.split("/"))
+                    or pdk_dir.resolve() not in (pdk_dir / path).resolve().parents):
+                errors.append("capabilities.simulation.spinit must be a pack-relative file path")
         for key in CAPABILITY_KEYS + (("stdcells",) if "stdcells" in caps else ()):
             cap = caps.get(key)
             if not isinstance(cap, dict):

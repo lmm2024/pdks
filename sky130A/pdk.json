@@ -124,9 +124,10 @@
         "lvs_sub": "VSS"
       },
       "entries": [
-        "verification/lvs/klayout/sky130.lvs"
+        "verification/lvs/klayout/sky130.lvs",
+        "verification/lvs/device_map.json"
       ],
-      "notes": "Supply a matching top-level SPICE netlist with explicit device dimensions, bulk pins and compatible model names. See README.md."
+      "notes": "Use verification/lvs/device_map.json once on supported X calls with numeric micrometre dimensions. Supply primitive SI references directly to pa-verify. See README.md for input conventions."
     },
     "pex": {
       "status": "ready",
@@ -155,6 +156,9 @@
         "stdcells/inv-lvs.spi"
       ],
       "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
+    },
+    "simulation": {
+      "spinit": "frontend/models/libs.tech/combined/spinit"
     }
   },
   "upstream": "upstream.json",

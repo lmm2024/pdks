@@ -162,6 +162,17 @@
       "additionalProperties": false,
       "properties": {
         "models": { "$ref": "#/$defs/capability" },
+        "simulation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spinit": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Optional pack-relative ngspice initialization file. May arrive with an external model overlay."
+            }
+          }
+        },
         "callbacks": { "$ref": "#/$defs/capability" },
         "symbols": { "$ref": "#/$defs/capability" },
         "layout": { "$ref": "#/$defs/layout" },

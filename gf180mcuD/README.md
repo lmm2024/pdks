@@ -49,6 +49,9 @@ python -B scripts/test_adapter_logic.py gf180mcuD gf180mcuD/frontend/models
 python -B pdk.py pack gf180mcuD --out dist --upstream-dir gf180mcuD/frontend/models
 ~~~
 
+The pinned simulation subset has no pack-specific `spinit`. Use the simulator
+initialization supplied by the installation.
+
 ## Physical verification
 
 From this pack directory with a Ruby-enabled headless `pa-verify` runtime,

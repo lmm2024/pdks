@@ -33,7 +33,7 @@ def extract(cli, tmp, pack, gds, *, schematic=None, control=False):
     return result, out.read_text(encoding="utf8")
 
 
-def capacitor(pack, sample, prefix):
+def sample_cell(pack, sample, prefix):
     layout = db.Layout()
     layout.read(str(pack / f"backend/samples/{sample}.gds"))
     cap, = (c for c in layout.each_cell() if c.name.lower().startswith(prefix))
@@ -52,7 +52,7 @@ def check_mom(cli, tmp, pack):
 
     # Compare each external lead of the full M1..M4 comb against the
     # same wire alone. Each layer is measured on its own distinct nets.
-    layout, cap = capacitor(pack, "main", "mom_")
+    layout, cap = sample_cell(pack, "main", "mom_")
     marker = layout.layer(*spec["layers"]["MOM"])
     assert cap.shapes(marker).size() == 1
     wires = layout.create_cell("WIRES")
@@ -78,7 +78,7 @@ def check_mom(cli, tmp, pack):
 
 
 def check_mim(cli, tmp, pack, top_layer):
-    layout, cap = capacitor(pack, "passives", "mim_")
+    layout, cap = sample_cell(pack, "passives", "mim_")
     layer = layout.layer(*top_layer)
     pads = db.Region(cap.begin_shapes_rec(layer)).merged()
     left, right = sorted((p.bbox() for p in pads.each()), key=lambda b: b.left)
@@ -88,6 +88,25 @@ def check_mim(cli, tmp, pack, top_layer):
     cap.write(str(gds))
     result, _ = extract(cli, tmp, pack, gds)
     assert {"plate", "rim"} <= result["per_net_cap_fF"].keys(), result
+
+
+def check_poly(cli, tmp, pack, metal):
+    layout, res = sample_cell(pack, "passives", "pres_")
+    layer = layout.layer(*metal)
+    # The series fixture has two single pads and two wider bridges.
+    pads = db.Region(res.begin_shapes_rec(layer)).merged()
+    a, b, *bridges = sorted((p.bbox() for p in pads.each()), key=lambda box: box.width())
+    assert len(bridges) == 2 and a.width() == b.width() < bridges[0].width()
+    for name, pad in (("rp", a), ("rn", b)):
+        res.shapes(layer).insert(db.Text(name, db.Trans(pad.center())))
+    gds = tmp / "poly.gds"
+    res.write(str(gds))
+    previous, _ = extract(cli, tmp, pack, gds, control=True)
+    current, _ = extract(cli, tmp, pack, gds)
+    ends = {"rp", "rn"}
+    assert any(set(net.split(",")) == ends for net in previous["per_net_res_ohm"]), previous
+    assert ends <= current["per_net_res_ohm"].keys(), current
+    assert current["nets_extracted"] == previous["nets_extracted"] + 3, current
 
 
 def check_logic(cli, tmp, pack):
@@ -114,4 +133,7 @@ if __name__ == "__main__":
         for node, layer in (("sky130A", (71, 20)), ("gf180mcuD", (81, 0))):
             check_mim(cli, tmp, ROOT / node, layer)
             print(f"{node}: MIM terminals remain separate")
+        for node, metal in (("sky130A", (68, 20)), ("gf180mcuD", (34, 0))):
+            check_poly(cli, tmp, ROOT / node, metal)
+            print(f"{node}: poly resistor short reproduced and removed")
         check_logic(cli, tmp, ROOT / "mock180")

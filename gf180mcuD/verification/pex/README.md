@@ -25,6 +25,11 @@ fits and this reduced model are estimates without signoff qualification.
   FuseTop regions. The Metal5 routing pad stays in the estimate.
   Keep the explicit capacitor in the schematic and label its access wires
   outside the plate. This geometric mask covers the regular PCell geometry.
+* RES_MK (110/5) cuts Poly2. The five metal resistor markers (110/11
+  through 110/15) each cut just the corresponding routing metal on 5LM.
+  Diffusion and well resistors are outside this interconnect stack.
+  Keep the explicit resistor in the schematic. Contacts and routing on
+  the two ends remain available to RC extraction.
 
 From the pack directory, run the following example.
 

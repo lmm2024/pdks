@@ -262,6 +262,60 @@
       "apply_to": [
         "Metal4"
       ]
+    },
+    {
+      "gds": [
+        110,
+        5
+      ],
+      "apply_to": [
+        "Poly2"
+      ]
+    },
+    {
+      "gds": [
+        110,
+        11
+      ],
+      "apply_to": [
+        "Metal1"
+      ]
+    },
+    {
+      "gds": [
+        110,
+        12
+      ],
+      "apply_to": [
+        "Metal2"
+      ]
+    },
+    {
+      "gds": [
+        110,
+        13
+      ],
+      "apply_to": [
+        "Metal3"
+      ]
+    },
+    {
+      "gds": [
+        110,
+        14
+      ],
+      "apply_to": [
+        "Metal4"
+      ]
+    },
+    {
+      "gds": [
+        110,
+        15
+      ],
+      "apply_to": [
+        "Metal5"
+      ]
     }
   ]
 }

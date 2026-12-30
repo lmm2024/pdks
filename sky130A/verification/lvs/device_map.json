@@ -1,0 +1,313 @@
+{
+  "schema": "plain-analog-lvs-device-map/1",
+  "mappings": {
+    "sky130_fd_pr__cap_mim_m3_1": {
+      "prefix": "C",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__model__cap_mim",
+      "drop_params": ["w", "l", "c", "mult"],
+      "param_transforms": [
+        {"op": "product", "inputs": ["w", "l"], "scale": 1e-12, "out": "A", "format": ".12g"},
+        {"op": "perimeter", "inputs": ["w", "l"], "scale": 1e-06, "out": "P", "format": ".12g"}
+      ],
+      "rename_params": {"mf": "m"}
+    },
+    "sky130_fd_pr__cap_mim_m3_2": {
+      "prefix": "C",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__model__cap_mim_m4",
+      "drop_params": ["w", "l", "c", "mult"],
+      "param_transforms": [
+        {"op": "product", "inputs": ["w", "l"], "scale": 1e-12, "out": "A", "format": ".12g"},
+        {"op": "perimeter", "inputs": ["w", "l"], "scale": 1e-06, "out": "P", "format": ".12g"}
+      ],
+      "rename_params": {"mf": "m"}
+    },
+    "sky130_fd_pr__nfet_01v8": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__nfet_01v8",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__nfet_01v8_lvt": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__nfet_01v8_lvt",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__nfet_03v3_nvt": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__nfet_03v3_nvt",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__nfet_05v0_nvt": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__nfet_05v0_nvt",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__nfet_g5v0d10v5": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__nfet_g5v0d10v5",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__pfet_01v8": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__pfet_01v8",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__pfet_01v8_hvt": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__pfet_01v8_hvt",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__pfet_01v8_lvt": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__pfet_01v8_lvt",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__pfet_g5v0d10v5": {
+      "prefix": "M",
+      "terminals": 4,
+      "lvs_device": "sky130_fd_pr__pfet_g5v0d10v5",
+      "drop_params": ["w", "l", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_l1": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_l1",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_m1": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_m1",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_m2": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_m2",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_m3": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_m3",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_m4": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_m4",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_m5": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_m5",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_generic_po": {
+      "prefix": "R",
+      "terminals": 2,
+      "lvs_device": "sky130_fd_pr__res_generic_po",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_high_po_0p35": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_high_po_0p35",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_high_po_0p69": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_high_po_0p69",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_high_po_1p41": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_high_po_1p41",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_high_po_2p85": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_high_po_2p85",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_high_po_5p73": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_high_po_5p73",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_xhigh_po_0p35": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_xhigh_po_0p35",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_xhigh_po_0p69": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_xhigh_po_0p69",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_xhigh_po_1p41": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_xhigh_po_1p41",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_xhigh_po_2p85": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_xhigh_po_2p85",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    },
+    "sky130_fd_pr__res_xhigh_po_5p73": {
+      "prefix": "R",
+      "terminals": 3,
+      "lvs_device": "sky130_fd_pr__res_xhigh_po_5p73",
+      "drop_params": ["w", "l", "r"],
+      "param_transforms": [
+        {"op": "scaled_ratio", "num": "w", "out": "W", "scale": 1e-06, "format": ".12g"},
+        {"op": "scaled_ratio", "num": "l", "out": "L", "scale": 1e-06, "format": ".12g"}
+      ],
+      "rename_params": {"mult": "m"}
+    }
+  }
+}

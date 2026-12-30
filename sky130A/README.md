@@ -49,6 +49,43 @@ python -B scripts/test_adapter_logic.py sky130A sky130A/frontend/models
 python -B pdk.py pack sky130A --out dist --upstream-dir sky130A/frontend/models
 ~~~
 
+After the download, `capabilities.simulation.spinit` points to
+`frontend/models/libs.tech/combined/spinit`. The project template loads
+its `set ngbehavior=hsa` directive with the simulator initialization file.
+
+## LVS input conventions
+
+The project template can apply [the LVS map](verification/lvs/device_map.json)
+to a copy of a simulation netlist. Use explicit **bare micrometre** numbers
+for `w` and `l`, for example the following macro calls.
+
+~~~spice
+X1 y a gnd sub sky130_fd_pr__nfet_01v8 w=0.65 l=0.15
+X2 y z sub sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=4
+X3 z gnd sky130_fd_pr__cap_mim_m3_1 w=6 l=6
+~~~
+
+The 28 mappings cover nine four-terminal MOS models, fixed-width high
+and extra-high poly resistors, generic poly and routing resistors, and
+two rectangular MIM models. MOS width is the aggregate width for one
+instance. Use explicit bulk terminals on four-terminal MOS and three-terminal
+resistors. For MOS and resistors the map scales W and L to metres. The
+MIM rules derive A in square metres and P in metres for the M3 or M4
+extraction class. Expand arrays and resolve parameter expressions first.
+The regression uses unit multiplicity. Verify other multiplicities separately.
+
+Apply this map once. The template also recognizes primitive instance
+prefixes, so feeding already scaled dimensions into this conversion would
+scale them twice. Pass an existing primitive reference such as
+`stdcells/inv-lvs.spi` directly to `pa-verify`. From the repository root,
+test the macro conversion and the three layouts with the following command. For series resistors
+represented as separate schematic instances, the test passes
+`--var schematic_simplify=true` to mirror layout series reduction.
+
+~~~sh
+python -B scripts/test_sky130_lvs.py --template ../project-template
+~~~
+
 ## Physical verification
 
 From this pack directory with a Ruby-enabled headless `pa-verify` runtime,
