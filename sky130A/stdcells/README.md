@@ -12,7 +12,8 @@ The placement box is the LEF size. Native rails and wells can overhang.
 The RNL symbol and SPICE wrapper present VDD and VSS and tie body pins
 to the corresponding supplies. Provide real well ties at layout level.
 
-Use [cells.sp](cells.sp) with the matching upstream device model overlay.
+Use [cells.sp](cells.sp) with the models bundled in the complete pack
+or fetched separately for a Git adapter.
 The source CDL has separate body connections. A standalone master's
 LVS requires the native pin order, appropriate substrate naming, model
 names and length units. [cells.v](cells.v) provides functional logic only.

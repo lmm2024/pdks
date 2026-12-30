@@ -79,6 +79,25 @@ jobs:
           done
           python -B pdk.py check --hashes --json
 
+      - name: Verify complete release packs without network access
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v')
+        run: |
+          offline=$(mktemp -d)
+          for pdk in sky130A gf180mcuD; do
+            python -B pdk.py pack "$pdk" --with-models --out dist
+            tar -xzf dist/"$pdk"-*-complete.tar.gz -C "$offline"
+          done
+          # Drop privileges before invoking any pack code in the empty network namespace.
+          sudo -n unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /bin/bash -eu -c '
+              cd "$1"
+              for pdk in sky130A gf180mcuD; do
+                python -B "$2/pdk.py" check "$1/$pdk" --tools --hashes --json
+                python -B "$2/scripts/test_adapter_logic.py" "$pdk" --unpacked "$1/$pdk"
+              done
+            ' offline "$offline" "$PWD"
+
       - name: Check starter manifests
         run: |
           for kind in complete adapter synthetic; do

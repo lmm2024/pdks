@@ -9,7 +9,7 @@ Commands:
   python pdk.py check [id|directory] [--tools] [--hashes] [--json]
   python pdk.py fetch-models sky130A|gf180mcuD
   python pdk.py export-stub <id|dir> --out DIR [--tar FILE] [--json]
-  python pdk.py pack <id> --out DIR [--upstream-dir PATH] [--json]
+  python pdk.py pack <id> --out DIR [--with-models] [--upstream-dir PATH | --model-cache DIR] [--json]
   python pdk.py hashes [id] [--write]
 """
 from __future__ import annotations
@@ -722,8 +722,8 @@ def _add_file_to_tar(tar: tarfile.TarFile, arcname: str, data: bytes, mode: int 
     tar.addfile(ti, io.BytesIO(data))
 
 
-def _extract_models(stream, stage: Path, variant: str, subpaths: list[str]) -> None:
-    prefixes = tuple(f"{variant}/{sub}/" for sub in subpaths)
+def _extract_models(stream, stage: Path, variant: str, overlay: dict) -> None:
+    prefixes = tuple(f"{variant}/{sub}/" for sub in overlay["upstream_subpaths"])
     with tarfile.open(fileobj=stream, mode="r|") as tar:
         for member in tar:
             if not member.name.startswith(prefixes) or member.isdir():
@@ -732,24 +732,66 @@ def _extract_models(stream, stage: Path, variant: str, subpaths: list[str]) -> N
             parts = member.name.split("/")[1:]
             if not member.isfile() or any(p in ("", ".", "..") or "\\" in p or ":" in p for p in parts):
                 raise ValueError(f"Invalid model file in release: {member.name}")
+            if not _include_model("/".join(parts), overlay):
+                continue
             dest = stage.joinpath(*parts)
             dest.parent.mkdir(parents=True, exist_ok=True)
             with tar.extractfile(member) as src, dest.open("xb") as out:
                 shutil.copyfileobj(src, out)
 
 
-def fetch_models(pdk_dir: Path) -> Path:
-    """Install a verified Volare subset without activating a global variant."""
-    from urllib.request import urlopen
+def _include_model(name: str, overlay: dict) -> bool:
+    return not any(name == prefix or name.startswith(prefix + "/")
+                   for prefix in overlay.get("exclude_subpaths", []))
 
+
+def _model_plan(pdk_dir: Path) -> tuple[dict, dict]:
     meta = read_json(pdk_dir / "upstream.json")
     volare = meta["volare"]
     overlay, = meta["overlays"]
-    target = pdk_dir / "frontend/models"
     if overlay["target_path"] != "frontend/models" or volare["variant"] != pdk_dir.name:
         raise ValueError("Model overlay does not match this adapter")
-    if target.exists():
-        raise RuntimeError(f"{target} already exists. Move it aside before fetching a new overlay.")
+    for name in overlay["upstream_subpaths"] + overlay["entries"]:
+        if any(part in ("", ".", "..") or "\\" in part or ":" in part for part in name.split("/")):
+            raise ValueError(f"Invalid model path: {name}")
+    return volare, overlay
+
+
+def _model_files(root: Path, overlay: dict) -> dict[str, bytes]:
+    """Accept a local variant or an installed pack. Select and verify the same tree for both."""
+    target = overlay["target_path"]
+    if (root / target).is_dir():
+        root = root / target
+    root = root.resolve()
+    files = {}
+    for sub in overlay["upstream_subpaths"]:
+        folder = root / sub
+        if not folder.is_dir() or root not in folder.resolve().parents:
+            raise ValueError(f"Missing or invalid model directory: {sub}")
+        for file in folder.rglob("*"):
+            rel = file.relative_to(root).as_posix()
+            if not _include_model(rel, overlay) or not file.is_file():
+                continue
+            if root not in file.resolve().parents or any(c in rel for c in "\\:\r\n"):
+                raise ValueError(f"Invalid model file: {rel}")
+            files[rel] = file.read_bytes()
+    for entry in overlay["entries"]:
+        if Path(entry).relative_to(target).as_posix() not in files:
+            raise ValueError(f"Missing model entry: {entry}")
+    # Same sorted UTF-8 format as SHA256SUMS, relative to the overlay root.
+    if "tree_sha256" in overlay:
+        digest = hashlib.sha256()
+        for name in sorted(files):
+            digest.update(f"{hashlib.sha256(files[name]).hexdigest()}  {name}\n".encode("utf8"))
+        if digest.hexdigest() != overlay["tree_sha256"]:
+            raise ValueError("Model tree SHA-256 mismatch. Use the pinned model version in upstream.json.")
+    return {f"{target}/{name}": data for name, data in files.items()}
+
+
+def _download_models(volare: dict, overlay: dict, stage: Path, cache: Path | None = None) -> dict[str, bytes]:
+    """Expand only verified assets. Cache names are pinned digests, independent of the variant."""
+    from urllib.request import urlopen
+
     try:
         from compression.zstd import open as open_zstd  # Python 3.14+
     except ImportError:
@@ -758,26 +800,72 @@ def fetch_models(pdk_dir: Path) -> Path:
         except ImportError as exc:
             raise RuntimeError("Use Python 3.14+ or install zstandard with python -m pip install zstandard") from exc
 
-    # Stage on the same filesystem so a failed download cannot expose a partial tree.
+    if cache is not None:
+        cache.mkdir(parents=True, exist_ok=True)
+    for asset in volare["assets"]:
+        digest = asset["sha256"]
+        if not re.fullmatch("[0-9a-f]{64}", digest):
+            raise ValueError("Invalid model archive SHA-256")
+        archive = (cache if cache is not None else stage.parent) / digest
+        if not archive.is_file():
+            print(f"Fetching {asset['url']}", file=sys.stderr)
+            with tempfile.TemporaryDirectory(dir=archive.parent) as tmp:
+                part = Path(tmp) / "asset.tar.zst"
+                with urlopen(asset["url"], timeout=120) as src, part.open("wb") as out:
+                    shutil.copyfileobj(src, out, length=1024 * 1024)
+                if sha256_file(part) != digest:
+                    raise ValueError(f"SHA-256 mismatch for {asset['url']}")
+                part.replace(archive)
+        elif sha256_file(archive) != digest:
+            raise ValueError(f"Cached archive SHA-256 mismatch: {archive.name}")
+        with open_zstd(archive, "rb") as stream:
+            _extract_models(stream, stage, volare["variant"], overlay)
+    return _model_files(stage, overlay)
+
+
+def fetch_models(pdk_dir: Path) -> Path:
+    """Install a verified Volare subset without activating a global variant."""
+    volare, overlay = _model_plan(pdk_dir)
+    target = pdk_dir / overlay["target_path"]
+    if target.exists():
+        raise RuntimeError(f"{target} already exists. Move it aside before fetching a new overlay.")
     with tempfile.TemporaryDirectory(dir=pdk_dir.parent, prefix=".volare-") as tmp:
         stage = Path(tmp) / "models"
-        archive = Path(tmp) / "asset.tar.zst"
-        for asset in volare["assets"]:
-            print(f"Fetching {asset['url']}", file=sys.stderr)
-            with urlopen(asset["url"], timeout=120) as src, archive.open("wb") as out:
-                shutil.copyfileobj(src, out, length=1024 * 1024)
-            if sha256_file(archive) != asset["sha256"]:
-                raise ValueError(f"SHA-256 mismatch for {asset['url']}")
-            with open_zstd(archive, "rb") as stream:
-                _extract_models(stream, stage, volare["variant"], overlay["upstream_subpaths"])
-        for sub in overlay["upstream_subpaths"]:
-            if not (stage / sub).is_dir():
-                raise ValueError(f"Missing model directory: {sub}")
-        for entry in overlay["entries"]:
-            if not (stage / Path(entry).relative_to(overlay["target_path"])).is_file():
-                raise ValueError(f"Missing model entry: {entry}")
+        _download_models(volare, overlay, stage)
         stage.rename(target)
     return target
+
+
+def _complete_models(pdk_dir: Path, info: dict, members: dict[str, bytes],
+                     upstream_dir: Path | None, cache: Path | None) -> int:
+    """Promote an adapter in memory. The source manifest and model directory stay untouched."""
+    if info["pack_kind"] != "adapter" or info.get("upstream") != "upstream.json":
+        raise ValueError("--with-models requires an adapter with an upstream.json model overlay")
+    if cache and (cache.resolve() == pdk_dir.resolve() or pdk_dir.resolve() in cache.resolve().parents):
+        raise ValueError("Use a model cache outside the source pack")
+    volare, overlay = _model_plan(pdk_dir)
+    local = pdk_dir / overlay["target_path"]
+    if upstream_dir is not None:
+        models = _model_files(upstream_dir, overlay)
+    elif cache is None and local.is_dir() and overlay.get("tree_sha256"):
+        models = _model_files(local, overlay)
+    else:
+        with tempfile.TemporaryDirectory(prefix="pdk-models-") as tmp:
+            models = _download_models(volare, overlay, Path(tmp) / "models", cache)
+
+    caps = info["capabilities"]
+    description = overlay.get("purpose", "Device models")
+    caps["models"].update(status="ready", entries=overlay["entries"],
+                          notes=description + ". Included for offline simulation.")
+    sim = caps.get("simulation", {})
+    if sim.get("spinit"):
+        if sim["spinit"] not in models:
+            raise ValueError("Missing ngspice initialization file in model overlay")
+        sim.update(status="ready", entries=[sim["spinit"]], notes="Included ngspice initialization file.")
+    info["pack_kind"] = "complete"
+    members.update(models)
+    members["pdk.json"] = (json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode("utf8")
+    return len(models)
 
 
 def write_archive(archive_path: Path, pdk_id: str, members: dict[str, bytes], *, exclusive=False):
@@ -789,7 +877,8 @@ def write_archive(archive_path: Path, pdk_id: str, members: dict[str, bytes], *,
                     _add_file_to_tar(tar, f"{pdk_id}/{rel_posix}", members[rel_posix], mode=mode)
 
 
-def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Path | None, as_json: bool) -> int:
+def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Path | None,
+             as_json: bool, *, with_models: bool = False, model_cache: Path | None = None) -> int:
     pdk_dir = pdks[pdk_id]
     info = read_json(pdk_dir / "pdk.json")
     version = info["version"]
@@ -799,7 +888,7 @@ def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Pa
         audit(pdk_dir.resolve())
         if upstream_dir:
             raise ValueError("Stub packs cannot carry an upstream overlay")
-    suffix = "full" if upstream_dir else info["pack_kind"]
+    suffix = "complete" if with_models else ("full" if upstream_dir else info["pack_kind"])
     archive_name = f"{pdk_id}-{version}-{suffix}.tar.gz"
     archive_path = out_dir / archive_name
     sha_path = out_dir / f"{archive_name}.sha256"
@@ -811,7 +900,9 @@ def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Pa
 
     # Optional upstream overlay for full release bundles
     overlaid_count = 0
-    if upstream_dir is not None:
+    if with_models:
+        overlaid_count = _complete_models(pdk_dir, info, members, upstream_dir, model_cache)
+    elif upstream_dir is not None:
         up_manifest_rel = info.get("upstream")
         if not up_manifest_rel:
             raise RuntimeError(f"{pdk_id} does not declare an upstream.json overlay manifest")
@@ -945,7 +1036,10 @@ def main(argv: list[str] | None = None) -> int:
     p_pack = sub.add_parser("pack", help="Build a reproducible release .tar.gz + .sha256")
     p_pack.add_argument("id", choices=sorted(pdks))
     p_pack.add_argument("--out", type=Path, default=HERE / "dist", help="Output directory for tarball and checksum")
-    p_pack.add_argument("--upstream-dir", type=Path, default=None, help="Optional upstream open_pdks root to overlay")
+    p_pack.add_argument("--with-models", action="store_true", help="Build an offline complete pack from an adapter")
+    model_source = p_pack.add_mutually_exclusive_group()
+    model_source.add_argument("--upstream-dir", type=Path, help="Local variant, model directory or installed pack")
+    model_source.add_argument("--model-cache", type=Path, help="Cache verified compressed model archives by SHA-256")
     p_pack.add_argument("--json", action="store_true")
 
     p_hash = sub.add_parser("hashes", help="Compute or update SHA256SUMS for one or all packs")
@@ -1002,7 +1096,16 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(str(exc))
         return 0
     if args.cmd == "pack":
-        return cmd_pack(pdks, args.id, args.out, args.upstream_dir, args.json)
+        if args.model_cache and not args.with_models:
+            parser.error("--model-cache requires --with-models")
+        try:
+            return cmd_pack(pdks, args.id, args.out, args.upstream_dir, args.json,
+                            with_models=args.with_models, model_cache=args.model_cache)
+        except (OSError, RuntimeError, ValueError, tarfile.TarError) as exc:
+            if args.json:
+                print(json.dumps({"ok": False, "error": str(exc)}))
+                return 1
+            parser.error(str(exc))
 
     # cmd == "check"
     targets = [args.id] if args.id else sorted(pdks)

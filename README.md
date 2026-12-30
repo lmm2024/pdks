@@ -5,6 +5,37 @@ flow. The same five-transistor OTA netlist drives ngspice, RNL, Laylark
 parameter checks and the layout comparison. The mock processes are
 **placeholders only. Never use them for tapeout.**
 
+## Offline installation (recommended)
+
+All eight [v0.2.2 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.2.2)
+are **complete**. Download the `*-complete.tar.gz` asset for your process
+and the release `SHA256SUMS`. Choose the release assets instead of GitHub's
+automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.2.2/sky130A-0.2.2-complete.tar.gz)
+and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.2.2/gf180mcuD-0.2.2-complete.tar.gz)
+assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
+The packs require no network access after extraction.
+
+A PDK archive contains data and tests. Bring the tools separately or choose
+a [PlainAnalog tools offline bundle](https://github.com/plain-analog/tools/releases)
+that includes the v0.2.2 complete packs and verification engine. Copy
+`pdk.py` from this version of the checkout for the optional manager checks.
+
+For example, in a fresh directory with the selected archive, checksums
+and manager, run the following commands. On Windows, use `Get-FileHash`
+to compare the archive with its row in `SHA256SUMS`.
+
+~~~sh
+sha256sum --ignore-missing -c SHA256SUMS
+tar -xzf sky130A-0.2.2-complete.tar.gz
+python -B pdk.py check ./sky130A --hashes --json
+cd sky130A
+ngspice -b smoke.cir
+~~~
+
+Each pack has a second `SHA256SUMS` covering its files. The same procedure
+works with gf180mcuD. Use the named adapter's README for model sections,
+power supplies and physical checks.
+
 ## Quick start
 
 The manager runs on Python 3.9+ with the standard library. Full verification
@@ -40,13 +71,17 @@ python mock180/verification/run_klayout.py lvs --gds out/ota/layout.gds --top ot
 The six [OpenPDK](https://github.com/ted-team/openpdk) packs each ship
 eight devices, 17 drawing layers, four metals, a 1 nm DBU, three simulation
 corners and three layout suites. The node names identify teaching examples.
-Only device simulation on the two adapters needs an upstream model overlay.
-Use the [sky130A](sky130A/README.md#fetch-simulation-models) or
-[gf180mcuD](gf180mcuD/README.md#fetch-simulation-models) one-command download.
-The helper verifies release archives before installing the selected variant
-under its local `frontend/models/` directory.
+The table shows the **Git checkout**. To keep the repository small,
+Git excludes the upstream model files. Clone users can extract a complete
+release in a separate directory or fetch the pinned models into the
+ignored directories on a connected machine.
 
-| Pack | Kind | Nominal VDD | Grid | Scope |
+~~~sh
+uv run --no-project --with zstandard python -B pdk.py fetch-models sky130A
+uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
+~~~
+
+| Pack | Git kind | Nominal VDD | Grid | Scope |
 | --- | --- | --- | --- | --- |
 | [mock180](mock180/README.md) | complete | 1.8 V | 5 nm | Primary reference |
 | [mock130](mock130/README.md) | complete | 1.2 V | 5 nm | Synthetic |
@@ -116,7 +151,9 @@ packs. The second routes physical checks through the installed CLI.
 The third checks MOM leads, resistor nets, MIM plate isolation and all
 21 mock180 standard-cell RC estimates. For adapter simulation,
 use `python -B scripts/test_adapter_logic.py ID VARIANT_ROOT` with the
-matching open_pdks model installation. These suites run separately from
+matching open_pdks model installation. To exercise an extracted release, use
+`python -B scripts/test_adapter_logic.py sky130A --unpacked PATH_TO_SKY130A`.
+This checks the shipped inverter and 19 logic functions. These suites run separately from
 `pdk.py check --tools`.
 
 Rebuild teaching packs with `python -B scripts/generate_openpdk_mocks.py`.
@@ -173,6 +210,22 @@ Designs that inspect physical regions, routing rules or exact pin shapes may
 fail `--deep` locally. Reassemble with the real mount and run full checks
 on the server. The exporter targets the declarative Laylark and RNL subsets
 used by these packs. Unsupported syntax or a layer collision aborts export.
+
+## Package models for offline use
+
+~~~sh
+uv run --no-project --with zstandard python -B pdk.py pack sky130A --with-models --model-cache dist/cache --out dist
+python -B pdk.py pack gf180mcuD --with-models --upstream-dir gf180mcuD/frontend/models --out dist
+~~~
+
+The first command verifies the compressed archives before extraction
+and caches them by SHA-256. A complete cache also works offline.
+Without a cache argument, `--with-models` uses an existing verified
+`frontend/models/` tree or downloads the pinned archives. The second
+command requires only a local model tree. Both paths verify the selected
+files against the model tree digest in `upstream.json`. Packaging changes
+the manifest and checksums inside the archive only. Plain `pack` on a
+Git adapter still builds a model-free adapter without network access.
 
 ## Build and convert
 

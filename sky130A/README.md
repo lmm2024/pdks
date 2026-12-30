@@ -1,17 +1,40 @@
-# `sky130A` — SkyWater 130 nm CMOS Open PDK Adapter Pack
+# `sky130A` — SkyWater 130 nm CMOS Open PDK
 
-PlainAnalog **`plain-analog-pdk/1`** adapter pack for the open-source SkyWater SKY130A
+PlainAnalog **`plain-analog-pdk/1`** pack for the open-source SkyWater SKY130A
 130 nm CMOS process (`5M` backend stack with local interconnect, high-resistance poly,
 and MIM capacitors).
 
 See [`devices.csv`](devices.csv) · [`pdk.json`](pdk.json) · [`ORIGIN.md`](ORIGIN.md) · [`upstream.json`](upstream.json) · [RNL Usage](frontend/symbols/README.md).
+
+## Offline use (recommended)
+
+Download [`sky130A-0.2.2-complete.tar.gz`](https://github.com/plain-analog/pdks/releases/download/v0.2.2/sky130A-0.2.2-complete.tar.gz)
+and verify it against the [release checksums](https://github.com/plain-analog/pdks/releases/download/v0.2.2/SHA256SUMS).
+The complete archive and tools offline bundles containing this version
+include the pinned Apache-2.0 models. No model download is needed.
+Install ngspice, RNL, Laylark and the pa-verify runtime separately if
+you are using the standalone PDK archive.
+
+~~~sh
+tar -xzf sky130A-0.2.2-complete.tar.gz
+cd sky130A
+ngspice -b smoke.cir
+~~~
+
+The [inverter test](smoke.cir) uses the 1.8 V standard cell at the `tt`
+corner. Expect `voh` and `recovered` near 1.8 V and `vol` near zero.
+Use these directives with the working directory set to the extracted pack root.
+
+~~~spice
+.lib "frontend/models/libs.tech/ngspice/sky130.lib.spice" tt
+~~~
 
 ## Local checks
 
 Python 3.9+ with Tcl support runs 60 device callbacks without a display.
 Install the Python Tk binding if your distribution separates it. Layout,
 symbols, interconnect data and the selected cell library are local.
-Only device simulation needs the upstream models.
+The Git adapter needs a model overlay for device simulation.
 
 From the repository root run the following commands.
 
@@ -25,7 +48,9 @@ python pdk.py pack sky130A --out dist
 
 ## Fetch simulation models
 
-From a repository checkout, run this one command with [uv](https://docs.astral.sh/uv/).
+The Git checkout excludes the model files. Either extract the complete
+release separately or run this command from the checkout on a connected
+machine with [uv](https://docs.astral.sh/uv/).
 
 ~~~sh
 uv run --no-project --with zstandard python -B pdk.py fetch-models sky130A
@@ -36,7 +61,7 @@ command is `python -B pdk.py fetch-models sky130A`. Both use the
 [pinned Volare release](https://github.com/chipfoundry/volare/releases/tag/sky130-c6d73a35f524070e85faff4a6a9eef49553ebc2b)
 directly. The helper downloads common.tar.zst and sky130_fd_pr.tar.zst (20.8 MB total),
 checks each SHA-256 and streams just the listed model directories into
-`sky130A/frontend/models/` (about 54.8 MB). It leaves any existing overlay
+`sky130A/frontend/models/` (about 54.7 MB). It leaves any existing overlay
 untouched. This avoids global variant switching and Windows file locks
 (WinError 32) during `volare enable`.
 
@@ -46,10 +71,10 @@ snapshot. Use the release URL or the helper for models.
 
 ~~~sh
 python -B scripts/test_adapter_logic.py sky130A sky130A/frontend/models
-python -B pdk.py pack sky130A --out dist --upstream-dir sky130A/frontend/models
+python -B pdk.py pack sky130A --with-models --out dist --upstream-dir sky130A/frontend/models
 ~~~
 
-After the download, `capabilities.simulation.spinit` points to
+In a complete pack or after the download, `capabilities.simulation.spinit` points to
 `frontend/models/libs.tech/combined/spinit`. The project template loads
 its `set ngbehavior=hsa` directive with the simulator initialization file.
 

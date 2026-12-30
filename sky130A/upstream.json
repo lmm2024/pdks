@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk-upstream/1",
   "id": "sky130A",
-  "description": "Only device models require an upstream overlay. The selected standard cells are included.",
+  "description": "The Git adapter and the offline complete pack share the same model pins and standard cells.",
   "provenance": {
     "foundry": "SkyWater Technology",
     "pdk_repo": "https://github.com/google/skywater-pdk",
@@ -43,7 +43,11 @@
         "frontend/models/libs.tech/ngspice/sky130.lib.spice",
         "frontend/models/libs.tech/combined/sky130.lib.spice"
       ],
-      "purpose": "ngspice BSIM4 and passive device models (tt, ff, ss, fs, sf corners)"
+      "purpose": "ngspice BSIM4 and passive device models (tt, ff, ss, fs, sf corners)",
+      "tree_sha256": "a27b8913ffb7e552f59a0cb4663123ef6d2422d8e299cae24d3e17df8f76b68b",
+      "exclude_subpaths": [
+        "libs.tech/combined/test"
+      ]
     }
   ],
   "stdcells": {

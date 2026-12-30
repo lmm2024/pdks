@@ -120,10 +120,22 @@ layer and datatype. Check fallbacks, visibility, drawing order and any
 unusual bitmap size manually. It does not execute technology procedures,
 infer design rules or generate PCells.
 
-For adapters the hash and archive commands exclude the frontend/models overlay.
-Keep tracked instructions outside this tree.
-Use `pdk.py pack ID --out dist --upstream-dir ROOT` only for a reviewed,
-redistributable overlay. Verify the resulting tar member list and licenses.
+For adapters the source hash and default archive exclude the model overlay.
+Use `pdk.py pack ID --with-models --out dist` to make a complete archive
+from pinned Volare assets. Use `--model-cache DIR` to retain compressed
+archives by digest, or `--upstream-dir ROOT` to supply local files.
+The latter accepts a variant root, a model directory or a pack containing
+`frontend/models`. The old `--upstream-dir` alone retains the full overlay
+format. Use both `--upstream-dir` and `--with-models` for offline releases.
+
+Declare a single frontend/models overlay in `upstream.json`. Review
+`upstream_subpaths`, optional `exclude_subpaths` and pack-relative model
+`entries`. The `tree_sha256` field locks the selected subset. Hash UTF-8
+lines in the same format as SHA256SUMS, sorted by case-sensitive POSIX
+path relative to frontend/models, with two spaces after each digest and
+a final LF. Check the model license, file list and notices before release.
+Verify a clean extraction with `pdk.py check DIR --hashes --tools --json`
+and run a circuit against the extracted models while offline.
 
 ## 4. Keep private bindings local
 

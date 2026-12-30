@@ -1,0 +1,14 @@
+* Offline gf180mcuD transistor-level inverter test. Run ngspice -b smoke.cir here.
+.include "frontend/models/libs.tech/ngspice/design.ngspice"
+.lib "frontend/models/libs.tech/ngspice/sm141064.ngspice" typical
+.include "stdcells/cells.sp"
+VDD vdd 0 5
+VIN a 0 PULSE(0 5 2n 100p 100p 5n 10n)
+XINV a y vdd 0 INV_X1
+CL y 0 10f
+.tran 20p 10n
+.measure tran supply FIND v(vdd) AT=1n
+.measure tran voh FIND v(y) AT=1n
+.measure tran vol FIND v(y) AT=5n
+.measure tran recovered FIND v(y) AT=9n
+.end

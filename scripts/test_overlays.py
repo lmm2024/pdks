@@ -1,8 +1,10 @@
 """Offline checks of the adapter release metadata and selective model import."""
+from contextlib import redirect_stdout
 import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
 import tarfile
 import tempfile
@@ -28,6 +30,8 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(spec["tag"], tag)
             self.assertEqual(spec["command"], f"python -B pdk.py fetch-models {pack}")
             self.assertTrue(spec["assets"])
+            self.assertRegex(pdk.read_json(ROOT / pack / "upstream.json")["overlays"][0]["tree_sha256"],
+                             "^[0-9a-f]{64}$")
             for asset in spec["assets"]:
                 self.assertTrue(asset["url"].startswith(f"https://github.com/chipfoundry/volare/releases/download/{tag}/"))
                 self.assertRegex(asset["sha256"], "^[0-9a-f]{64}$")
@@ -38,6 +42,7 @@ class ModelTests(unittest.TestCase):
             (pack / "frontend").mkdir(parents=True)
             spec = pdk.read_json(ROOT / pack.name / "upstream.json")
             overlay = spec["overlays"][0]
+            overlay.pop("tree_sha256")  # The tiny fixture has its own archive digest.
             expected = [Path(p).relative_to("frontend/models") for p in overlay["entries"]]
             expected.append(Path("libs.ref/sky130_fd_pr/spice/example.spice"))
             buf = io.BytesIO()
@@ -64,6 +69,76 @@ class ModelTests(unittest.TestCase):
             self.assertCountEqual([p.relative_to(target) for p in target.rglob("*") if p.is_file()], expected)
             with self.assertRaisesRegex(RuntimeError, "already exists"):
                 pdk.fetch_models(pack)
+
+    def test_offline_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            node = "sky130A"
+            pack = root / node
+            shutil.copytree(ROOT / node, pack, ignore=shutil.ignore_patterns("models", "__pycache__"))
+            info = pdk.read_json(pack / "pdk.json")
+            meta = pdk.read_json(pack / "upstream.json")
+            spec = meta["overlays"][0]
+            files = {k.removeprefix("frontend/models/"): b"* test" for k in spec["entries"]}
+            spinit = info["capabilities"]["simulation"]["spinit"]
+            files[spinit.removeprefix("frontend/models/")] = b"set ngbehavior=hsa"
+            files["libs.ref/sky130_fd_pr/spice/device.spice"] = b"* test device"
+            tree = "".join(f"{hashlib.sha256(data).hexdigest()}  {name}\n"
+                           for name, data in sorted(files.items()))
+            spec["tree_sha256"] = hashlib.sha256(tree.encode()).hexdigest()
+            raw = io.BytesIO()
+            with tarfile.open(fileobj=raw, mode="w") as ar:
+                for name, data in {**files, "libs.tech/combined/test/extra.log": b"omit"}.items():
+                    member = tarfile.TarInfo(node + "/" + name)
+                    member.size = len(data)
+                    ar.addfile(member, io.BytesIO(data))
+            asset = zstd.compress(raw.getvalue())
+            pin = hashlib.sha256(asset).hexdigest()
+            meta["volare"]["assets"] = [dict(url="https://example.org/test", sha256=pin)]
+            (pack / "upstream.json").write_text(json.dumps(meta), encoding="utf8")
+
+            def build(**options):
+                stdout = io.StringIO()
+                with redirect_stdout(stdout):
+                    pdk.cmd_pack({node: pack}, node, root / "dist", options.pop("local", None), True, **options)
+                return json.loads(stdout.getvalue())
+
+            cache = root / "cache"
+            with patch("urllib.request.urlopen", return_value=io.BytesIO(asset)):
+                result = build(with_models=True, model_cache=cache)
+            self.assertEqual(result["variant"], "complete")
+            self.assertEqual(result["overlaid_upstream_files"], len(files))
+            self.assertFalse((pack / "frontend/models").exists())
+            self.assertEqual(pdk.read_json(pack / "pdk.json"), info)
+            installed = root / "offline" / node
+            with tarfile.open(result["archive"]) as ar:
+                for member in ar:
+                    dest = installed / Path(member.name).relative_to(node)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(ar.extractfile(member).read())
+            unpacked = pdk.read_json(installed / "pdk.json")
+            self.assertEqual(unpacked["pack_kind"], "complete")
+            self.assertEqual(unpacked["capabilities"]["models"]["status"], "ready")
+            self.assertEqual(unpacked["capabilities"]["models"]["entries"], spec["entries"])
+            self.assertEqual(unpacked["capabilities"]["simulation"]["entries"], [spinit])
+            self.assertEqual(pdk.read_json(installed / "upstream.json"), meta)
+            self.assertTrue(pdk.check_pdk(installed, False, True)["ok"])
+            with patch("urllib.request.urlopen", side_effect=AssertionError("unexpected download")):
+                self.assertEqual(build()["variant"], "adapter")
+                for options in (dict(model_cache=cache), dict(local=installed),
+                                dict(local=installed / "frontend/models")):
+                    self.assertEqual(build(with_models=True, **options)["sha256"], result["sha256"])
+                (cache / pin).write_bytes(b"corrupt")
+                with self.assertRaisesRegex(ValueError, "Cached archive SHA-256 mismatch"):
+                    build(with_models=True, model_cache=cache)
+                (installed / spinit).write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "tree SHA-256 mismatch"):
+                    build(with_models=True, local=installed)
+                (installed / spinit).unlink()
+                with self.assertRaisesRegex(ValueError, "initialization file"):
+                    spec.pop("tree_sha256")
+                    (pack / "upstream.json").write_text(json.dumps(meta), encoding="utf8")
+                    build(with_models=True, local=installed)
 
 
 if __name__ == "__main__":

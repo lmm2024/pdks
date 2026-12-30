@@ -38,7 +38,12 @@
   [`LICENSE-GPL-3.0`](LICENSE-GPL-3.0)).
 - PlainAnalog packaging scripts and manifests: **MIT License** (see repository root `LICENSE`).
 
-## External model overlay
+## Simulation models
 
-The upstream SPICE device model tree is excluded from Git.
+The upstream model tree is excluded from Git. Complete release archives
+include the Apache-2.0 model subset selected from the Volare tag in
+`upstream.json`. Its model revision is separate from the adapter source
+snapshot above. The model files retain their original notices. The
+archive pins and the relative file manifest digest identify the exact subset.
+The combined model test directory is omitted.
 See [upstream.json](upstream.json) for model directories and the full cell library.
