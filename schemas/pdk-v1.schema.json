@@ -164,7 +164,8 @@
         "models": { "$ref": "#/$defs/capability" },
         "simulation": {
           "type": "object",
-          "additionalProperties": false,
+          "unevaluatedProperties": false,
+          "$ref": "#/$defs/fields",
           "properties": {
             "spinit": {
               "type": "string",

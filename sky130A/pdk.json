@@ -158,6 +158,12 @@
       "notes": "21 portable names including two physical cells. See catalog.json for GDS and pin order."
     },
     "simulation": {
+      "status": "external",
+      "tool": "ngspice",
+      "entries": [
+        "upstream.json"
+      ],
+      "notes": "The optional ngspice initialization file is part of the external model overlay.",
       "spinit": "frontend/models/libs.tech/combined/spinit"
     }
   },

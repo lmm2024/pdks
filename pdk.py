@@ -171,7 +171,7 @@ def validate_manifest(pdk_dir: Path, info: dict) -> list[str]:
                     or path.startswith("/") or any(part in ("", ".", "..") for part in path.split("/"))
                     or pdk_dir.resolve() not in (pdk_dir / path).resolve().parents):
                 errors.append("capabilities.simulation.spinit must be a pack-relative file path")
-        for key in CAPABILITY_KEYS + (("stdcells",) if "stdcells" in caps else ()):
+        for key in CAPABILITY_KEYS + tuple(k for k in ("stdcells", "simulation") if k in caps):
             cap = caps.get(key)
             if not isinstance(cap, dict):
                 errors.append(f"capabilities.{key} missing")
