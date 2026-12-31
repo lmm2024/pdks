@@ -52,11 +52,12 @@
     "toa": {
       "description": "Optional sealed Laylark technology library for hash-bound designs.",
       "type": "object",
-      "required": ["laylark_tech", "library_root", "source_list"],
+      "required": ["laylark_tech", "object_path", "library_root", "label"],
       "properties": {
         "laylark_tech": { "type": "string", "pattern": "^lay_[0-9a-f]{40}$" },
         "library_root": { "const": "toa" },
-        "source_list": { "const": "toa/library.source.jsonl" }
+        "object_path": { "type": "string", "pattern": "^toa/lay_[0-9a-f]{40}$" },
+        "label": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*-tech$" }
       },
       "additionalProperties": false
     },

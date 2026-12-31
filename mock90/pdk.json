@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "mock90",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "title": "mock90 synthetic teaching CMOS",
   "description": "Placeholder only. Not for tapeout.",
   "license": "MIT",
@@ -167,7 +167,8 @@
   },
   "toa": {
     "laylark_tech": "lay_f160a13c47457060e4504dcb549615103cf0d559",
+    "object_path": "toa/lay_f160a13c47457060e4504dcb549615103cf0d559",
     "library_root": "toa",
-    "source_list": "toa/library.source.jsonl"
+    "label": "mock90-tech"
   }
 }

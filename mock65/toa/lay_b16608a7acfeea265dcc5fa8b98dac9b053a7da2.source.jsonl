@@ -1,2 +1,2 @@
-{"toa": "source/2"}
-{"object": "lay_b16608a7acfeea265dcc5fa8b98dac9b053a7da2", "label": "mock65-tech.g1", "license": "MIT"}
+{"toa":"source/2"}
+{"object": "lay_b16608a7acfeea265dcc5fa8b98dac9b053a7da2", "label": "mock65-tech.g1", "license": "MIT", "sources": [{"git": "https://github.com/plain-analog/pdks.git", "path": "mock65/toa/lay_b16608a7acfeea265dcc5fa8b98dac9b053a7da2"}]}

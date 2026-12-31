@@ -31,6 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCHEMA_VERSION = "plain-analog-pdk/1"
+TOA_REPOSITORY = "https://github.com/plain-analog/pdks.git"
 CAPABILITY_KEYS = ("models", "callbacks", "symbols", "layout", "drc", "lvs", "pex")
 CAPABILITY_STATUSES = ("ready", "partial", "external", "planned", "none")
 PACK_KINDS = ("complete", "adapter", "stub")
@@ -343,7 +344,10 @@ def _toa(cwd: Path, *args: str, workspace: bool = False) -> list[dict]:
     flags = [] if workspace else ["--no-workspace"]
     result = run_cmd([cli, "--offline", "--json", *flags, *args], cwd)
     events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
-    if not events or not events[-1].get("ok") or events[-1].get("warnings") or events[-1].get("unchecked"):
+    # Library check reports Git history and file modes as out of scope on a checkout.
+    summary = events[-1] if events else {}
+    if (not summary.get("ok") or summary.get("warnings") or summary.get("missing_tools")
+            or (args[0] != "check" and summary.get("unchecked"))):
         raise RuntimeError(f"TOA {args[0]} did not pass cleanly: {str(events[-1:])[:600]}")
     return events[:-1]
 
@@ -419,13 +423,30 @@ def _source_rows(path: Path) -> list[dict]:
     return rows[1:]
 
 
+def _toa_anchor(name: str, oid: str) -> dict:
+    return dict(laylark_tech=oid, object_path=f"toa/{oid}", library_root="toa", label=name + "-tech")
+
+
+def _toa_git_source(name: str, oid: str) -> dict:
+    return {"git": TOA_REPOSITORY, "path": f"{name}/toa/{oid}"}
+
+
 def _toa_index(pdks: dict[str, Path]) -> bytes:
     rows = []
     for name, pack in sorted(pdks.items()):
-        info = read_json(pack / "pdk.json")
-        if "toa" in info:
-            for row in _source_rows(pack / "toa/library.source.jsonl"):
-                rows.append({**row, "sources": [{"local": f"{name}/toa/{row['object']}"}]})
+        anchor = read_json(pack / "pdk.json").get("toa")
+        if not anchor:
+            continue
+        # Keep older sealed generations discoverable, recommending only the active one.
+        for path in sorted((pack / "toa").glob("lay_*.source.jsonl")):
+            entry, = _source_rows(path)
+            oid = entry["object"]
+            row = {"object": oid, "sources": [{"local": f"{name}/toa/{oid}"}],
+                   "label": anchor["label"]}
+            if oid == anchor["laylark_tech"]:
+                row["latest"] = True
+            row["license"] = entry["license"]
+            rows.append(row)
     return _source_bytes(rows)
 
 
@@ -476,27 +497,17 @@ def export_toa(pack: Path) -> dict:
         oid = next(row["object"] for row in sealed if row["kind"] == "sealed")
         _check_lay_files(work / oid, payload)
         _toa(work, "verify", "--types", oid)
-        # source -o creates portable local locators. Add the recommendation in the library only.
-        _toa(work, "source", ".", "-o", "index.source.jsonl")
-        row, = _source_rows(work / "index.source.jsonl")
-        if row != {"object": oid, "sources": [{"local": oid}]}:
-            raise ValueError(f"unexpected local TOA source: {row}")
-        row.update(label=info["id"] + "-tech", latest=True, license=inputs[3])
         library.mkdir(exist_ok=True)
-        (library / ".gitattributes").write_bytes(b"* -text\n")
         if (library / oid).exists():
             _check_lay_files(library / oid, payload)
         else:
             shutil.copytree(work / oid, library / oid)
         sidecar = oid + ".source.jsonl"
-        shutil.copyfile(work / sidecar, library / sidecar)
-        index = library / "library.source.jsonl"
-        previous = _source_rows(index) if index.exists() else []
-        history = [r for r in previous if r["object"] != oid]
-        for old in history:
-            old.pop("latest", None)
-        index.write_bytes(_source_bytes([row, *history]))
-    info["toa"] = dict(laylark_tech=oid, library_root="toa", source_list="toa/library.source.jsonl")
+        # Publication sidecars locate objects in Git. Only the root index uses local sources.
+        row, = _source_rows(work / sidecar)
+        row["sources"] = [_toa_git_source(info["id"], oid)]
+        (library / sidecar).write_bytes(_source_bytes([row]))
+    info["toa"] = _toa_anchor(info["id"], oid)
     (pack / "pdk.json").write_bytes((json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode())
     sums = compute_sha256sums_lines(pack, info["pack_kind"])
     (pack / "SHA256SUMS").write_bytes(("\n".join(sums) + "\n").encode())
@@ -504,8 +515,8 @@ def export_toa(pack: Path) -> dict:
             "entry": info["capabilities"]["layout"]["laylark_entry"]}
 
 
-def _check_consumer(index_root: Path, oid: str, entry: str, inputs: tuple) -> dict:
-    """Exercise an actual hash-bound PCell using only a workspace include."""
+def _check_consumer(source: dict, oid: str, entry: str, inputs: tuple) -> dict:
+    """Exercise a hash-bound PCell via the checkout index or a standalone object locator."""
     laylark = resolve_tool("laylark", "LAYLARK_CLI")
     if not laylark:
         raise RuntimeError("Laylark CLI not found")
@@ -513,9 +524,7 @@ def _check_consumer(index_root: Path, oid: str, entry: str, inputs: tuple) -> di
     with tempfile.TemporaryDirectory(prefix="pdk-consumer-") as tmp:
         work = Path(tmp)
         _toa_stage(work)
-        (work / "workspace.source.jsonl").write_bytes(_source_bytes([
-            {"include": "library.source.jsonl", "sources": [{"local": index_root.as_posix()}]}
-        ]))
+        (work / "workspace.source.jsonl").write_bytes(_source_bytes([source]))
         draft = work / "lay_draft-consumer"
         (draft / "src").mkdir(parents=True)
         (draft / "toa.yaml").write_bytes(
@@ -550,27 +559,28 @@ def main():
 def check_toa(pack: Path, info: dict, tools: bool) -> dict:
     anchor = info["toa"]
     oid = anchor["laylark_tech"]
-    if (not re.fullmatch(r"lay_[a-f0-9]{40}", oid) or
-            anchor != dict(laylark_tech=oid, library_root="toa", source_list="toa/library.source.jsonl")):
+    if not re.fullmatch(r"lay_[a-f0-9]{40}", oid) or anchor != _toa_anchor(info["id"], oid):
         raise ValueError("invalid TOA technology binding")
-    library = pack / "toa"
+    library = pack / anchor["library_root"]
+    if any((library / name).exists() for name in (".gitattributes", "library.source.jsonl")):
+        raise ValueError("nested TOA library metadata is not allowed")
     inputs = _lay_inputs(pack, info)
-    _check_lay_files(_ensure_inside(pack, "toa/" + oid), _lay_payload(info, inputs))
-    sidecar = _source_rows(library / (oid + ".source.jsonl"))
-    if len(sidecar) != 1 or sidecar[0]["object"] != oid:
-        raise ValueError("missing or inconsistent sealed technology sidecar")
-    rows = _source_rows(library / "library.source.jsonl")
-    latest = [row for row in rows if row.get("latest")]
-    if latest != [dict(object=oid, label=info["id"] + "-tech", license=inputs[3],
-                       latest=True, sources=[{"local": oid}])]:
-        raise ValueError("TOA library must recommend its local technology")
-    index_root = library
+    obj = _ensure_inside(pack, anchor["object_path"])
+    _check_lay_files(obj, _lay_payload(info, inputs))
+    sidecar, = _source_rows(library / (oid + ".source.jsonl"))
+    if (sidecar.get("object") != oid or sidecar.get("license") != inputs[3] or
+            sidecar.get("sources") != [_toa_git_source(info["id"], oid)]):
+        raise ValueError("invalid TOA publication sidecar")
+
+    # Extracted archives are self-contained. No Git fetch or nested library list is needed.
+    source = {"object": oid, "sources": [{"local": obj.as_posix()}]}
     if pack.parent == HERE and pack.name == info["id"] and (HERE / "library.source.jsonl").is_file():
-        root_rows = _source_rows(HERE / "library.source.jsonl")
-        expected = {**latest[0], "sources": [{"local": f"{pack.name}/toa/{oid}"}]}
-        if expected not in root_rows:
-            raise ValueError("missing local technology in the aggregate TOA library")
-        index_root = HERE
+        rows = _source_rows(HERE / "library.source.jsonl")
+        latest = [row for row in rows if row.get("label") == anchor["label"] and row.get("latest")]
+        if latest != [dict(object=oid, label=anchor["label"], license=inputs[3], latest=True,
+                           sources=[{"local": f"{pack.name}/{anchor['object_path']}"}])]:
+            raise ValueError("invalid technology binding in the root library")
+        source = {"include": "library.source.jsonl", "sources": [{"local": HERE.as_posix()}]}
     checks = {"object": oid, "class": inputs[2], "sources": len(inputs[0])}
     if tools:
         _toa(library, "lay", "check", oid)
@@ -578,7 +588,7 @@ def check_toa(pack: Path, info: dict, tools: bool) -> dict:
         if not any(r.get("name") == oid and r.get("ok") for r in events):
             raise ValueError("TOA did not verify the expected technology")
         checks["verified"] = True
-        checks["consumer"] = _check_consumer(index_root, oid, info["capabilities"]["layout"]["laylark_entry"], inputs)
+        checks["consumer"] = _check_consumer(source, oid, info["capabilities"]["layout"]["laylark_entry"], inputs)
     return checks
 
 
@@ -612,7 +622,7 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
 
     if "toa" in info:
         result["checks"]["toa"] = check_toa(pdk_dir, info, run_tools)
-    elif (pdk_dir / "toa/library.source.jsonl").exists():
+    elif any((pdk_dir / "toa").glob("lay_*")):
         raise ValueError("technology library present without a TOA binding")
 
     # Verify symbol catalog consistency
@@ -1390,6 +1400,16 @@ def main(argv: list[str] | None = None) -> int:
     targets = [args.id] if args.id else sorted(pdks)
     results = []
     all_ok = True
+    if not args.id and (HERE / ".gitattributes").exists():
+        try:
+            if (HERE / "library.source.jsonl").read_bytes() != _toa_index(pdks):
+                raise ValueError("TOA index drift. Regenerate with pdk.py export-toa")
+            if args.tools:
+                _toa(HERE, "check", ".", "--types")
+                _toa(HERE, "verify", "--types", "library.source.jsonl")
+        except (OSError, ValueError, KeyError, RuntimeError) as exc:
+            all_ok = False
+            results.append({"id": "library", "ok": False, "errors": [str(exc)], "warnings": [], "checks": {}})
     for pdk_id in targets:
         try:
             res = check_pdk(pdks[pdk_id], run_tools=args.tools, verify_hashes=args.hashes)

@@ -7,17 +7,17 @@ parameter checks and the layout comparison. The mock processes are
 
 ## Offline installation (recommended)
 
-All eight [v0.2.2 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.2.2)
+All eight [v0.3.0 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.3.0)
 are **complete**. Download the `*-complete.tar.gz` asset for your process
 and the release `SHA256SUMS`. Choose the release assets instead of GitHub's
-automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.2.2/sky130A-0.2.2-complete.tar.gz)
-and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.2.2/gf180mcuD-0.2.2-complete.tar.gz)
+automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.3.0/sky130A-0.3.0-complete.tar.gz)
+and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.3.0/gf180mcuD-0.3.0-complete.tar.gz)
 assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
 The packs require no network access after extraction.
 
 A PDK archive contains data and tests. Bring the tools separately or choose
 a [PlainAnalog tools offline bundle](https://github.com/plain-analog/tools/releases)
-that includes the v0.2.2 complete packs and verification engine. Copy
+with the matching PDK packs and verification engine. Copy
 `pdk.py` from this version of the checkout for the optional manager checks.
 
 For example, in a fresh directory with the selected archive, checksums
@@ -26,7 +26,7 @@ to compare the archive with its row in `SHA256SUMS`.
 
 ~~~sh
 sha256sum --ignore-missing -c SHA256SUMS
-tar -xzf sky130A-0.2.2-complete.tar.gz
+tar -xzf sky130A-0.3.0-complete.tar.gz
 python -B pdk.py check ./sky130A --hashes --json
 cd sky130A
 ngspice -b smoke.cir
@@ -164,12 +164,14 @@ the pack hashes. Keep the native cell names and supply mappings intact.
 
 ## Bind a layout to a sealed technology
 
-The current checkout and packs built from it include TOA 0.3 Laylark
-technology objects. The v0.2.2 release predates these objects. Read
+Starting with v0.3.0, the checkout and all eight complete packs include
+sealed TOA 0.3 Laylark technology objects. Read
 `toa.laylark_tech` in the chosen `pdk.json` to pin a technology. The
 [aggregate index](library.source.jsonl) lists the recommended objects
-for all eight processes. A single unpacked pack has its own index at
-`toa/library.source.jsonl`.
+for all eight processes. Each pack declares its object directory in
+`toa.object_path` relative to the pack root. Its publication sidecar
+uses the public Git address. Local discovery uses the root index or an
+explicit workspace object row.
 
 | Process | Laylark import | Concrete class |
 | --- | --- | --- |
@@ -179,12 +181,20 @@ for all eight processes. A single unpacked pack has its own index at
 
 For example, put the following `workspace.source.jsonl` in a design
 workspace **outside the library tree** next to the `pdks` checkout.
-TOA ignores workspace lists inside a library. For an individual archive,
-point `local` at the extracted `<id>/toa` directory. Use forward slashes.
+TOA ignores workspace lists inside a library. Use forward slashes.
 
 ```jsonl
 {"toa":"source/2"}
 {"include":"library.source.jsonl","sources":[{"local":"../pdks"}]}
+```
+
+For a standalone archive, use an object row instead of the include.
+For example, if the workspace is next to the extracted mock180 directory,
+the following list works offline without a repository checkout.
+
+```jsonl
+{"toa":"source/2"}
+{"object":"lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa","sources":[{"local":"../mock180/toa/lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa"}]}
 ```
 
 For a mock180 design, declare the same object under `dependencies.toa`
@@ -228,21 +238,22 @@ python -B pdk.py export-toa mock180
 python -B pdk.py export-toa --json
 python -B pdk.py check --tools --hashes --json
 toa --offline --no-workspace verify --types library.source.jsonl
-toa --offline --no-workspace check mock180/toa
+toa --offline --no-workspace check . --types
 ```
 
 The first command updates one pack. The second seals all packs. Each
-updates the local indices, manifest anchors and checksums. Previous
+updates the root index, manifest anchors and checksums. Previous
 objects remain available to consumers pinned to older hashes.
 `check` compares the current sealed files and Git tree ID against the
 canonical sources. With `--tools` it also verifies types, seals a small
 NMOS design, resolves it through the workspace include, and runs deep
 checking, full build and assertion replay.
 
-Each `<id>/toa` is an independent TOA library. Use `toa check` on each
-of those directories. The repository root is an aggregate discovery
-index. TOA 0.3.3's single-library publication check rejects nested
-library lists with their own local sources and latest marks.
+Run the repository-wide checks in a clean checkout. The repository
+is one TOA library with a single root `.gitattributes` and a single
+`library.source.jsonl`. Individual pack directories hold sealed objects
+and sidecars. When checking a standalone pack, the manager reads its
+object path directly and does not need an index or a network connection.
 
 ## Export a client stub
 

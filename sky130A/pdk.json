@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "sky130A",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "title": "SkyWater SKY130A (5M Open PDK)",
   "description": "PlainAnalog pack for SkyWater 130 nm CMOS (sky130A, 5-metal stack with MIM and local interconnect): RNL 0.4 symbols, Laylark 0.2 PCells and 6 verified suites, viewer styles, KLayout verification decks, and upstream model manifest.",
   "license": "Apache-2.0 (KLayout MR DRC deck: GPL-3.0-only)",
@@ -171,7 +171,8 @@
   "maturity": "release",
   "toa": {
     "laylark_tech": "lay_0cc5f41c4decfe120642612b7f7753c1f168661e",
+    "object_path": "toa/lay_0cc5f41c4decfe120642612b7f7753c1f168661e",
     "library_root": "toa",
-    "source_list": "toa/library.source.jsonl"
+    "label": "sky130A-tech"
   }
 }

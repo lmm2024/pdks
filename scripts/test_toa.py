@@ -23,10 +23,18 @@ class TechnologyTests(unittest.TestCase):
         self.assertEqual(len(objects), len(packs))
         verified = pdk._toa(ROOT, "verify", "--types", index.name)
         self.assertTrue(objects <= {r["name"] for r in verified if r["kind"] == "object" and r["ok"]})
+        pdk._toa(ROOT, "check", ".", "--types")
         for name, pack in packs.items():
             with self.subTest(name=name):
-                pdk.run_cmd([pdk.resolve_tool("toa", "TOA_CLI"), "--offline", "--no-workspace",
-                             "check", "."], pack / "toa")
+                anchor = pdk.read_json(pack / "pdk.json")["toa"]
+                oid = anchor["laylark_tech"]
+                self.assertEqual(anchor, dict(laylark_tech=oid, object_path="toa/" + oid,
+                                              library_root="toa", label=name + "-tech"))
+                self.assertFalse((pack / "toa/.gitattributes").exists())
+                self.assertFalse((pack / "toa/library.source.jsonl").exists())
+                sidecar, = pdk._source_rows(pack / ("toa/" + oid + ".source.jsonl"))
+                self.assertEqual(sidecar["sources"], [{"git": "https://github.com/plain-analog/pdks.git",
+                                                       "path": name + "/" + anchor["object_path"]}])
 
     def test_fail_on_drift(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -39,6 +47,9 @@ class TechnologyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "drift"):
                 pdk.check_toa(pack, info, False)
             source.write_bytes(original)
+            info["toa"]["object_path"] = "toa/lay_" + "0" * 40
+            with self.assertRaisesRegex(ValueError, "binding"):
+                pdk.check_toa(pack, info, False)
             info["toa"]["laylark_tech"] = "lay_" + "0" * 40
             with self.assertRaisesRegex(RuntimeError, "missing"):
                 pdk.check_toa(pack, info, False)
@@ -57,6 +68,7 @@ class TechnologyTests(unittest.TestCase):
                                               "--hashes", "--json"], cwd=work)
             self.assertTrue(json.loads(result)["ok"])
             pack = work / "mock180"
+            self.assertFalse((pack / "toa/library.source.jsonl").exists())
             check = pdk.check_toa(pack, pdk.read_json(pack / "pdk.json"), True)
             self.assertTrue(check["consumer"]["locked"])
 

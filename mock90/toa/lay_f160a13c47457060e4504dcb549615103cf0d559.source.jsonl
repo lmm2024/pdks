@@ -1,2 +1,2 @@
-{"toa": "source/2"}
-{"object": "lay_f160a13c47457060e4504dcb549615103cf0d559", "label": "mock90-tech.g1", "license": "MIT"}
+{"toa":"source/2"}
+{"object": "lay_f160a13c47457060e4504dcb549615103cf0d559", "label": "mock90-tech.g1", "license": "MIT", "sources": [{"git": "https://github.com/plain-analog/pdks.git", "path": "mock90/toa/lay_f160a13c47457060e4504dcb549615103cf0d559"}]}
