@@ -33,6 +33,7 @@ def main() -> int:
     if report["steps"]["callbacks"].get("status") == "ok":
         report["steps"]["callbacks"]["ok"] = True
     report["steps"]["upstream"] = run([sys.executable, str(root / "scripts/verify_upstream.py"), str(private), "--json"], root)
+    report["steps"]["official_bridge"] = run([sys.executable, str(root / "scripts/verify_official_bridge.py"), "--private-pdk", str(private), "--json"], root)
     report["steps"]["native_pex"] = run([sys.executable, str(root / "verification/run_native_pex.py"), "--private-pdk", str(private)], root)
     report["steps"]["native_devices"] = run([sys.executable, str(root / "verification/run_native_devices.py"), "--private-pdk", str(private)], root)
     if not args.skip_stdcells:

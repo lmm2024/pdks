@@ -44,7 +44,9 @@
         "frontend/models/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice",
         "UPSTREAM_INVENTORY.json",
         "upstream.json",
-        "scripts/verify_upstream.py"
+        "scripts/verify_upstream.py",
+        "scripts/verify_official_bridge.py",
+        "verification/official_bridge_matrix.json"
       ],
       "corners": [
         "tt",
@@ -76,6 +78,16 @@
         "frontend/callbacks/README.md"
       ],
       "notes": "Generic family-aware parameter validation covers every extracted device interface and retains strict LV MOS geometry boundaries."
+    },
+    "official_bridge": {
+      "status": "ready",
+      "tool": "Python 3.9+",
+      "entries": [
+        "scripts/verify_official_bridge.py",
+        "verification/official_bridge_matrix.json",
+        "backend/laylark/OFFICIAL_BRIDGE.md"
+      ],
+      "notes": "The pinned official IHP PyCell, DRC, LVS, Netgen, IO, SRAM and model trees are checked as one executable bridge for all eight public device families."
     },
     "symbols": {
       "status": "ready",

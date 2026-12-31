@@ -14,6 +14,7 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 - a 21-cell official DRC/LVS/PEX matrix at `verification/stdcells_matrix.json`
 - native main and release RC PEX evidence at `verification/native_pex_matrix.json`
 - dedicated LV NMOS and LV PMOS device-level LVS/PEX evidence at `verification/native_devices_matrix.json`
+- executable official-device bridge evidence at `verification/official_bridge_matrix.json`
 - one local acceptance command at `verification/verify_all.py`
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
@@ -30,6 +31,10 @@ python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg1
 ```
 
 `verify_upstream.py` checks the pinned commit, every inventory subtree, file count, byte count, the official PyCell entry points and the model directory. This is the acceptance gate for the full public IHP source tree. It does not silently accept a partial checkout.
+
+`verify_official_bridge.py` additionally checks the PyCell modules for every
+device family in the public inventory, the official DRC/LVS/Netgen trees, the
+IO and SRAM libraries, and all packaged Ngspice model files.
 
 ## Local checks
 

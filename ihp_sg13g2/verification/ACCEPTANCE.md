@@ -12,6 +12,7 @@ implementation. A result is accepted only when the command exits with code 0.
 - 44 assertions in the combined release fixture
 - 118 device rows, 118 symbols and 554 logical pins
 - callback verification for all device families
+- official PyCell bridge verification for all 8 extracted device families and 32 packaged model libraries
 - installed standard-cell package with 21 portable core names
 - official standard-cell matrix with 21/21 DRC, 21/21 LVS and 21/21 PEX passes
 
@@ -42,6 +43,9 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 - Native LV PMOS now has a dedicated official DRC, LVS and PEX fixture. The
   existing official LV NMOS extraction fixture continues to pass LVS and PEX.
   Results are stored in `verification/native_devices_matrix.json`.
+- The official bridge check passed for BJT, capacitor, diode, IO, HV MOS, LV
+  MOS, resistor and utility families. Results are stored in
+  `verification/official_bridge_matrix.json`.
 - The installed standard-cell matrix passed official IHP DRC for 21/21 cells,
   LVS for 19 logic cells plus two physical-only filler cells, and PlainAnalog
   RC PEX for 21/21 cells. The result is stored in

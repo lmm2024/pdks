@@ -1,0 +1,123 @@
+{
+  "schema": "ihp-sg13g2-official-bridge/1",
+  "pdk": "ihp_sg13g2",
+  "upstream": "${PLAIN_ANALOG_PRIVATE_PDK_HOME}/ihp_sg13g2",
+  "families": {
+    "bjt": {
+      "candidates": [
+        "ihp/npn13G2_code.py",
+        "ihp/pnpMPA_code.py"
+      ],
+      "found": [
+        "ihp/npn13G2_code.py",
+        "ihp/pnpMPA_code.py"
+      ],
+      "ok": true
+    },
+    "capacitor": {
+      "candidates": [
+        "ihp/cmim_code.py",
+        "ihp/rfcmim_code.py",
+        "ihp/SVaricap_code.py"
+      ],
+      "found": [
+        "ihp/cmim_code.py",
+        "ihp/rfcmim_code.py",
+        "ihp/SVaricap_code.py"
+      ],
+      "ok": true
+    },
+    "diode": {
+      "candidates": [
+        "ihp/dantenna_code.py",
+        "ihp/dpantenna_code.py",
+        "ihp/schottky_code.py",
+        "ihp/esd_code.py"
+      ],
+      "found": [
+        "ihp/dantenna_code.py",
+        "ihp/dpantenna_code.py",
+        "ihp/schottky_code.py",
+        "ihp/esd_code.py"
+      ],
+      "ok": true
+    },
+    "io": {
+      "candidates": [
+        "ihp/bondpad_code.py"
+      ],
+      "found": [
+        "ihp/bondpad_code.py"
+      ],
+      "ok": true
+    },
+    "mos_hv": {
+      "candidates": [
+        "ihp/nmosHV_code.py",
+        "ihp/pmosHV_code.py"
+      ],
+      "found": [
+        "ihp/nmosHV_code.py",
+        "ihp/pmosHV_code.py"
+      ],
+      "ok": true
+    },
+    "mos_lv": {
+      "candidates": [
+        "ihp/nmos_code.py",
+        "ihp/pmos_code.py"
+      ],
+      "found": [
+        "ihp/nmos_code.py",
+        "ihp/pmos_code.py"
+      ],
+      "ok": true
+    },
+    "resistor": {
+      "candidates": [
+        "ihp/rhigh_code.py",
+        "ihp/rppd_code.py",
+        "ihp/rsil_code.py",
+        "ihp/tap1_code.py",
+        "ihp/ptap1_code.py"
+      ],
+      "found": [
+        "ihp/rhigh_code.py",
+        "ihp/rppd_code.py",
+        "ihp/rsil_code.py",
+        "ihp/ptap1_code.py"
+      ],
+      "ok": true
+    },
+    "utility": {
+      "candidates": [
+        "ihp/utility_functions.py",
+        "ihp/isolbox_code.py"
+      ],
+      "found": [
+        "ihp/utility_functions.py",
+        "ihp/isolbox_code.py"
+      ],
+      "ok": true
+    }
+  },
+  "required_paths": {
+    "libs.tech/klayout/python/sg13g2_pycell_lib": true,
+    "libs.tech/klayout/python/sg13g2_pycell_lib/callbacks": true,
+    "libs.tech/klayout/python/sg13g2_pycell_lib/native_pcells": true,
+    "libs.tech/klayout/tech/drc": true,
+    "libs.tech/klayout/tech/lvs": true,
+    "libs.tech/netgen/ihp-sg13g2_setup.tcl": true,
+    "libs.tech/ngspice/models": true,
+    "libs.ref/sg13g2_stdcell": true,
+    "libs.ref/sg13g2_io": true,
+    "libs.ref/sg13g2_sram": true
+  },
+  "model_files": {
+    "expected": 32,
+    "present": 32,
+    "ok": true
+  },
+  "ok": true,
+  "errors": []
+}
