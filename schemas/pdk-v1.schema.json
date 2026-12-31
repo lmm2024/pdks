@@ -49,6 +49,17 @@
       "type": "string",
       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
     },
+    "toa": {
+      "description": "Optional sealed Laylark technology library for hash-bound designs.",
+      "type": "object",
+      "required": ["laylark_tech", "library_root", "source_list"],
+      "properties": {
+        "laylark_tech": { "type": "string", "pattern": "^lay_[0-9a-f]{40}$" },
+        "library_root": { "const": "toa" },
+        "source_list": { "const": "toa/library.source.jsonl" }
+      },
+      "additionalProperties": false
+    },
     "version": {
       "type": "string",
       "minLength": 1

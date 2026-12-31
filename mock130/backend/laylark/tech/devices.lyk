@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from __future__ import laylark_0_2
 
 # Geometry adapted from ted-team/openpdk sdk/geom.py (MIT, see LICENSE.openpdk).

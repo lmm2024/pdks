@@ -162,5 +162,10 @@
     }
   },
   "upstream": "upstream.json",
-  "maturity": "release"
+  "maturity": "release",
+  "toa": {
+    "laylark_tech": "lay_bf674084d690c25d309d929090942f05d637917f",
+    "library_root": "toa",
+    "source_list": "toa/library.source.jsonl"
+  }
 }

@@ -164,5 +164,10 @@
         "reference_subckt": "rc"
       }
     ]
+  },
+  "toa": {
+    "laylark_tech": "lay_8b512421e25e316288570dc1a06689fd0e0843cc",
+    "library_root": "toa",
+    "source_list": "toa/library.source.jsonl"
   }
 }

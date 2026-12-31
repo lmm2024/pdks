@@ -117,7 +117,8 @@ def layouts(dest, name, node):
     write(tech/"viewer.styles.json", styles(name))
     write(dest/"backend/styles/viewer.styles.json", styles(name))
     values = "\n".join(f'        "{k}": {v},' for k,v in node["d"].items())
-    write(tech/"tech.lyk", f'''from __future__ import laylark_0_2
+    write(tech/"tech.lyk", f'''# SPDX-License-Identifier: MIT
+from __future__ import laylark_0_2
 
 load("devices.lyk", "Devices")
 
@@ -236,7 +237,8 @@ finger reduction or device matching by tolerance is provided.""")
         symbols=syms, layouts=results, capabilities=caps,
         verification=dict(klayout_runner="verification/run_klayout.py",drc_cases=drc,lvs_cases=lvs)))
     write(d/"README.md", source("pack.md.in").replace("@ID@",name).replace("@VDD@",str(node["vdd"])))
-    write(d/"SHA256SUMS", "\n".join(pdk.compute_sha256sums_lines(d, "complete")))
+    pdk.export_toa(d)
+    pdk.write_toa_index(pdk.discover_pdks())
     print(name, results)
 
 

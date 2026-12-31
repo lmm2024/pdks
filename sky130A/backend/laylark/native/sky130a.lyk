@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 from __future__ import laylark_0_2
 
 # 1.8 V core devices (nfet_01v8, pfet_01v8, sky130_fd_sc_hd template), 5 V HV devices

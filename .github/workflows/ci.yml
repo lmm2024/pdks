@@ -50,6 +50,14 @@ jobs:
           tar -xzf /tmp/toa.tar.gz -C "$HOME/.local/bin" --strip-components=1 --wildcards '*/toa*'
           python -B scripts/test_stub.py
 
+      - name: Reproduce and consume the sealed technology libraries
+        run: |
+          python -B scripts/test_toa.py
+          python -B pdk.py export-toa
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+          python -B pdk.py check --tools --hashes --json
+
       - name: List and validate all PDK packs (manifest + SHA256SUMS)
         run: |
           python -B pdk.py list --json

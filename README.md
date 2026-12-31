@@ -162,6 +162,88 @@ For each open adapter, download the commit tarball named in its
 `python -B scripts/import_logic.py ID ARCHIVE` then review and update
 the pack hashes. Keep the native cell names and supply mappings intact.
 
+## Bind a layout to a sealed technology
+
+The current checkout and packs built from it include TOA 0.3 Laylark
+technology objects. The v0.2.2 release predates these objects. Read
+`toa.laylark_tech` in the chosen `pdk.json` to pin a technology. The
+[aggregate index](library.source.jsonl) lists the recommended objects
+for all eight processes. A single unpacked pack has its own index at
+`toa/library.source.jsonl`.
+
+| Process | Laylark import | Concrete class |
+| --- | --- | --- |
+| All six teaching packs | `@pdk/tech.lyk` | `Tech` |
+| sky130A | `@pdk/native/sky130a.lyk` | `Sky130A` |
+| gf180mcuD | `@pdk/native/gf180mcud.lyk` | `Gf180McuD` |
+
+For example, put the following `workspace.source.jsonl` in a design
+workspace **outside the library tree** next to the `pdks` checkout.
+TOA ignores workspace lists inside a library. For an individual archive,
+point `local` at the extracted `<id>/toa` directory. Use forward slashes.
+
+```jsonl
+{"toa":"source/2"}
+{"include":"library.source.jsonl","sources":[{"local":"../pdks"}]}
+```
+
+For a mock180 design, declare the same object under `dependencies.toa`
+in the design's `toa.yaml` and bind the `pdk` slot in its `lay.yaml`.
+The following fragment shows the binding and the two technology nodes.
+Keep the design's own cells and entries.
+
+```yaml
+kind: laylark
+language: laylark_0_2
+uses: {pdk: lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa}
+techmap:
+  Devices: {abstract: true, source: {object: lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa, path: devices.lyk}, bases: [BaseTech]}
+  Tech: {abstract: false, source: {object: lay_d9a871c2c6b700746f41b89b8e07bf884bcaf3aa, path: tech.lyk}, bases: [Devices]}
+```
+
+Keep `load("@pdk/tech.lyk", "Tech")` in the design. Run the following
+from the design workspace, substituting the design's object ID and entry.
+
+```sh
+toa --offline lay assemble DESIGN_ID --entry main.lyk:main --require-locked-inputs -o assembled
+laylark check --config assembled/eval-config.json --deep
+laylark build --config assembled/eval-config.json --out-dir build --check --check-level full --fail-on violation,unchecked
+```
+
+The hash binding works without a manual mount. Existing external mounts
+still use the original `capabilities.layout.laylark_root` and
+`laylark_entry`. Teaching technologies remain placeholders in both modes.
+
+### Regenerate and verify
+
+Maintain technology sources under `backend/laylark/` or regenerate the
+teaching files with their shared generator. Never edit a sealed directory.
+The exporter copies the entry module, sibling Laylark sources and viewer
+styles byte for byte. It leaves out applications, evaluation configs,
+test bindings and sample layouts. Use Git, TOA 0.3.3 and Laylark 0.2.2
+for the following checks. The full pack suite also needs RNL and KLayout.
+
+```sh
+python -B pdk.py export-toa mock180
+python -B pdk.py export-toa --json
+python -B pdk.py check --tools --hashes --json
+toa --offline --no-workspace verify --types library.source.jsonl
+toa --offline --no-workspace check mock180/toa
+```
+
+The first command updates one pack. The second seals all packs. Each
+updates the local indices, manifest anchors and checksums. Previous
+objects remain available to consumers pinned to older hashes.
+`check` compares the current sealed files and Git tree ID against the
+canonical sources. With `--tools` it also verifies types, seals a small
+NMOS design, resolves it through the workspace include, and runs deep
+checking, full build and assertion replay.
+
+Each `<id>/toa` is an independent TOA library. Use `toa check` on each
+of those directories. The repository root is an aggregate discovery
+index. TOA 0.3.3's single-library publication check rejects nested
+library lists with their own local sources and latest marks.
+
 ## Export a client stub
 
 Run the exporter on the machine that holds the complete pack. Give it a

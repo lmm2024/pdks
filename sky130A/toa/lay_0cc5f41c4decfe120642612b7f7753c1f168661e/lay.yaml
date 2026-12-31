@@ -1,0 +1,20 @@
+kind: laylark
+language: laylark_0_2
+classes:
+  native/cmos.lyk:OpenCmos: {tech: OpenCmos}
+  native/cmos.lyk:Cmos5M: {tech: Cmos5M}
+  native/cmos.lyk:Cmos6M: {tech: Cmos6M}
+  native/cmos.lyk:HasMim: {tech: HasMim}
+  native/cmos.lyk:HasPolyRes: {tech: HasPolyRes}
+  native/cmos.lyk:HasHv: {tech: HasHv}
+  native/cmos.lyk:FullCmos: {tech: FullCmos}
+  native/sky130a.lyk:Sky130A: {tech: Sky130A}
+techmap:
+  OpenCmos: {abstract: true, source: {self: native/cmos.lyk}, bases: [BaseTech]}
+  Cmos5M: {abstract: true, source: {self: native/cmos.lyk}, bases: [OpenCmos]}
+  Cmos6M: {abstract: true, source: {self: native/cmos.lyk}, bases: [Cmos5M]}
+  HasMim: {abstract: true, source: {self: native/cmos.lyk}, bases: [OpenCmos]}
+  HasPolyRes: {abstract: true, source: {self: native/cmos.lyk}, bases: [OpenCmos]}
+  HasHv: {abstract: true, source: {self: native/cmos.lyk}, bases: [OpenCmos]}
+  FullCmos: {abstract: true, source: {self: native/cmos.lyk}, bases: [HasMim, HasPolyRes, HasHv]}
+  Sky130A: {abstract: false, source: {self: native/sky130a.lyk}, bases: [Cmos5M, FullCmos]}

@@ -269,8 +269,8 @@ def compute_sha256sums_lines(pdk_dir: Path, pack_kind: str) -> list[str]:
     return lines
 
 
-def check_laylark_case(laylark_bin: str, work: Path, case: str, expected_satisfied: int,
-                       placeholder: bool = False) -> dict:
+def check_laylark_case(laylark_bin: str, work: Path, case: str, expected_satisfied: int | None,
+                       placeholder: bool = False, *, assembled: bool = False) -> dict:
     cfg = f"{case}.json"
     full = ["--check-level", "full", "--fail-on", "violation,unchecked"]
     with tempfile.TemporaryDirectory(prefix="plain-analog-pdk-") as td:
@@ -281,7 +281,7 @@ def check_laylark_case(laylark_bin: str, work: Path, case: str, expected_satisfi
                                      cwd=work, capture_output=True)
             if refusal.returncode != 1 or b"E4-10" not in refusal.stderr:
                 raise RuntimeError(f"{case}: expected placeholder rejection E4-10")
-        else:
+        elif not assembled:  # Generated TOA configs do not carry the pack maturity flag.
             flags.append("--production")
         run_cmd([laylark_bin, "check", *flags], work)
         run_cmd([laylark_bin, "check", "--deep", *flags], work)
@@ -326,10 +326,260 @@ def check_laylark_case(laylark_bin: str, work: Path, case: str, expected_satisfi
                 if counts.get("violation") or counts.get("unchecked") or counts.get("waived"):
                     raise RuntimeError(f"{case}/{report_name}: non-zero violation/unchecked/waived: {counts}")
                 hits += counts.get("satisfied", 0)
+            if expected_satisfied is None:
+                if hits == 0:
+                    raise RuntimeError(f"{case}: no assertions exercised")
+                expected_satisfied = hits
             if hits != expected_satisfied:
                 raise RuntimeError(f"{case}/{report_name}: expected {expected_satisfied} satisfied, got {hits}")
             satisfied_total = hits
     return {"case": case, "satisfied": satisfied_total, "ok": True, "placeholder_rejected": placeholder}
+
+
+def _toa(cwd: Path, *args: str, workspace: bool = False) -> list[dict]:
+    cli = resolve_tool("toa", "TOA_CLI")
+    if not cli:
+        raise RuntimeError("TOA 0.3 CLI not found (set TOA_CLI or add toa to PATH)")
+    flags = [] if workspace else ["--no-workspace"]
+    result = run_cmd([cli, "--offline", "--json", *flags, *args], cwd)
+    events = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+    if not events or not events[-1].get("ok") or events[-1].get("warnings") or events[-1].get("unchecked"):
+        raise RuntimeError(f"TOA {args[0]} did not pass cleanly: {str(events[-1:])[:600]}")
+    return events[:-1]
+
+
+def _toa_stage(work: Path) -> None:
+    # Isolate seal's Git index and attributes from the caller, even in ignored build directories.
+    run_cmd(["git", "init", "--quiet"], work)
+    (work / ".gitattributes").write_bytes(b"* -text\n")
+
+
+def _lay_inputs(pack: Path, info: dict) -> tuple[dict, dict, str, str]:
+    """Read only the public entry module's sibling sources and viewer style assets."""
+    import ast
+
+    layout = info["capabilities"]["layout"]
+    root = _ensure_inside(pack, layout["laylark_root"])
+    entry = layout["laylark_entry"]
+    folder = _ensure_inside(root, entry).parent
+    files = {}
+    classes = {}
+    license_id = None
+    for path in sorted(folder.glob("*.lyk")):
+        rel = path.relative_to(root).as_posix()
+        files[rel] = path.read_bytes()
+        code = files[rel].decode("utf-8")
+        header = re.match(r"# SPDX-License-Identifier: ([\w.-]+)\nfrom __future__ import laylark_0_2\n", code)
+        if not header or (license_id and header[1] != license_id):
+            raise ValueError(f"{rel}: expected matching SPDX and Laylark 0.2 headers")
+        license_id = header[1]
+        for cls in ast.parse(code, filename=rel).body:
+            if isinstance(cls, ast.ClassDef):
+                abstract = any(isinstance(d, ast.Name) and d.id == "abstract" for d in cls.decorator_list)
+                classes[cls.name] = (rel, abstract, [base.id for base in cls.bases])
+    for path in [*folder.glob("*.styles.json"), *(folder / "display").glob("*.styles.json")]:
+        files[path.relative_to(root).as_posix()] = path.read_bytes()
+    concrete = [key for key, (rel, abstract, _) in classes.items() if rel == entry and not abstract]
+    if not license_id or len(concrete) != 1:
+        raise ValueError(f"{entry}: expected one concrete technology")
+    return files, classes, concrete[0], license_id
+
+
+def _lay_yaml(classes: dict, consumer: str = "", tech: str = "") -> bytes:
+    lines = ["kind: laylark", "language: laylark_0_2"]
+    if consumer:
+        lines += [f"uses: {{pdk: {consumer}}}", "cells:", f"  main.lyk:sample: {{tech: {tech}}}",
+                  "entries:", f"  main.lyk:main: {{tech: {tech}}}"]
+    else:
+        lines += ["classes:", *(f"  {rel}:{key}: {{tech: {key}}}" for key, (rel, _, _) in classes.items())]
+    lines.append("techmap:")
+    for key, (rel, abstract, bases) in classes.items():
+        source = f"object: {consumer}, path: {rel}" if consumer else f"self: {rel}"
+        lines.append(f"  {key}: {{abstract: {str(abstract).lower()}, source: {{{source}}}, bases: [{', '.join(bases)}]}}")
+    return ("\n".join(lines) + "\n").encode()
+
+
+def _lay_payload(info: dict, inputs: tuple) -> dict[str, bytes]:
+    files, classes, _, license_id = inputs
+    return {
+        "toa.yaml": f"toa: 1\ntype: lay\ntitle: {info['id']}-tech\nlicense: {license_id}\n".encode(),
+        "lay.yaml": _lay_yaml(classes),
+        **{"src/" + name: data for name, data in files.items()},
+    }
+
+
+def _source_bytes(rows: list[dict]) -> bytes:
+    return b'{"toa":"source/2"}\n' + b"".join((json.dumps(row) + "\n").encode() for row in rows)
+
+
+def _source_rows(path: Path) -> list[dict]:
+    rows = [json.loads(line) for line in path.read_bytes().splitlines()]
+    if not rows or rows[0] != {"toa": "source/2"}:
+        raise ValueError(f"invalid TOA source/2 list: {path}")
+    return rows[1:]
+
+
+def _toa_index(pdks: dict[str, Path]) -> bytes:
+    rows = []
+    for name, pack in sorted(pdks.items()):
+        info = read_json(pack / "pdk.json")
+        if "toa" in info:
+            for row in _source_rows(pack / "toa/library.source.jsonl"):
+                rows.append({**row, "sources": [{"local": f"{name}/toa/{row['object']}"}]})
+    return _source_bytes(rows)
+
+
+def write_toa_index(pdks: dict[str, Path]) -> None:
+    (HERE / "library.source.jsonl").write_bytes(_toa_index(pdks))
+
+
+def _lay_tree_id(folder: Path) -> str:
+    """Check the regular, non-executable Git tree even outside a checkout."""
+    def digest(kind: bytes, data: bytes) -> bytes:
+        header = kind + b" " + str(len(data)).encode() + b"\0"
+        return hashlib.sha1(header + data).digest()
+
+    tree = bytearray()
+    for path in sorted(folder.iterdir(), key=lambda p: p.name + ("/" if p.is_dir() else "")):
+        if path.is_symlink():
+            raise ValueError(f"unexpected link in technology object: {path.name}")
+        mode, oid = ((b"40000", bytes.fromhex(_lay_tree_id(path))) if path.is_dir() else
+                     (b"100644", digest(b"blob", path.read_bytes())))
+        tree.extend(mode + b" " + path.name.encode() + b"\0" + oid)
+    return digest(b"tree", bytes(tree)).hex()
+
+
+def _check_lay_files(folder: Path, payload: dict[str, bytes]) -> None:
+    actual = {p.relative_to(folder).as_posix(): p.read_bytes() for p in folder.rglob("*") if p.is_file()}
+    if actual != payload:
+        diff = sorted(k for k in actual.keys() | payload.keys() if actual.get(k) != payload.get(k))
+        raise ValueError(f"TOA technology drift in {diff}. Regenerate with pdk.py export-toa")
+    if folder.name != "lay_" + _lay_tree_id(folder):
+        raise ValueError("sealed technology name does not match its Git tree")
+
+
+def export_toa(pack: Path) -> dict:
+    info = read_json(pack / "pdk.json")
+    inputs = _lay_inputs(pack, info)
+    payload = _lay_payload(info, inputs)
+    library = pack / "toa"
+    with tempfile.TemporaryDirectory(prefix="pdk-tech-") as tmp:
+        work = Path(tmp)
+        _toa_stage(work)
+        draft = "lay_draft-" + info["id"].lower() + "-tech"
+        for rel, data in payload.items():
+            path = work / draft / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        _toa(work, "lay", "check", draft)
+        sealed = _toa(work, "seal", draft)
+        oid = next(row["object"] for row in sealed if row["kind"] == "sealed")
+        _check_lay_files(work / oid, payload)
+        _toa(work, "verify", "--types", oid)
+        # source -o creates portable local locators. Add the recommendation in the library only.
+        _toa(work, "source", ".", "-o", "index.source.jsonl")
+        row, = _source_rows(work / "index.source.jsonl")
+        if row != {"object": oid, "sources": [{"local": oid}]}:
+            raise ValueError(f"unexpected local TOA source: {row}")
+        row.update(label=info["id"] + "-tech", latest=True, license=inputs[3])
+        library.mkdir(exist_ok=True)
+        (library / ".gitattributes").write_bytes(b"* -text\n")
+        if (library / oid).exists():
+            _check_lay_files(library / oid, payload)
+        else:
+            shutil.copytree(work / oid, library / oid)
+        sidecar = oid + ".source.jsonl"
+        shutil.copyfile(work / sidecar, library / sidecar)
+        index = library / "library.source.jsonl"
+        previous = _source_rows(index) if index.exists() else []
+        history = [r for r in previous if r["object"] != oid]
+        for old in history:
+            old.pop("latest", None)
+        index.write_bytes(_source_bytes([row, *history]))
+    info["toa"] = dict(laylark_tech=oid, library_root="toa", source_list="toa/library.source.jsonl")
+    (pack / "pdk.json").write_bytes((json.dumps(info, indent=2, ensure_ascii=False) + "\n").encode())
+    sums = compute_sha256sums_lines(pack, info["pack_kind"])
+    (pack / "SHA256SUMS").write_bytes(("\n".join(sums) + "\n").encode())
+    return {"id": info["id"], "object": oid, "class": inputs[2], "classes": list(inputs[1]),
+            "entry": info["capabilities"]["layout"]["laylark_entry"]}
+
+
+def _check_consumer(index_root: Path, oid: str, entry: str, inputs: tuple) -> dict:
+    """Exercise an actual hash-bound PCell using only a workspace include."""
+    laylark = resolve_tool("laylark", "LAYLARK_CLI")
+    if not laylark:
+        raise RuntimeError("Laylark CLI not found")
+    _, classes, tech, _ = inputs
+    with tempfile.TemporaryDirectory(prefix="pdk-consumer-") as tmp:
+        work = Path(tmp)
+        _toa_stage(work)
+        (work / "workspace.source.jsonl").write_bytes(_source_bytes([
+            {"include": "library.source.jsonl", "sources": [{"local": index_root.as_posix()}]}
+        ]))
+        draft = work / "lay_draft-consumer"
+        (draft / "src").mkdir(parents=True)
+        (draft / "toa.yaml").write_bytes(
+            f"toa: 1\ntype: lay\ntitle: consumer\nlicense: MIT\ndependencies:\n  toa: [{oid}]\n".encode())
+        (draft / "lay.yaml").write_bytes(_lay_yaml(classes, oid, tech))
+        (draft / "src/main.lyk").write_bytes(f"""# SPDX-License-Identifier: MIT
+from __future__ import laylark_0_2
+load("@pdk/{entry}", "{tech}")
+
+@cell(tech={tech}, name="sample")
+def sample() -> Structure:
+    place(tech().NMOS(w=1, l=1, nf=1))
+    assert_area(tech().l_m1, min_area=0.001, name="metal_access")
+
+@entry(tech={tech}, dbu={tech}.dbu, grid={tech}.grid)
+def main():
+    place(sample())
+""".encode())
+        sealed = _toa(work, "seal", draft.name, workspace=True)
+        top = next(row["object"] for row in sealed if row["kind"] == "sealed")
+        # Seal also writes local locators. Exercise assembly from the workspace list alone.
+        (work / (top + ".source.jsonl")).unlink()
+        events = _toa(work, "lay", "assemble", top, "--entry", "main.lyk:main",
+                      "--require-locked-inputs", "-o", "assembled", workspace=True)
+        run = next(row["run"] for row in events if row["kind"] == "layout")
+        if run["roots"][top]["mounts"].get("pdk") != oid or run["unlocked"]:
+            raise ValueError("assembly did not resolve the sealed technology")
+        result = check_laylark_case(laylark, work / "assembled", "eval-config", None, assembled=True)
+        return {"object": top, "pdk": oid, "satisfied": result["satisfied"], "locked": True}
+
+
+def check_toa(pack: Path, info: dict, tools: bool) -> dict:
+    anchor = info["toa"]
+    oid = anchor["laylark_tech"]
+    if (not re.fullmatch(r"lay_[a-f0-9]{40}", oid) or
+            anchor != dict(laylark_tech=oid, library_root="toa", source_list="toa/library.source.jsonl")):
+        raise ValueError("invalid TOA technology binding")
+    library = pack / "toa"
+    inputs = _lay_inputs(pack, info)
+    _check_lay_files(_ensure_inside(pack, "toa/" + oid), _lay_payload(info, inputs))
+    sidecar = _source_rows(library / (oid + ".source.jsonl"))
+    if len(sidecar) != 1 or sidecar[0]["object"] != oid:
+        raise ValueError("missing or inconsistent sealed technology sidecar")
+    rows = _source_rows(library / "library.source.jsonl")
+    latest = [row for row in rows if row.get("latest")]
+    if latest != [dict(object=oid, label=info["id"] + "-tech", license=inputs[3],
+                       latest=True, sources=[{"local": oid}])]:
+        raise ValueError("TOA library must recommend its local technology")
+    index_root = library
+    if pack.parent == HERE and pack.name == info["id"] and (HERE / "library.source.jsonl").is_file():
+        root_rows = _source_rows(HERE / "library.source.jsonl")
+        expected = {**latest[0], "sources": [{"local": f"{pack.name}/toa/{oid}"}]}
+        if expected not in root_rows:
+            raise ValueError("missing local technology in the aggregate TOA library")
+        index_root = HERE
+    checks = {"object": oid, "class": inputs[2], "sources": len(inputs[0])}
+    if tools:
+        _toa(library, "lay", "check", oid)
+        events = _toa(library, "verify", "--types", ".")
+        if not any(r.get("name") == oid and r.get("ok") for r in events):
+            raise ValueError("TOA did not verify the expected technology")
+        checks["verified"] = True
+        checks["consumer"] = _check_consumer(index_root, oid, info["capabilities"]["layout"]["laylark_entry"], inputs)
+    return checks
 
 
 def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
@@ -359,6 +609,11 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             result["ok"] = False
             result["errors"].append(f"invalid client interface: {exc}")
             return result
+
+    if "toa" in info:
+        result["checks"]["toa"] = check_toa(pdk_dir, info, run_tools)
+    elif (pdk_dir / "toa/library.source.jsonl").exists():
+        raise ValueError("technology library present without a TOA binding")
 
     # Verify symbol catalog consistency
     cat = read_json(pdk_dir / "frontend" / "symbols" / "catalog.json")
@@ -881,6 +1136,8 @@ def cmd_pack(pdks: dict[str, Path], pdk_id: str, out_dir: Path, upstream_dir: Pa
              as_json: bool, *, with_models: bool = False, model_cache: Path | None = None) -> int:
     pdk_dir = pdks[pdk_id]
     info = read_json(pdk_dir / "pdk.json")
+    if "toa" in info:
+        check_toa(pdk_dir, info, tools=False)
     version = info["version"]
     out_dir.mkdir(parents=True, exist_ok=True)
     if info["pack_kind"] == "stub":
@@ -1024,9 +1281,13 @@ def main(argv: list[str] | None = None) -> int:
     p_cb.add_argument("--set", dest="changes", action="append", default=[], metavar="KEY=VALUE")
     p_cb.add_argument("--json", action="store_true")
 
+    p_toa = sub.add_parser("export-toa", help="Seal Laylark technologies and refresh source lists and hashes")
+    p_toa.add_argument("id", nargs="?", help="One pack identifier (default: all bundled technologies)")
+    p_toa.add_argument("--json", action="store_true")
+
     p_chk = sub.add_parser("check", help="Validate manifest, hashes, and optional tool checks")
     p_chk.add_argument("id", nargs="?", help="Pack identifier or local pack directory")
-    p_chk.add_argument("--tools", action="store_true", help="Run RNL, Laylark full build+replay, and KLayout DRC/LVS")
+    p_chk.add_argument("--tools", action="store_true", help="Run TOA, RNL, Laylark full build+replay, and KLayout DRC/LVS")
     p_chk.add_argument("--hashes", action="store_true", help="Verify all files against SHA256SUMS")
     p_chk.add_argument("--json", action="store_true")
 
@@ -1058,6 +1319,24 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("--out", type=Path, default=HERE)
     p_init.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
+    if args.cmd == "export-toa":
+        if args.id and args.id not in pdks:
+            parser.error("unknown pack")
+        try:
+            targets = [args.id] if args.id else sorted(pdks)
+            results = [export_toa(pdks[key]) for key in targets]
+            write_toa_index(pdks)
+        except (OSError, ValueError, KeyError, SyntaxError, RuntimeError) as exc:
+            if args.json:
+                print(json.dumps({"ok": False, "error": str(exc)}))
+                return 1
+            parser.error(str(exc))
+        if args.json:
+            print(json.dumps({"ok": True, "results": results}, indent=2))
+        else:
+            for row in results:
+                print(f"{row['id']}: {row['object']}  {row['entry']}:{row['class']}")
+        return 0
     if args.cmd == "export-stub":
         from scripts.stub import export
         try:

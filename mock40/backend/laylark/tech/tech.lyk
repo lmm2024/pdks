@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 from __future__ import laylark_0_2
 
 load("devices.lyk", "Devices")
