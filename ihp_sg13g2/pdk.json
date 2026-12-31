@@ -9,7 +9,7 @@
   ],
   "pack_kind": "adapter",
   "maturity": "release",
-  "description": "PlainAnalog adapter pack for the public IHP SG13G2 open PDK. It packages the complete public model and interface overlay, reviewed native Laylark primitives, and a reproducible verified mount of the full pinned upstream tree for official PyCells and verification.",
+  "description": "PlainAnalog adapter pack for the public IHP SG13G2 open PDK. It packages the complete public model and interface overlay, reviewed native Laylark primitives, a native complex-device suite, and a reproducible verified mount of the full pinned upstream tree for official PyCells and verification.",
   "process": {
     "stack": "SG13G2 5 thin metal + 2 thick metal + MIM",
     "dbu_nm": 1,
@@ -36,6 +36,7 @@
     "access": 2,
     "rows": 2,
     "ota": 2,
+    "complex": 1,
     "release": 44
   },
   "upstream": "upstream.json",
@@ -113,6 +114,7 @@
         "backend/laylark/access.json",
         "backend/laylark/rows.json",
         "backend/laylark/ota.json",
+        "backend/laylark/complex.json",
         "backend/laylark/cmos.json",
         "backend/laylark/hv.json",
         "backend/laylark/well.json",
@@ -125,17 +127,23 @@
         "backend/laylark/app/access.lyk",
         "backend/laylark/app/rows.lyk",
         "backend/laylark/app/ota.lyk",
+        "backend/laylark/app/complex.lyk",
         "backend/laylark/app/release.lyk",
         "backend/laylark/native/ihp_sg13g2.lyk",
+        "backend/laylark/native/complex.lyk",
+        "backend/laylark/native/gds/rhigh_pass.gds",
+        "backend/laylark/native/gds/rppd_pass.gds",
+        "backend/laylark/native/gds/rsil_pass.gds",
         "backend/laylark/catalog.json",
         "backend/samples/main.gds",
         "backend/samples/io.gds",
         "backend/samples/access.gds",
         "backend/samples/rows.gds",
         "backend/samples/ota.gds",
-        "backend/samples/release.gds"
+        "backend/samples/release.gds",
+        "backend/samples/complex.gds"
       ],
-      "notes": "Laylark 0.2 native adapter cells cover LV/HV CMOS, multi-finger strips, taps, guard rings, MIM, poly resistor, vias and inverter wrappers. Device, IO, access, rows, passives, OTA and combined release fixtures pass full replay. Complex official device families remain available through the verified pinned upstream tree and are not relabeled as native exact cells.",
+      "notes": "Laylark 0.2 native cells cover LV/HV CMOS, multi-finger strips, taps, guard rings, MIM, poly resistor, vias, inverters and a parameterized complex-device suite. Device, IO, access, rows, passives, OTA, complex and combined release fixtures pass full replay. The complex suite is a native process-primitive layer with official QA resistor geometries and remains paired with the pinned official PyCell bridge for mask-exact comparison.",
       "laylark_root": "backend/laylark",
       "laylark_entry": "native/ihp_sg13g2.lyk"
     },
@@ -146,9 +154,12 @@
         "verification/cases.json",
         "verification/run_drc.py",
         "verification/drc/README.md",
-        "backend/samples/release.gds"
+        "backend/samples/release.gds",
+        "backend/samples/complex.gds",
+        "verification/run_complex_verify.py",
+        "verification/complex_matrix.json"
       ],
-      "notes": "The native main.gds and combined release.gds both pass the public IHP SG13G2 DRC deck with 560 rules and zero violations. Official device-family layouts use the verified pinned upstream tree and its official deck."
+      "notes": "The native main.gds, complex.gds and combined release.gds pass the public IHP SG13G2 DRC deck with 560 rules and zero violations. Official device-family layouts use the verified pinned upstream tree and its official deck."
     },
     "lvs": {
       "status": "ready",
@@ -173,9 +184,11 @@
         "verification/run_native_devices.py",
         "verification/native_devices_matrix.json",
         "verification/run_application_verify.py",
-        "verification/application_matrix.json"
+        "verification/application_matrix.json",
+        "verification/run_complex_verify.py",
+        "verification/complex_matrix.json"
       ],
-      "notes": "The nominal BEOL RC stack is packaged. Device-specific extraction data is supplied by the verified pinned upstream tree."
+      "notes": "The nominal BEOL RC stack is packaged. Native complex-device RC-PEX passes with 36 extracted nets and no omitted unmatched nets. Device-specific official extraction data is supplied by the verified pinned upstream tree."
     },
     "stdcells": {
       "status": "ready",

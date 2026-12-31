@@ -10,16 +10,18 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 - RNL 0.4 symbols and catalog for all 118 interfaces
 - family-aware Python callbacks with strict geometry checks
 - reviewed native Laylark cells for LV CMOS, HV CMOS wrappers, multi-finger strips, taps, guard rings, MIM, poly resistor, vias, inverters, and layer-correct diode templates
+- a native complex-device Laylark suite for NPN/PNP, antenna and Schottky diodes, ESD, CMIM/RFCMIM/varicap, isolation, bondpad and the rhigh/rppd/rsil resistor fixtures
 - official IHP DRC, LVS and PEX entry points
 - a 21-cell official DRC/LVS/PEX matrix at `verification/stdcells_matrix.json`
 - native main and release RC PEX evidence at `verification/native_pex_matrix.json`
 - dedicated LV NMOS and LV PMOS device-level LVS/PEX evidence at `verification/native_devices_matrix.json`
 - application-level IO/access/rows/OTA DRC and RC-PEX evidence at `verification/application_matrix.json`
+- native complex-device Laylark, DRC and RC-PEX evidence at `verification/complex_matrix.json`
 - executable official-device bridge evidence at `verification/official_bridge_matrix.json`
 - one local acceptance command at `verification/verify_all.py`
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
-The native Laylark catalog is intentionally explicit. Cells listed under `native_exact` are reviewed LV generators. Cells listed under `native_adapter` are DRC-checked adapter wrappers and process templates. BJT, IO, bondpad, ESD, antenna, and the remaining complex devices resolve to the pinned official IHP implementation through the external PDK root. They are not relabeled as native exact Laylark cells.
+The native Laylark catalog is intentionally explicit. Cells listed under `native_exact` are reviewed LV generators. Cells listed under `native_complex` are parameterized process primitives with official DRC and RC-PEX evidence. The resistor variants use frozen public IHP QA geometries because their marker stacks are technology-specific. The pinned official IHP implementation remains available for mask-exact comparison, extended parameter coverage and official IO/SRAM collateral.
 
 ## Obtain and verify the complete upstream tree
 
@@ -66,12 +68,13 @@ official cells, Liberty views, IO cells and SRAM macros remain available from
 the pinned upstream tree.
 
 The registered layout entries are `main`, `cmos`, `hv`, `well`, `ring`,
-`passives`, `via`, `io`, `access`, `rows`, `ota` and `release`. The `release`
+`passives`, `via`, `io`, `access`, `rows`, `ota`, `complex` and `release`. The `release`
 entry combines the six core device suites and carries 44 full-replay
 assertions. The application suites cover IO structures, routing access,
 standard-cell rows and an OTA-style analog block. The native samples include both
-`backend/samples/main.gds` and `backend/samples/release.gds`, and both pass the
-public IHP DRC deck with 560 rules and zero violations. Official device-family
-PCell implementations and the complete official verification tree are
-supplied by the verified pinned upstream source mounted through
-`PLAIN_ANALOG_PRIVATE_PDK_HOME`.
+`backend/samples/main.gds`, `backend/samples/complex.gds` and
+`backend/samples/release.gds` pass the public IHP DRC deck with 560 rules and
+zero violations. The complex suite also passes PlainAnalog RC-PEX with 36
+extracted nets. Official device-family PCell implementations and the complete
+official verification tree are supplied by the verified pinned upstream source
+mounted through `PLAIN_ANALOG_PRIVATE_PDK_HOME`.

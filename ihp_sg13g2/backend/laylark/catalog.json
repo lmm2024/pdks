@@ -10,6 +10,23 @@
     "mim_cap",
     "diode"
   ],
+  "native_complex": [
+    "bjt_npn13g2",
+    "bjt_pnp_mpa",
+    "diode_dantenna",
+    "diode_dpantenna",
+    "diode_schottky",
+    "diode_esd",
+    "esd_clamp",
+    "capacitor_cmim",
+    "capacitor_rfcmim",
+    "capacitor_svaricap",
+    "resistor_rhigh_native",
+    "resistor_rppd_native",
+    "resistor_rsil_native",
+    "bondpad_square",
+    "isolbox"
+  ],
   "native_adapter": [
     "nmos_hv",
     "pmos_hv",
@@ -40,5 +57,5 @@
     "tap",
     "antenna"
   ],
-  "notes": "Native exact cells are reviewed LV CMOS. Native adapter cells add DRC-checked HV, strip, tap, ring, passive, via and inverter wrappers. Official per-device PCells remain sourced from the pinned upstream tree."
+  "notes": "Native exact cells are reviewed LV CMOS. Native complex cells add parameterized BJT, diode, capacitor, ESD, isolation and bondpad process primitives plus frozen public QA geometries for rhigh/rppd/rsil. The complex suite passes the official 560-rule DRC and RC-PEX. Official per-variant PCells remain sourced from the pinned upstream tree for mask-exact comparison and extended parameter coverage."
 }

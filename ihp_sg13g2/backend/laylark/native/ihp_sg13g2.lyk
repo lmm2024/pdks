@@ -106,7 +106,7 @@ class IHP_SG13G2(BaseTech):
         place(pin("1", layer=self.l_m1, shape=box((-0.16, 0.12), (0.16, w - 0.12))))
         place(pin("2", layer=self.l_m1, shape=box((l - 0.16, 0.12), (l + 0.16, w - 0.12))))
 
-    @cell(name="sg13_mim_cap")
+    @cell(name="sg13_mim_cap_w{name_num(w)}_l{name_num(l)}")
     def mim_cap(self, w: num = 2.0, l: num = 2.0) -> Structure:
         if w < 1.0 or l < 1.0:
             fail("SG13G2 MIM geometry is below the public minimum")
@@ -123,7 +123,7 @@ class IHP_SG13G2(BaseTech):
         place(pin("PLUS", layer=self.l_tm1, shape=top))
         place(pin("MINUS", layer=self.l_m5, shape=bottom))
 
-    @cell(name="sg13_diode")
+    @cell(name="sg13_diode_w{name_num(w)}_l{name_num(l)}")
     def diode(self, w: num = 1.0, l: num = 1.0) -> Structure:
         if w < 0.5 or l < 0.5:
             fail("SG13G2 diode geometry is below the public minimum")

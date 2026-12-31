@@ -37,6 +37,7 @@ def main() -> int:
     report["steps"]["native_pex"] = run([sys.executable, str(root / "verification/run_native_pex.py"), "--private-pdk", str(private)], root)
     report["steps"]["native_devices"] = run([sys.executable, str(root / "verification/run_native_devices.py"), "--private-pdk", str(private)], root)
     report["steps"]["applications"] = run([sys.executable, str(root / "verification/run_application_verify.py"), "--private-pdk", str(private)], root)
+    report["steps"]["complex"] = run([sys.executable, str(root / "verification/run_complex_verify.py"), "--private-pdk", str(private)], root)
     if not args.skip_stdcells:
         report["steps"]["stdcells"] = run([sys.executable, str(root / "verification/run_stdcells.py"), "--private-pdk", str(private)], root)
     if not args.skip_ngspice:
