@@ -83,6 +83,7 @@
       "entries": [
         "frontend/symbols/symbols.rnl",
         "frontend/symbols/catalog.json",
+        "frontend/symbols/checks.json",
         "frontend/symbols/README.md"
       ],
       "notes": "RNL 0.4 symbols and catalog generated for every extracted public subcircuit interface, preserving upstream terminal order."
@@ -160,7 +161,7 @@
         "stdcells/eval-config.json",
         "stdcells/sources.json",
         "stdcells/gds/sg13g2_stdcell.gds",
-        "stdcells/lef/sg13g2_stdcell.lef",
+        "stdcells/lef",
         "stdcells/cdl",
         "verification/run_stdcells.py",
         "verification/stdcells_matrix.json",
@@ -168,7 +169,7 @@
         "tests/stdcells_smoke.py"
       ],
       "cell_count": 21,
-      "notes": "21 portable core-cell names are installed with official transistor-level CDL, monolithic GDS/LEF views, RNL symbols, Laylark access geometry and functional Verilog. Ngspice INV_X1 smoke passes TT, SS and FF. The pinned upstream library contains the complete 84-cell family."
+      "notes": "21 portable core-cell names are installed with official transistor-level CDL, per-cell GDS and LEF views, RNL symbols, Laylark access geometry and functional Verilog. The original merged official LEF is retained alongside the split views. Ngspice INV_X1 smoke passes TT, SS and FF. The pinned upstream library contains the complete 84-cell family."
     }
   }
 }

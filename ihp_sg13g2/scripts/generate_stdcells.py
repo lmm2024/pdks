@@ -53,6 +53,29 @@ def parse_lef(path: Path):
         result[name] = {"w": float(size.group(1)), "h": float(size.group(2)), "pins": pins}
     return result
 
+def split_lef(path: Path, out_dir: Path, logical_by_master: dict[str, str]) -> None:
+    """Write one standalone LEF library per installed logical cell.
+
+    The IHP source distributes one LEF library containing all 84 masters. The
+    PlainAnalog stdcell contract used by GF180 and SKY130 also exposes a
+    per-cell LEF view, so retain the official header/site definition and emit
+    one macro at a time for the installed 21-cell subset.
+    """
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    macro_re = re.compile(r"(?ms)^MACRO\s+(\S+)\s*.*?^END\s+\1\s*$")
+    macros = {m.group(1): m.group(0).strip() for m in macro_re.finditer(text)}
+    site_end = re.search(r"(?ms)^SITE\s+CoreSite\s*.*?^END\s+CoreSite\s*$", text)
+    if not site_end:
+        raise RuntimeError("missing CoreSite definition in official LEF")
+    header = text[:site_end.end()].rstrip()
+    for master, logical in logical_by_master.items():
+        if master not in macros:
+            raise RuntimeError(f"missing LEF macro {master}")
+        (out_dir / f"{logical}.lef").write_text(
+            header + "\n\n" + macros[master] + "\n\nEND LIBRARY\n",
+            encoding="utf-8",
+        )
+
 def extract_subckt(text: str, master: str) -> str:
     pattern = re.compile(r"(?ms)^\.SUBCKT\s+" + re.escape(master) + r"\b.*?^\.ENDS(?:\s+" + re.escape(master) + r")?\s*$")
     found = pattern.search(text)
@@ -81,7 +104,7 @@ def catalog_from_lef(info):
             "master": master, "ports": ports, "inputs": inputs, "outputs": outputs,
             "native_ports": native, "actual": ports, "width_um": physical["w"],
             "height_um": physical["h"], "gds": f"gds/{logical}.gds",
-            "lef": "lef/sg13g2_stdcell.lef", "cdl": f"cdl/{logical}.cdl", "access": access,
+            "lef": f"lef/{logical}.lef", "cdl": f"cdl/{logical}.cdl", "access": access,
         }
     return {"schema": "plain-analog-stdcells/1", "pdk_id": "ihp_sg13g2",
             "package": "logic-ihp-sg13g2", "cells": cells}
@@ -142,6 +165,7 @@ def main():
     catalog = catalog_from_lef(parse_lef(lef)); cdl_text = cdl.read_text(encoding="utf-8", errors="ignore")
     (out / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
     shutil.copy2(gds, out / "gds" / gds.name); shutil.copy2(lef, out / "lef" / lef.name)
+    split_lef(lef, out / "lef", {cell["master"]: logical for logical, cell in catalog["cells"].items()})
     source_layout = kdb.Layout(); source_layout.read(str(gds))
     for logical, cell in catalog["cells"].items():
         options = kdb.SaveLayoutOptions(); options.select_cell(source_layout.cell(cell["master"]).cell_index())
@@ -161,7 +185,7 @@ def main():
     (out / "example.sp").write_text("* IHP SG13G2 standard-cell example\n.include cells.sp\nXinv Y A VDD VSS sg13g2_inv_1\n.end\n", encoding="utf-8")
     sources = {"schema":"plain-analog-stdcells-sources/1","repo":"https://github.com/IHP-GmbH/IHP-Open-PDK","revision":"84374023ee8b4b126bebbba67fcbada0a9c0ff0b","files":{"gds/sg13g2_stdcell.gds":{"path":"libs.ref/sg13g2_stdcell/gds/sg13g2_stdcell.gds","sha256":sha(gds)},"lef/sg13g2_stdcell.lef":{"path":"libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef","sha256":sha(lef)},"cells.sp":{"path":"libs.ref/sg13g2_stdcell/cdl/sg13g2_stdcell.cdl","sha256":sha(cdl)}}}
     (out / "sources.json").write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
-    (out / "README.md").write_text(f"# IHP SG13G2 standard-cell package\n\nThis package exposes {len(catalog['cells'])} portable PlainAnalog core-cell names with RNL, Laylark, SPICE/CDL and Verilog views. Physical GDS and LEF data come from the pinned official IHP SG13G2 library at commit 84374023ee8b4b126bebbba67fcbada0a9c0ff0b. The official library contains 84 cells and remains available through the external-tree mount described by the parent PDK README.\n", encoding="utf-8")
+    (out / "README.md").write_text(f"# IHP SG13G2 standard-cell package\n\nThis package exposes {len(catalog['cells'])} portable PlainAnalog core-cell names with RNL, Laylark, SPICE/CDL, per-cell GDS, per-cell LEF and Verilog views. Physical data come from the pinned official IHP SG13G2 library at commit 84374023ee8b4b126bebbba67fcbada0a9c0ff0b. The original merged LEF is retained as `lef/sg13g2_stdcell.lef`, while each installed logical cell also has an independent LEF file. The official library contains 84 cells and remains available through the external-tree mount described by the parent PDK README.\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()

@@ -32,7 +32,7 @@
       "width_um": 1.44,
       "height_um": 3.78,
       "gds": "gds/INV_X1.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/INV_X1.lef",
       "cdl": "cdl/INV_X1.cdl",
       "access": [
         [
@@ -102,7 +102,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/INV_X2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/INV_X2.lef",
       "cdl": "cdl/INV_X2.cdl",
       "access": [
         [
@@ -172,7 +172,7 @@
       "width_um": 2.88,
       "height_um": 3.78,
       "gds": "gds/INV_X4.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/INV_X4.lef",
       "cdl": "cdl/INV_X4.cdl",
       "access": [
         [
@@ -242,7 +242,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/BUF_X1.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/BUF_X1.lef",
       "cdl": "cdl/BUF_X1.cdl",
       "access": [
         [
@@ -312,7 +312,7 @@
       "width_um": 2.4,
       "height_um": 3.78,
       "gds": "gds/BUF_X2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/BUF_X2.lef",
       "cdl": "cdl/BUF_X2.cdl",
       "access": [
         [
@@ -386,7 +386,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/NAND2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/NAND2.lef",
       "cdl": "cdl/NAND2.cdl",
       "access": [
         [
@@ -473,7 +473,7 @@
       "width_um": 2.4,
       "height_um": 3.78,
       "gds": "gds/NAND3.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/NAND3.lef",
       "cdl": "cdl/NAND3.cdl",
       "access": [
         [
@@ -565,7 +565,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/NOR2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/NOR2.lef",
       "cdl": "cdl/NOR2.cdl",
       "access": [
         [
@@ -652,7 +652,7 @@
       "width_um": 2.4,
       "height_um": 3.78,
       "gds": "gds/NOR3.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/NOR3.lef",
       "cdl": "cdl/NOR3.cdl",
       "access": [
         [
@@ -744,7 +744,7 @@
       "width_um": 2.4,
       "height_um": 3.78,
       "gds": "gds/AND2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/AND2.lef",
       "cdl": "cdl/AND2.cdl",
       "access": [
         [
@@ -827,7 +827,7 @@
       "width_um": 2.4,
       "height_um": 3.78,
       "gds": "gds/OR2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/OR2.lef",
       "cdl": "cdl/OR2.cdl",
       "access": [
         [
@@ -910,7 +910,7 @@
       "width_um": 3.84,
       "height_um": 3.78,
       "gds": "gds/XOR2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/XOR2.lef",
       "cdl": "cdl/XOR2.cdl",
       "access": [
         [
@@ -993,7 +993,7 @@
       "width_um": 3.84,
       "height_um": 3.78,
       "gds": "gds/XNOR2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/XNOR2.lef",
       "cdl": "cdl/XNOR2.cdl",
       "access": [
         [
@@ -1080,7 +1080,7 @@
       "width_um": 4.8,
       "height_um": 3.78,
       "gds": "gds/MUX2.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/MUX2.lef",
       "cdl": "cdl/MUX2.cdl",
       "access": [
         [
@@ -1174,7 +1174,7 @@
       "width_um": 13.92,
       "height_um": 3.78,
       "gds": "gds/DFF.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/DFF.lef",
       "cdl": "cdl/DFF.cdl",
       "access": [
         [
@@ -1261,7 +1261,7 @@
       "width_um": 12.96,
       "height_um": 3.78,
       "gds": "gds/DFFR.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/DFFR.lef",
       "cdl": "cdl/DFFR.cdl",
       "access": [
         [
@@ -1353,7 +1353,7 @@
       "width_um": 8.16,
       "height_um": 3.78,
       "gds": "gds/DLATCH.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/DLATCH.lef",
       "cdl": "cdl/DLATCH.cdl",
       "access": [
         [
@@ -1427,7 +1427,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/TIEHI.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/TIEHI.lef",
       "cdl": "cdl/TIEHI.cdl",
       "access": [
         [
@@ -1483,7 +1483,7 @@
       "width_um": 1.92,
       "height_um": 3.78,
       "gds": "gds/TIELO.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/TIELO.lef",
       "cdl": "cdl/TIELO.cdl",
       "access": [
         [
@@ -1534,7 +1534,7 @@
       "width_um": 0.48,
       "height_um": 3.78,
       "gds": "gds/TAP.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/TAP.lef",
       "cdl": "cdl/TAP.cdl",
       "access": [
         [
@@ -1576,7 +1576,7 @@
       "width_um": 0.96,
       "height_um": 3.78,
       "gds": "gds/FILL.gds",
-      "lef": "lef/sg13g2_stdcell.lef",
+      "lef": "lef/FILL.lef",
       "cdl": "cdl/FILL.cdl",
       "access": [
         [
