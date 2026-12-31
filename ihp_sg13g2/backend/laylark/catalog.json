@@ -5,6 +5,14 @@
     "sg13_lv_nmos",
     "sg13_lv_pmos"
   ],
+  "native_interface": [
+    "npn13G2", "npn13G2_5t", "npn13G2l", "npn13G2l_5t", "npn13G2v", "npn13G2v_5t", "pnpMPA",
+    "cap_cmim", "cap_rfcmim", "sg13_hv_svaricap",
+    "dantenna", "ddnwpsub", "diodevdd_2kv", "diodevdd_4kv", "diodevss_2kv", "diodevss_4kv",
+    "dpantenna", "dpwdnw", "schottky_nbl1", "bondpad", "nmoscl_2", "nmoscl_4",
+    "sg13_hv_nmos", "sg13_hv_pmos", "sg13_lv_nmos", "sg13_lv_pmos", "ntap1", "ptap1",
+    "rhigh", "Rparasitic", "rppd", "rsil", "cparasitic", "isolbox"
+  ],
   "native_generic": [
     "rpoly",
     "mim_cap",

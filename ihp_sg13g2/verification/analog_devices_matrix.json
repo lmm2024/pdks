@@ -1,0 +1,1449 @@
+{
+  "schema": "ihp-sg13g2-analog-devices-ngspice/1",
+  "pdk": "ihp_sg13g2",
+  "devices": 34,
+  "corners": [
+    "tt",
+    "ss",
+    "ff"
+  ],
+  "cases": [
+    {
+      "cell": "npn13G2",
+      "model": "npn13G2",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2",
+      "model": "npn13G2",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2",
+      "model": "npn13G2",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2_5t",
+      "model": "npn13G2_5t",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2_5t",
+      "model": "npn13G2_5t",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2_5t",
+      "model": "npn13G2_5t",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l",
+      "model": "npn13G2l",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l",
+      "model": "npn13G2l",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l",
+      "model": "npn13G2l",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l_5t",
+      "model": "npn13G2l_5t",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l_5t",
+      "model": "npn13G2l_5t",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2l_5t",
+      "model": "npn13G2l_5t",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v",
+      "model": "npn13G2v",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v",
+      "model": "npn13G2v",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v",
+      "model": "npn13G2v",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v_5t",
+      "model": "npn13G2v_5t",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v_5t",
+      "model": "npn13G2v_5t",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "npn13G2v_5t",
+      "model": "npn13G2v_5t",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e",
+        "bn",
+        "t"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "pnpMPA",
+      "model": "pnpMPA",
+      "family": "bjt",
+      "corner": "tt",
+      "terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "pnpMPA",
+      "model": "pnpMPA",
+      "family": "bjt",
+      "corner": "ss",
+      "terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "pnpMPA",
+      "model": "pnpMPA",
+      "family": "bjt",
+      "corner": "ff",
+      "terminals": [
+        "c",
+        "b",
+        "e"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_cmim",
+      "model": "cap_cmim",
+      "family": "capacitor",
+      "corner": "tt",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_cmim",
+      "model": "cap_cmim",
+      "family": "capacitor",
+      "corner": "ss",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_cmim",
+      "model": "cap_cmim",
+      "family": "capacitor",
+      "corner": "ff",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_rfcmim",
+      "model": "cap_rfcmim",
+      "family": "capacitor",
+      "corner": "tt",
+      "terminals": [
+        "PLUS",
+        "MINUS",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_rfcmim",
+      "model": "cap_rfcmim",
+      "family": "capacitor",
+      "corner": "ss",
+      "terminals": [
+        "PLUS",
+        "MINUS",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cap_rfcmim",
+      "model": "cap_rfcmim",
+      "family": "capacitor",
+      "corner": "ff",
+      "terminals": [
+        "PLUS",
+        "MINUS",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_svaricap",
+      "model": "sg13_hv_svaricap",
+      "family": "mos_hv",
+      "corner": "tt",
+      "terminals": [
+        "G1",
+        "W",
+        "G2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_svaricap",
+      "model": "sg13_hv_svaricap",
+      "family": "mos_hv",
+      "corner": "ss",
+      "terminals": [
+        "G1",
+        "W",
+        "G2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_svaricap",
+      "model": "sg13_hv_svaricap",
+      "family": "mos_hv",
+      "corner": "ff",
+      "terminals": [
+        "G1",
+        "W",
+        "G2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dantenna",
+      "model": "dantenna",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dantenna",
+      "model": "dantenna",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dantenna",
+      "model": "dantenna",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ddnwpsub",
+      "model": "ddnwpsub",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ddnwpsub",
+      "model": "ddnwpsub",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ddnwpsub",
+      "model": "ddnwpsub",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_2kv",
+      "model": "diodevdd_2kv",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_2kv",
+      "model": "diodevdd_2kv",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_2kv",
+      "model": "diodevdd_2kv",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_4kv",
+      "model": "diodevdd_4kv",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_4kv",
+      "model": "diodevdd_4kv",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevdd_4kv",
+      "model": "diodevdd_4kv",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_2kv",
+      "model": "diodevss_2kv",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_2kv",
+      "model": "diodevss_2kv",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_2kv",
+      "model": "diodevss_2kv",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_4kv",
+      "model": "diodevss_4kv",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_4kv",
+      "model": "diodevss_4kv",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "diodevss_4kv",
+      "model": "diodevss_4kv",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "PAD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpantenna",
+      "model": "dpantenna",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpantenna",
+      "model": "dpantenna",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpantenna",
+      "model": "dpantenna",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpwdnw",
+      "model": "dpwdnw",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "isosub",
+        "NWell"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpwdnw",
+      "model": "dpwdnw",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "isosub",
+        "NWell"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "dpwdnw",
+      "model": "dpwdnw",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "isosub",
+        "NWell"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "schottky_nbl1",
+      "model": "schottky_nbl1",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "A",
+        "C",
+        "S"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "schottky_nbl1",
+      "model": "schottky_nbl1",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "A",
+        "C",
+        "S"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "schottky_nbl1",
+      "model": "schottky_nbl1",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "A",
+        "C",
+        "S"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "bondpad",
+      "model": "bondpad",
+      "family": "io",
+      "corner": "tt",
+      "terminals": [
+        "PAD"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "bondpad",
+      "model": "bondpad",
+      "family": "io",
+      "corner": "ss",
+      "terminals": [
+        "PAD"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "bondpad",
+      "model": "bondpad",
+      "family": "io",
+      "corner": "ff",
+      "terminals": [
+        "PAD"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_2",
+      "model": "nmoscl_2",
+      "family": "mos_lv",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_2",
+      "model": "nmoscl_2",
+      "family": "mos_lv",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_2",
+      "model": "nmoscl_2",
+      "family": "mos_lv",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_4",
+      "model": "nmoscl_4",
+      "family": "mos_lv",
+      "corner": "tt",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_4",
+      "model": "nmoscl_4",
+      "family": "mos_lv",
+      "corner": "ss",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "nmoscl_4",
+      "model": "nmoscl_4",
+      "family": "mos_lv",
+      "corner": "ff",
+      "terminals": [
+        "VDD",
+        "VSS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_nmos",
+      "model": "sg13_hv_nmos",
+      "family": "mos_hv",
+      "corner": "tt",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_nmos",
+      "model": "sg13_hv_nmos",
+      "family": "mos_hv",
+      "corner": "ss",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_nmos",
+      "model": "sg13_hv_nmos",
+      "family": "mos_hv",
+      "corner": "ff",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_pmos",
+      "model": "sg13_hv_pmos",
+      "family": "mos_hv",
+      "corner": "tt",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_pmos",
+      "model": "sg13_hv_pmos",
+      "family": "mos_hv",
+      "corner": "ss",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_hv_pmos",
+      "model": "sg13_hv_pmos",
+      "family": "mos_hv",
+      "corner": "ff",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_nmos",
+      "model": "sg13_lv_nmos",
+      "family": "mos_lv",
+      "corner": "tt",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_nmos",
+      "model": "sg13_lv_nmos",
+      "family": "mos_lv",
+      "corner": "ss",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_nmos",
+      "model": "sg13_lv_nmos",
+      "family": "mos_lv",
+      "corner": "ff",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_pmos",
+      "model": "sg13_lv_pmos",
+      "family": "mos_lv",
+      "corner": "tt",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_pmos",
+      "model": "sg13_lv_pmos",
+      "family": "mos_lv",
+      "corner": "ss",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "sg13_lv_pmos",
+      "model": "sg13_lv_pmos",
+      "family": "mos_lv",
+      "corner": "ff",
+      "terminals": [
+        "d",
+        "g",
+        "s",
+        "b"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ntap1",
+      "model": "ntap1",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ntap1",
+      "model": "ntap1",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ntap1",
+      "model": "ntap1",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ptap1",
+      "model": "ptap1",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ptap1",
+      "model": "ptap1",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "ptap1",
+      "model": "ptap1",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rhigh",
+      "model": "rhigh",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rhigh",
+      "model": "rhigh",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rhigh",
+      "model": "rhigh",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "Rparasitic",
+      "model": "Rparasitic",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "Rparasitic",
+      "model": "Rparasitic",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "Rparasitic",
+      "model": "Rparasitic",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rppd",
+      "model": "rppd",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rppd",
+      "model": "rppd",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rppd",
+      "model": "rppd",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rsil",
+      "model": "rsil",
+      "family": "resistor",
+      "corner": "tt",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rsil",
+      "model": "rsil",
+      "family": "resistor",
+      "corner": "ss",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "rsil",
+      "model": "rsil",
+      "family": "resistor",
+      "corner": "ff",
+      "terminals": [
+        "1",
+        "2",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cparasitic",
+      "model": "cparasitic",
+      "family": "capacitor",
+      "corner": "tt",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cparasitic",
+      "model": "cparasitic",
+      "family": "capacitor",
+      "corner": "ss",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "cparasitic",
+      "model": "cparasitic",
+      "family": "capacitor",
+      "corner": "ff",
+      "terminals": [
+        "PLUS",
+        "MINUS"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "isolbox",
+      "model": "isolbox",
+      "family": "diode",
+      "corner": "tt",
+      "terminals": [
+        "isosub",
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "isolbox",
+      "model": "isolbox",
+      "family": "diode",
+      "corner": "ss",
+      "terminals": [
+        "isosub",
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    },
+    {
+      "cell": "isolbox",
+      "model": "isolbox",
+      "family": "diode",
+      "corner": "ff",
+      "terminals": [
+        "isosub",
+        "NWell",
+        "bn"
+      ],
+      "exit_code": 0,
+      "ok": true,
+      "diagnostics": []
+    }
+  ],
+  "summary": {
+    "total": 102,
+    "passed": 102,
+    "failed": 0
+  },
+  "ok": true
+}

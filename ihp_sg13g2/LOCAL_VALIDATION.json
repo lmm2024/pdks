@@ -1,68 +1,94 @@
 {
-    "schema":  "ihp-sg13g2-local-validation/1",
-    "pack_id":  "ihp_sg13g2",
-    "pack_version":  "0.2.0-dev",
-    "source_commit":  "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
-    "simulator":  "ngspice 47",
-    "model_runtime":  [
-                          "PSP103 OSDI",
-                          "PSP103-NQS OSDI"
-                      ],
-    "test":  "tests/ngspice_smoke.py",
-    "corners":  {
-                    "tt":  {
-                               "ok":  true,
-                               "out_max_v":  1.28819,
-                               "out_min_v":  -0.0718298
-                           },
-                    "ss":  {
-                               "ok":  true,
-                               "out_max_v":  1.29111,
-                               "out_min_v":  -0.0769544
-                           },
-                    "ff":  {
-                               "ok":  true,
-                               "out_max_v":  1.28355,
-                               "out_min_v":  -0.0669161
-                           }
-                },
-    "diagnostics":  [
-
-                    ],
-    "physical_verification":  {
-                                  "layout":  "native_laylark_full_replay",
-                                  "drc":  {
-                                              "ok":  true,
-                                              "rules_checked":  560,
-                                              "violations":  0,
-                                              "report":  "verification/drc/full_main.json"
-                                          },
-                                  "lvs":  {
-                                              "ok":  true,
-                                              "matched":  true,
-                                              "devices":  7,
-                                              "pins":  22,
-                                              "report":  "verification/lvs/sample.json"
-                                          },
-                                  "pex":  "nominal_stack_ready"
-                              },
-    "limitations":  [
-                        "PSP103 OSDI runtime remains an external ngspice dependency on the host",
-                        "Native Laylark cells cover the reviewed SG13G2 primitive subset. Full official PCells and device-specific extraction are fetched from the pinned IHP tree",
-                        "The three-corner smoke exercises the LV MOS path. Passive, bipolar and IO model interfaces are catalogued and callback-checked, with their official device verification supplied by the fetched upstream tree"
-                    ],
-    "plainanalog_pack_check":  {
-                                   "ok":  true,
-                                   "files_verified":  75,
-                                   "archive_variant":  "full",
-                                   "archive_sha256":  "see dist_final/*.sha256"
-                               },
-    "tool_check_note":  "PlainAnalog pinned rnl, Laylark and pa-verify checks passed on the local toolchain.",
-    "full_upstream_root":  "private_pdk/ihp_sg13g2",
-    "full_upstream_smoke":  {
-                                "tt":  true,
-                                "ss":  true,
-                                "ff":  true,
-                                "source":  "IHP Open PDK libs.tech/ngspice/models"
-                            }
+  "schema": "ihp-sg13g2-local-validation/1",
+  "pack_id": "ihp_sg13g2",
+  "pack_version": "0.2.2",
+  "source_commit": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+  "simulator": "ngspice 47",
+  "model_runtime": [
+    "PSP103 OSDI",
+    "PSP103-NQS OSDI"
+  ],
+  "tests": {
+    "lv_mos_smoke": "tests/ngspice_smoke.py",
+    "analog_device_matrix": "tests/analog_devices_smoke.py",
+    "analog_device_matrix_summary": {
+      "total": 102,
+      "passed": 102,
+      "failed": 0,
+      "corners": [
+        "tt",
+        "ss",
+        "ff"
+      ]
+    }
+  },
+  "corners": {
+    "tt": {
+      "ok": true,
+      "out_max_v": 1.28819,
+      "out_min_v": -0.0718298
+    },
+    "ss": {
+      "ok": true,
+      "out_max_v": 1.29111,
+      "out_min_v": -0.0769544
+    },
+    "ff": {
+      "ok": true,
+      "out_max_v": 1.28355,
+      "out_min_v": -0.0669161
+    }
+  },
+  "diagnostics": [],
+  "physical_verification": {
+    "native_interface_cells": 34,
+    "layout": "native_laylark_full_replay",
+    "drc": {
+      "ok": true,
+      "rules_checked": 560,
+      "violations": 0,
+      "report": "verification/analog_matrix.json"
+    },
+    "lvs": {
+      "ok": true,
+      "matched": true,
+      "devices": 7,
+      "pins": 22,
+      "report": "verification/lvs/sample.json"
+    },
+    "official_unit_lvs": {
+      "ok": true,
+      "fixtures": 48,
+      "raw_matches": 47,
+      "topology_equivalent_accepted": 1,
+      "report": "verification/official_unit_lvs_matrix.json"
+    },
+    "pex": {
+      "ok": true,
+      "nets": 122,
+      "total_capacitance_ff": 32.4486,
+      "report": "verification/analog_matrix.json"
+    }
+  },
+  "limitations": [
+    "PSP103 OSDI runtime remains an ngspice host dependency",
+    "Mask-exact official PyCell and extraction behavior is supplied by the pinned IHP upstream tree. The self-contained release archives that tree together with the PlainAnalog pack",
+    "The official dpantenna fixture retains one upstream WELL-net pin-report quirk. The acceptance rule requires exact device and topology equivalence and records the raw mismatch in verification/official_unit_lvs_matrix.json"
+  ],
+  "plainanalog_pack_check": {
+    "ok": true,
+    "files_verified": 216,
+    "archive_variant": "full",
+    "archive_sha256": "see dist_release_2026-12-31_final/ihp_sg13g2-0.2.2-full.tar.gz.sha256",
+    "selfcontained_archive_sha256": "see dist_release_2026-12-31_final/ihp_sg13g2-0.2.2-selfcontained.tar.gz.sha256"
+  },
+  "tool_check_note": "PlainAnalog pinned rnl, Laylark and pa-verify checks passed on the local toolchain.",
+  "full_upstream_root": "upstream/ihp_sg13g2",
+  "full_upstream_commit": "84374023ee8b4b126bebbba67fcbada0a9c0ff0b",
+  "full_upstream_smoke": {
+    "tt": true,
+    "ss": true,
+    "ff": true,
+    "source": "IHP Open PDK libs.tech/ngspice/models"
+  }
 }

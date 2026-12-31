@@ -24,7 +24,8 @@ def main() -> int:
     # Prefer the checkout-local CLI so the acceptance report validates this
     # exact pack revision. Keep the historical sibling fallback for older
     # experiment directories that do not contain the repository CLI.
-    pdk_cli = root.parent / "pdk.py"
+    configured_pdk_cli = os.environ.get("PLAIN_ANALOG_PDK_CLI")
+    pdk_cli = Path(configured_pdk_cli).expanduser() if configured_pdk_cli else root.parent / "pdk.py"
     if not pdk_cli.is_file():
         pdk_cli = root.parents[1] / "pdks_tools" / "pdk.py"
     report = {"schema": "ihp-sg13g2-acceptance/1", "pdk": "ihp_sg13g2", "steps": {}}
@@ -38,12 +39,22 @@ def main() -> int:
     report["steps"]["native_devices"] = run([sys.executable, str(root / "verification/run_native_devices.py"), "--private-pdk", str(private)], root)
     report["steps"]["applications"] = run([sys.executable, str(root / "verification/run_application_verify.py"), "--private-pdk", str(private)], root)
     report["steps"]["complex"] = run([sys.executable, str(root / "verification/run_complex_verify.py"), "--private-pdk", str(private)], root)
+    report["steps"]["analog_layout"] = run([sys.executable, str(root / "verification/run_analog_verify.py"), "--private-pdk", str(private), "--out", str(root / "verification/analog_matrix.json")], root)
     if not args.skip_stdcells:
         report["steps"]["stdcells"] = run([sys.executable, str(root / "verification/run_stdcells.py"), "--private-pdk", str(private)], root)
     if not args.skip_ngspice:
         ngspice = shutil.which("ngspice")
         osdi = os.environ.get("NGSPICE_OSDI_DIR")
         if ngspice and osdi:
+            report["steps"]["analog_devices_ngspice"] = run([
+                sys.executable,
+                str(root / "tests/analog_devices_smoke.py"),
+                "--pack", str(root),
+                "--ngspice", ngspice,
+                "--osdi-dir", osdi,
+                "--upstream-root", str(private),
+                "--out", str(root / "verification/analog_devices_matrix.json"),
+            ], root)
             report["steps"]["ngspice"] = {}
             for corner in ("tt", "ss", "ff"):
                 report["steps"]["ngspice"][corner] = run([sys.executable, str(root / "tests/ngspice_smoke.py"), "--pack", str(root), "--ngspice", ngspice, "--osdi-dir", osdi, "--corner", corner], root)
@@ -52,6 +63,12 @@ def main() -> int:
                 report["steps"]["stdcells_ngspice"][corner] = run([sys.executable, str(root / "tests/stdcells_smoke.py"), "--pack", str(root), "--ngspice", ngspice, "--osdi-dir", osdi, "--corner", corner], root)
         else:
             report["steps"]["ngspice"] = {"ok": True, "skipped": True, "reason": "set NGSPICE_OSDI_DIR and provide ngspice on PATH to run simulation smoke"}
+    report["steps"]["official_unit_lvs"] = run([
+        sys.executable,
+        str(root / "verification/run_complex_lvs.py"),
+        "--private-pdk", str(private),
+        "--out", str(root / "verification/official_unit_lvs_matrix.json"),
+    ], root)
     report["ok"] = all(passed(step) for step in report["steps"].values())
     print(json.dumps(report, indent=2)); return 0 if report["ok"] else 1
 
