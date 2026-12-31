@@ -79,6 +79,18 @@ def main() -> int:
         "schema": "ihp-sg13g2-official-bridge/1",
         "pdk": "ihp_sg13g2",
         "upstream": "${PLAIN_ANALOG_PRIVATE_PDK_HOME}/ihp_sg13g2",
+        "verification_scope": [
+            "required upstream path presence",
+            "official PyCell family entry-point presence",
+            "official PyCell Python source compilation",
+            "packaged Ngspice model-file presence",
+        ],
+        "runtime_signoff_matrices": [
+            "verification/native_devices_matrix.json",
+            "verification/application_matrix.json",
+            "verification/stdcells_matrix.json",
+            "verification/complex_matrix.json",
+        ],
         "families": family_checks,
         "required_paths": required,
         "model_files": {"expected": len(model_files), "present": len(model_files) - len(missing_models), "ok": not missing_models},

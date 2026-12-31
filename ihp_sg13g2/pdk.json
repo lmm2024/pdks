@@ -92,7 +92,7 @@
         "verification/official_bridge_matrix.json",
         "backend/laylark/OFFICIAL_BRIDGE.md"
       ],
-      "notes": "The pinned official IHP PyCell, DRC, LVS, Netgen, IO, SRAM and model trees are checked as one executable bridge for all eight public device families."
+      "notes": "The executable bridge checks required official PyCell family entry points, DRC/LVS/Netgen, IO, SRAM and model paths, and compiles all pinned PyCell Python sources. Runtime DRC/LVS/PEX signoff is recorded separately in the native, application and standard-cell matrices."
     },
     "symbols": {
       "status": "ready",
@@ -186,7 +186,8 @@
         "verification/run_application_verify.py",
         "verification/application_matrix.json",
         "verification/run_complex_verify.py",
-        "verification/complex_matrix.json"
+        "verification/complex_matrix.json",
+        "verification/samples/complex_pex.sp"
       ],
       "notes": "The nominal BEOL RC stack is packaged. Native complex-device RC-PEX passes with 36 extracted nets and no omitted unmatched nets. Device-specific official extraction data is supplied by the verified pinned upstream tree."
     },

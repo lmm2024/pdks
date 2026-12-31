@@ -37,7 +37,9 @@ python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg1
 
 `verify_official_bridge.py` additionally checks the PyCell modules for every
 device family in the public inventory, the official DRC/LVS/Netgen trees, the
-IO and SRAM libraries, and all packaged Ngspice model files.
+IO and SRAM libraries, and all packaged Ngspice model files. It compiles every
+pinned official PyCell Python source. Runtime DRC, LVS and PEX signoff is
+recorded by the separate native-device, application and standard-cell matrices.
 
 ## Local checks
 

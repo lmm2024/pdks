@@ -33,7 +33,8 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
   rules with zero violations and RC-PEX with 36 extracted nets and no omitted
   unmatched nets. It covers NPN/PNP, diode and ESD process primitives,
   CMIM/RFCMIM/varicap, isolation, bondpad and public QA resistor geometries.
-- Callback verification passed with 34 cells and 2 intentionally rejected
+- Callback verification passed for 118 device rows, including 34 analog/device
+  interfaces and 84 standard-cell interfaces, with 2 intentionally rejected
   out-of-range cases.
 - ngspice TT, SS and FF smoke tests passed with exit code 0.
 - IHP DRC passed 560 rules with zero violations.
@@ -48,8 +49,10 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 - Native LV PMOS now has a dedicated official DRC, LVS and PEX fixture. The
   existing official LV NMOS extraction fixture continues to pass LVS and PEX.
   Results are stored in `verification/native_devices_matrix.json`.
-- The official bridge check passed for BJT, capacitor, diode, IO, HV MOS, LV
-  MOS, resistor and utility families. Results are stored in
+- The official bridge check found all eight BJT, capacitor, diode, IO, HV MOS,
+  LV MOS, resistor and utility family entry points, all 32 packaged model files,
+  and compiled 43 pinned official PyCell sources. Runtime signoff is recorded
+  by the separate DRC/LVS/PEX matrices. Results are stored in
   `verification/official_bridge_matrix.json`.
 - The installed standard-cell matrix passed official IHP DRC for 21/21 cells,
   LVS for 19 logic cells plus two physical-only filler cells, and PlainAnalog

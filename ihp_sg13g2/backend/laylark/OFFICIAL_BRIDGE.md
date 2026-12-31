@@ -14,5 +14,7 @@ python -B scripts/verify_official_bridge.py `
 
 The check verifies the official PyCell modules for every device family in the
 pack inventory, the IHP DRC/LVS and Netgen trees, the standard-cell, IO and
-SRAM libraries, and all packaged Ngspice model files. The generated evidence is
-`verification/official_bridge_matrix.json`.
+SRAM libraries, and all packaged Ngspice model files. It also compiles every
+pinned official PyCell Python source. Runtime DRC, LVS and PEX signoff is
+recorded by the separate native-device, application and standard-cell matrices.
+The generated bridge evidence is `verification/official_bridge_matrix.json`.

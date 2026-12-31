@@ -54,11 +54,18 @@ def main() -> int:
             result["cases"]["drc"] = run_json(
                 [pa_verify, "drc", "--pdk", str(pdk), "--gds", str(gds), "--top", "complex_suite", "--deck", str(deck), "--json"], root
             )
-            result["cases"]["pex"] = run_json(
+            pex_out = root / "verification" / "samples" / "complex_pex.sp"
+            pex_out.parent.mkdir(parents=True, exist_ok=True)
+            pex_result = run_json(
                 [pa_verify, "pex", "--pdk", str(pdk), "--gds", str(gds), "--top", "complex_suite",
-                 "--out", str(Path(temp) / "complex_pex.sp"), "--stack", str(root / "verification/pex/stack.json"),
+                 "--out", str(pex_out), "--stack", str(root / "verification/pex/stack.json"),
                  "--mode", "rc", "--coupling", "--json"], root
             )
+            # Keep evidence reproducible. pa-verify reports the absolute
+            # output path, while the pack records a stable relative path.
+            if "out_file" in pex_result:
+                pex_result["out_file"] = "verification/samples/complex_pex.sp"
+            result["cases"]["pex"] = pex_result
         else:
             result["cases"]["drc"] = {"ok": False, "error": "Laylark did not produce layout.gds"}
             result["cases"]["pex"] = {"ok": False, "error": "Laylark did not produce layout.gds"}
