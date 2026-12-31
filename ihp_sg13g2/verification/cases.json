@@ -10,6 +10,13 @@
       "runner": "verification/run_drc.py"
     },
     {
+      "id": "native-release-drc",
+      "kind": "drc",
+      "gds": "backend/samples/release.gds",
+      "top": "release",
+      "runner": "verification/run_drc.py"
+    },
+    {
       "id": "official-lv-nmos-lvs",
       "kind": "lvs",
       "gds": "verification/samples/sg13_lv_nmos/sg13_lv_nmos.gds",

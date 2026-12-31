@@ -7,7 +7,9 @@ implementation. A result is accepted only when the command exits with code 0.
 
 - `pdk.py check ihp_sg13g2 --tools --hashes --json`
 - RNL 0.4 symbol check
-- Laylark full build and replay of `backend/laylark/main.json`
+- Laylark full build and replay of `main`, `cmos`, `hv`, `well`, `ring`,
+  `passives`, `via` and combined `release` entries
+- 44 assertions in the combined release fixture
 - 34 device rows, 34 symbols and 103 logical pins
 - callback verification for all device families
 
@@ -21,11 +23,14 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 ## Executed local checks
 
 - RNL 0.4 check passed with `C:\Users\asus\.plain-analog\bin\rnl.exe`.
-- Laylark build and replay passed.
+- Laylark full build and replay passed for all 8 registered entries. The
+  combined release entry passed 44/44 assertions.
 - Callback verification passed with 34 cells and 2 intentionally rejected
   out-of-range cases.
 - ngspice TT, SS and FF smoke tests passed with exit code 0.
 - IHP DRC passed 560 rules with zero violations.
+- The combined native release GDS also passed the same 560-rule deck with zero
+  violations.
 - IHP LVS passed with 7 extracted and 7 schematic devices, 22 matched pins and
   zero mismatches.
 - PlainAnalog RC PEX passed for the official LV NMOS fixture with 19 extracted
@@ -35,6 +40,8 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 
 The catalog is deliberately truthful. `native_exact` contains reviewed native
 LV CMOS cells. `native_generic` contains layer-correct reusable templates.
-HV MOS, BJT, IO, bondpad, ESD, antenna and other complex official devices are
-available through the verified upstream IHP PyCell and verification tree. They
-are not claimed to be independently reimplemented Laylark PCells.
+`native_adapter` contains DRC-checked wrappers for HV MOS, strips, taps, rings,
+passives, vias and inverters. BJT, IO, bondpad, ESD, antenna and other complex
+official devices are available through the verified upstream IHP PyCell and
+verification tree. They are not claimed to be independently reimplemented
+Laylark PCells.

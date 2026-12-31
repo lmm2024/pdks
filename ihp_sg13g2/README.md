@@ -8,11 +8,11 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 - 34 extracted public subcircuit interfaces with terminal order preserved in `devices.csv`
 - RNL 0.4 symbols and catalog for all 34 interfaces
 - family-aware Python callbacks with strict geometry checks
-- reviewed native Laylark cells for LV CMOS, M1-M2 via, PTAP, and layer-correct passive/diode templates
+- reviewed native Laylark cells for LV CMOS, HV CMOS wrappers, multi-finger strips, taps, guard rings, MIM, poly resistor, vias, inverters, and layer-correct diode templates
 - official IHP DRC, LVS and PEX entry points
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
-The native Laylark catalog is intentionally explicit. Only cells listed under `native_exact` are represented as exact reviewed native generators. Generic templates are listed under `native_generic`. HV MOS, BJT, IO, bondpad, ESD, antenna, and the remaining complex devices resolve to the pinned official IHP implementation through the external PDK root. They are not relabeled as native Laylark cells.
+The native Laylark catalog is intentionally explicit. Cells listed under `native_exact` are reviewed LV generators. Cells listed under `native_adapter` are DRC-checked adapter wrappers and process templates. BJT, IO, bondpad, ESD, antenna, and the remaining complex devices resolve to the pinned official IHP implementation through the external PDK root. They are not relabeled as native exact Laylark cells.
 
 ## Obtain and verify the complete upstream tree
 
@@ -42,4 +42,11 @@ python -B verification/run_drc.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_H
 python -B verification/run_lvs.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 ```
 
-The native sample is a clean DRC and Laylark full-replay fixture. Official device-family PCells and the full official verification decks are supplied by the verified pinned upstream tree.
+The registered layout entries are `main`, `cmos`, `hv`, `well`, `ring`,
+`passives`, `via` and `release`. The `release` entry combines the six suites
+and carries 44 full-replay assertions. The native samples include both
+`backend/samples/main.gds` and `backend/samples/release.gds`, and both pass the
+public IHP DRC deck with 560 rules and zero violations. Official device-family
+PCell implementations and the complete official verification tree are
+supplied by the verified pinned upstream source mounted through
+`PLAIN_ANALOG_PRIVATE_PDK_HOME`.

@@ -10,6 +10,24 @@
     "mim_cap",
     "diode"
   ],
+  "native_adapter": [
+    "nmos_hv",
+    "pmos_hv",
+    "nstrip",
+    "pstrip",
+    "ntap",
+    "ptap_hv",
+    "ntap_hv",
+    "pring",
+    "nring",
+    "mim",
+    "pres",
+    "inverter",
+    "inverter_hv",
+    "via_m2_m3",
+    "via_m3_m4",
+    "via_m4_m5"
+  ],
   "upstream_official": [
     "mos_hv",
     "bjt",
@@ -22,5 +40,5 @@
     "tap",
     "antenna"
   ],
-  "notes": "Native exact cells are reviewed LV CMOS. Generic native cells provide layer-correct construction templates for resistor, MIM and diode families. Official per-device PCells remain sourced from the pinned upstream tree."
+  "notes": "Native exact cells are reviewed LV CMOS. Native adapter cells add DRC-checked HV, strip, tap, ring, passive, via and inverter wrappers. Official per-device PCells remain sourced from the pinned upstream tree."
 }

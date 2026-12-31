@@ -1,14 +1,14 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "ihp_sg13g2",
-  "version": "0.2.0-dev",
+  "version": "0.2.1",
   "title": "IHP SG13G2 Open PDK PlainAnalog Pack",
   "license": "Apache-2.0",
   "license_files": [
     "LICENSE"
   ],
   "pack_kind": "adapter",
-  "maturity": "reviewed",
+  "maturity": "release",
   "description": "PlainAnalog adapter pack for the public IHP SG13G2 open PDK. It packages the complete public model and interface overlay, reviewed native Laylark primitives, and a reproducible verified mount of the full pinned upstream tree for official PyCells and verification.",
   "process": {
     "stack": "SG13G2 5 thin metal + 2 thick metal + MIM",
@@ -24,7 +24,14 @@
     "pins": 103
   },
   "layouts": {
-    "main": 1
+    "main": 1,
+    "cmos": 8,
+    "hv": 8,
+    "well": 5,
+    "ring": 5,
+    "passives": 10,
+    "via": 8,
+    "release": 44
   },
   "upstream": "upstream.json",
   "capabilities": {
@@ -84,12 +91,20 @@
       "tool": "Laylark 0.2",
       "entries": [
         "backend/laylark/main.json",
-        "backend/laylark/catalog.json",
+        "backend/laylark/cmos.json",
+        "backend/laylark/hv.json",
+        "backend/laylark/well.json",
+        "backend/laylark/ring.json",
+        "backend/laylark/passives.json",
+        "backend/laylark/via.json",
+        "backend/laylark/release.json",
         "backend/laylark/app/main.lyk",
+        "backend/laylark/app/release.lyk",
         "backend/laylark/native/ihp_sg13g2.lyk",
+        "backend/laylark/catalog.json",
         "backend/samples/main.gds"
       ],
-      "notes": "Native exact generators cover reviewed LV CMOS. Layer-correct generic templates cover resistor, MIM and diode families. HV MOS, BJT, IO and complex official devices resolve through the verified pinned upstream tree and are not relabeled as native Laylark cells.",
+      "notes": "Laylark 0.2 native adapter cells cover LV/HV CMOS, multi-finger strips, taps, guard rings, MIM, poly resistor, vias and inverter wrappers. Six suite fixtures and the combined release fixture pass full replay with 44 assertions. Complex official device families remain available through the verified pinned upstream tree and are not relabeled as native exact cells.",
       "laylark_root": "backend/laylark",
       "laylark_entry": "native/ihp_sg13g2.lyk"
     },
@@ -97,11 +112,12 @@
       "status": "ready",
       "tool": "pa-verify + IHP Open PDK rule deck",
       "entries": [
-        "verification/run_drc.py",
         "verification/cases.json",
-        "verification/drc/README.md"
+        "verification/run_drc.py",
+        "verification/drc/README.md",
+        "backend/samples/release.gds"
       ],
-      "notes": "The native main.gds passes the public IHP SG13G2 DRC deck with 560 rules and zero violations. Official device-family layouts use the verified pinned upstream tree and its official deck."
+      "notes": "The native main.gds and combined release.gds both pass the public IHP SG13G2 DRC deck with 560 rules and zero violations. Official device-family layouts use the verified pinned upstream tree and its official deck."
     },
     "lvs": {
       "status": "ready",
