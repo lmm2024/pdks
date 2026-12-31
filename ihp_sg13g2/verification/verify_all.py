@@ -18,9 +18,38 @@ def passed(value: object) -> bool:
         return all(passed(item) for item in value.values())
     return False
 
+
+def resolve_private_pdk(root: Path, requested: Path | None) -> Path:
+    """Resolve the official IHP tree for an external or self-contained pack.
+
+    A normal checkout receives the tree from ``PLAIN_ANALOG_PRIVATE_PDK_HOME``
+    or an explicit ``--private-pdk`` path.  A self-contained release has the
+    same tree beside the pack at ``../upstream/ihp_sg13g2``.  Prefer an
+    explicitly supplied valid tree, then the environment, and finally the
+    bundled sibling so the documented one-file release can be replayed from
+    its extraction directory without a second path rewrite.
+    """
+    candidates: list[Path] = []
+    if requested is not None:
+        candidates.append(requested.expanduser())
+    env = os.environ.get("PLAIN_ANALOG_PRIVATE_PDK_HOME")
+    if env:
+        candidates.append(Path(env).expanduser() / "ihp_sg13g2")
+    candidates.append(root.parent / "upstream" / "ihp_sg13g2")
+    for candidate in candidates:
+        resolved = candidate.resolve()
+        if (resolved / "libs.tech").is_dir():
+            return resolved
+    details = ", ".join(str(candidate) for candidate in candidates)
+    raise SystemExit(
+        "IHP upstream tree was not found. Pass --private-pdk, set "
+        "PLAIN_ANALOG_PRIVATE_PDK_HOME, or unpack the self-contained release. "
+        f"Checked: {details}"
+    )
+
 def main() -> int:
     ap = argparse.ArgumentParser(); ap.add_argument("--private-pdk", type=Path, default=None); ap.add_argument("--skip-stdcells", action="store_true"); ap.add_argument("--skip-ngspice", action="store_true")
-    args = ap.parse_args(); root = Path(__file__).resolve().parents[1]; private = args.private_pdk or Path(os.environ.get("PLAIN_ANALOG_PRIVATE_PDK_HOME", "")) / "ihp_sg13g2"
+    args = ap.parse_args(); root = Path(__file__).resolve().parents[1]; private = resolve_private_pdk(root, args.private_pdk)
     path = os.environ.get("PATH", ""); plain = Path.home() / ".plain-analog" / "bin"; os.environ["PATH"] = str(plain) + os.pathsep + path
     # Prefer the checkout-local CLI so the acceptance report validates this
     # exact pack revision. Keep the historical sibling fallback for older
