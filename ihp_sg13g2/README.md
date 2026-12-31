@@ -5,11 +5,15 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 ## What is delivered
 
 - all public IHP ngspice model libraries and the SG13G2 standard-cell SPICE view
+- an installed `stdcells/` package with 21 portable core-cell names, official per-cell GDS, LEF, CDL, RNL, Laylark and functional Verilog views
 - 34 extracted public subcircuit interfaces with terminal order preserved in `devices.csv`
 - RNL 0.4 symbols and catalog for all 34 interfaces
 - family-aware Python callbacks with strict geometry checks
 - reviewed native Laylark cells for LV CMOS, HV CMOS wrappers, multi-finger strips, taps, guard rings, MIM, poly resistor, vias, inverters, and layer-correct diode templates
 - official IHP DRC, LVS and PEX entry points
+- a 21-cell official DRC/LVS/PEX matrix at `verification/stdcells_matrix.json`
+- native main and release RC PEX evidence at `verification/native_pex_matrix.json`
+- one local acceptance command at `verification/verify_all.py`
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
 The native Laylark catalog is intentionally explicit. Cells listed under `native_exact` are reviewed LV generators. Cells listed under `native_adapter` are DRC-checked adapter wrappers and process templates. BJT, IO, bondpad, ESD, antenna, and the remaining complex devices resolve to the pinned official IHP implementation through the external PDK root. They are not relabeled as native exact Laylark cells.
@@ -38,9 +42,20 @@ python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg1
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner tt
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ss
 python -B tests/ngspice_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ff
+python -B tests/stdcells_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner tt
+python -B tests/stdcells_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ss
+python -B tests/stdcells_smoke.py --pack . --ngspice <ngspice.exe> --osdi-dir <osdi-dir> --corner ff
 python -B verification/run_drc.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 python -B verification/run_lvs.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
+python -B verification/run_stdcells.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
+python -B verification/verify_all.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 ```
+
+The installed `stdcells/` package follows the same portable contract used by
+the GF180 and SKY130 packs. It exposes 21 core names and uses per-cell GDS
+files extracted from the official 84-cell SG13G2 library. The remaining
+official cells, Liberty views, IO cells and SRAM macros remain available from
+the pinned upstream tree.
 
 The registered layout entries are `main`, `cmos`, `hv`, `well`, `ring`,
 `passives`, `via` and `release`. The `release` entry combines the six suites

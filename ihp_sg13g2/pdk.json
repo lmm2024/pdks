@@ -136,20 +136,36 @@
       "entries": [
         "verification/pex/stack.json",
         "verification/pex/source/sg13g2_tech.lef",
-        "verification/pex/README.md"
+        "verification/pex/README.md",
+        "verification/run_native_pex.py",
+        "verification/native_pex_matrix.json"
       ],
       "notes": "The nominal BEOL RC stack is packaged. Device-specific extraction data is supplied by the verified pinned upstream tree."
     },
     "stdcells": {
       "status": "ready",
-      "tool": "ngspice/RNL/Laylark",
+      "tool": "Laylark 0.2 / RNL 0.4 / SPICE / Verilog",
       "entries": [
-        "frontend/models/libs.ref/sg13g2_stdcell/spice/sg13g2_stdcell.spice",
-        "UPSTREAM_INVENTORY.json",
-        "upstream.json"
+        "stdcells/catalog.json",
+        "stdcells/README.md",
+        "stdcells/cells.sp",
+        "stdcells/cells.v",
+        "stdcells/symbols.rnl",
+        "stdcells/example.sp",
+        "stdcells/cells.lyk",
+        "stdcells/data.lyk",
+        "stdcells/eval-config.json",
+        "stdcells/sources.json",
+        "stdcells/gds/sg13g2_stdcell.gds",
+        "stdcells/lef/sg13g2_stdcell.lef",
+        "stdcells/cdl",
+        "verification/run_stdcells.py",
+        "verification/stdcells_matrix.json",
+        "verification/verify_all.py",
+        "tests/stdcells_smoke.py"
       ],
-      "cell_count": 84,
-      "notes": "Public SG13G2 standard-cell SPICE library is packaged. GDS, LEF and Liberty views remain available through the pinned upstream source tree."
+      "cell_count": 21,
+      "notes": "21 portable core-cell names are installed with official transistor-level CDL, monolithic GDS/LEF views, RNL symbols, Laylark access geometry and functional Verilog. Ngspice INV_X1 smoke passes TT, SS and FF. The pinned upstream library contains the complete 84-cell family."
     }
   }
 }

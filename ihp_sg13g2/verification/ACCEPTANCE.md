@@ -12,6 +12,8 @@ implementation. A result is accepted only when the command exits with code 0.
 - 44 assertions in the combined release fixture
 - 34 device rows, 34 symbols and 103 logical pins
 - callback verification for all device families
+- installed standard-cell package with 21 portable core names
+- official standard-cell matrix with 21/21 DRC, 21/21 LVS and 21/21 PEX passes
 
 ## Full upstream source
 
@@ -35,6 +37,17 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
   zero mismatches.
 - PlainAnalog RC PEX passed for the official LV NMOS fixture with 19 extracted
   nets and 6.1795 fF reported coupling/area capacitance.
+- Native `main.gds` and combined `release.gds` both passed PlainAnalog RC PEX.
+  The results are stored in `verification/native_pex_matrix.json`.
+- The installed standard-cell matrix passed official IHP DRC for 21/21 cells,
+  LVS for 19 logic cells plus two physical-only filler cells, and PlainAnalog
+  RC PEX for 21/21 cells. The result is stored in
+  `verification/stdcells_matrix.json`.
+- The installed `sg13g2_inv_1` CDL view passed ngspice TT, SS and FF smoke
+  simulations with the packaged PSP103 model overlay.
+- `verification/verify_all.py --private-pdk <path>` runs the pack check,
+  callback verification, upstream inventory check and standard-cell matrix as
+  one local acceptance entry point.
 
 ## Coverage boundary
 
@@ -45,3 +58,8 @@ passives, vias and inverters. BJT, IO, bondpad, ESD, antenna and other complex
 official devices are available through the verified upstream IHP PyCell and
 verification tree. They are not claimed to be independently reimplemented
 Laylark PCells.
+
+The delivery type is an adapter pack. The 21-cell portable standard-cell
+interface is installed in the public pack. The full official 84-cell library,
+IO, SRAM, Liberty, PyCell and verification data are resolved through the
+pinned external IHP source tree.
