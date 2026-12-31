@@ -118,6 +118,12 @@
     "present": 32,
     "ok": true
   },
+  "pycell_sources": {
+    "expected": 43,
+    "compiled": 43,
+    "ok": true,
+    "errors": []
+  },
   "ok": true,
   "errors": []
 }

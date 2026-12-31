@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import py_compile
+import tempfile
 from pathlib import Path
 
 FAMILY_FILES = {
@@ -62,6 +64,17 @@ def main() -> int:
     model_ok = {name: (model_root / name).is_file() for name in model_files}
     missing_models = [name for name, ok in model_ok.items() if not ok]
     errors.extend(f"missing packaged model: {name}" for name in missing_models)
+    source_files = sorted((pycell_root / "ihp").glob("*.py")) + sorted((pycell_root / "native_pcells").glob("*.py"))
+    compile_errors = []
+    with tempfile.TemporaryDirectory(prefix="ihp-sg13g2-pycell-") as tmp:
+        for source in source_files:
+            target = Path(tmp) / (source.stem + ".pyc")
+            try:
+                py_compile.compile(str(source), cfile=str(target), doraise=True)
+            except py_compile.PyCompileError as exc:
+                compile_errors.append(f"{source.name}: {exc.msg}")
+    if compile_errors:
+        errors.extend(f"official PyCell compile failure: {item}" for item in compile_errors)
     report = {
         "schema": "ihp-sg13g2-official-bridge/1",
         "pdk": "ihp_sg13g2",
@@ -69,6 +82,7 @@ def main() -> int:
         "families": family_checks,
         "required_paths": required,
         "model_files": {"expected": len(model_files), "present": len(model_files) - len(missing_models), "ok": not missing_models},
+        "pycell_sources": {"expected": len(source_files), "compiled": len(source_files) - len(compile_errors), "ok": not compile_errors, "errors": compile_errors},
         "ok": not errors,
         "errors": errors,
     }
