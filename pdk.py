@@ -383,6 +383,12 @@ def _lay_inputs(pack: Path, info: dict) -> tuple[dict, dict, str, str]:
                 classes[cls.name] = (rel, abstract, [base.id for base in cls.bases])
     for path in [*folder.glob("*.styles.json"), *(folder / "display").glob("*.styles.json")]:
         files[path.relative_to(root).as_posix()] = path.read_bytes()
+    # Include frozen GDS collateral referenced by complex technology modules.
+    gds_dir = folder / "gds"
+    if gds_dir.is_dir():
+        for path in sorted(gds_dir.rglob("*")):
+            if path.is_file():
+                files[path.relative_to(root).as_posix()] = path.read_bytes()
     concrete = [key for key, (rel, abstract, _) in classes.items() if rel == entry and not abstract]
     if not license_id or len(concrete) != 1:
         raise ValueError(f"{entry}: expected one concrete technology")
@@ -487,7 +493,8 @@ def export_toa(pack: Path) -> dict:
     with tempfile.TemporaryDirectory(prefix="pdk-tech-") as tmp:
         work = Path(tmp)
         _toa_stage(work)
-        draft = "lay_draft-" + info["id"].lower() + "-tech"
+        # TOA draft tags allow hyphens, while pack IDs may contain underscores.
+        draft = "lay_draft-" + info["id"].lower().replace("_", "-") + "-tech"
         for rel, data in payload.items():
             path = work / draft / rel
             path.parent.mkdir(parents=True, exist_ok=True)

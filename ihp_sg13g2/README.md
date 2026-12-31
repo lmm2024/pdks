@@ -39,6 +39,11 @@ python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg1
 
 `verify_upstream.py` checks the pinned commit, every inventory subtree, file count, byte count, the official PyCell entry points and the model directory. This is the acceptance gate for the full public IHP source tree. It does not silently accept a partial checkout.
 
+The inventory includes the complete mounted tree, with 5,694 regular files and
+811,444,511 bytes at the pinned commit. The self-contained release writer uses
+Windows extended-length paths so long official LVS, standard-cell and OpenEMS
+files are retained in the archive.
+
 `verify_official_bridge.py` additionally checks the PyCell modules for every
 device family in the public inventory, the official DRC/LVS/Netgen trees, the
 IO and SRAM libraries, and all packaged Ngspice model files. It compiles every
@@ -75,6 +80,24 @@ python -B verification/run_lvs.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_H
 python -B verification/run_stdcells.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 python -B verification/verify_all.py --private-pdk "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2"
 ```
+
+## TOA technology binding
+
+The pack publishes a sealed TOA 0.3 technology object under `toa/`. It is
+recorded in `pdk.json` and can be consumed without rebuilding the Laylark
+sources. The object is generated from the six native Laylark sources and the
+sealed technology exposes the portable `NMOS` and `PMOS` generators used by
+PlainAnalog consumers.
+
+```powershell
+python -B ..\pdk.py export-toa ihp_sg13g2 --json
+python -B ..\pdk.py check ihp_sg13g2 --tools --hashes --json
+toa --offline --no-workspace verify --types toa/lay_<technology-object>
+python -B ..\scripts\test_toa.py
+```
+
+`scripts/test_toa.py` checks the root library index, the locked IHP consumer
+and the current GF180/SKY130 consumer contract together.
 
 The installed `stdcells/` package follows the same portable contract used by
 the GF180 and SKY130 packs. It exposes 21 core names and uses per-cell GDS

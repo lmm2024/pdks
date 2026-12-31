@@ -1,7 +1,7 @@
 {
   "schema": "plain-analog-pdk/1",
   "id": "ihp_sg13g2",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "title": "IHP SG13G2 Open PDK PlainAnalog Pack",
   "license": "Apache-2.0",
   "license_files": [
@@ -231,5 +231,11 @@
       "cell_count": 21,
       "notes": "21 portable core-cell names are installed with official transistor-level CDL, per-cell GDS and LEF views, RNL symbols, Laylark access geometry and functional Verilog. The original merged official LEF is retained alongside the split views. Ngspice INV_X1 smoke passes TT, SS and FF. The pinned upstream library contains the complete 84-cell family."
     }
+  },
+  "toa": {
+    "laylark_tech": "lay_4259ad7b9ebe2df67d1b1cf911ca38a0644bdce2",
+    "object_path": "toa/lay_4259ad7b9ebe2df67d1b1cf911ca38a0644bdce2",
+    "library_root": "toa",
+    "label": "ihp_sg13g2-tech"
   }
 }

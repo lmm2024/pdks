@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import stat
 import sys
 from pathlib import Path
 
@@ -43,6 +44,30 @@ def _resolve_root(arg: Path | None) -> Path:
         return (Path(env) / "ihp_sg13g2").resolve()
     raise SystemExit("pass the IHP root or set PLAIN_ANALOG_PRIVATE_PDK_HOME")
 
+def _native(path: Path) -> str:
+    value = str(path)
+    if os.name != "nt" or value.startswith("\\\\?\\"):
+        return value
+    if value.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + value[2:]
+    return "\\\\?\\" + value
+
+def _directory_stats(path: Path) -> tuple[int, int]:
+    """Count regular files through Windows MAX_PATH and file symlinks."""
+    files = 0
+    total = 0
+    for current, _directories, names in os.walk(_native(path), followlinks=False):
+        for name in names:
+            candidate = Path(current) / name
+            try:
+                info = os.stat(_native(candidate), follow_symlinks=True)
+            except OSError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                files += 1
+                total += info.st_size
+    return files, total
+
 
 def verify(root: Path) -> dict:
     inventory = json.loads(_inventory_path().read_text(encoding="utf-8"))
@@ -58,10 +83,7 @@ def verify(root: Path) -> dict:
     for entry in inventory.get("tree", []):
         rel = entry["path"]
         path = root / Path(rel)
-        files = list(path.rglob("*")) if path.is_dir() else []
-        files = [p for p in files if p.is_file()]
-        count = len(files)
-        total = sum(p.stat().st_size for p in files)
+        count, total = _directory_stats(path) if path.is_dir() else (0, 0)
         item = {"path": rel, "exists": path.is_dir(), "files": count, "bytes": total}
         checked.append(item)
         if not path.is_dir():

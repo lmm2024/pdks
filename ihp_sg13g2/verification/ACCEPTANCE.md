@@ -6,6 +6,8 @@ implementation. A result is accepted only when the command exits with code 0.
 ## Pack contract
 
 - `pdk.py check ihp_sg13g2 --tools --hashes --json`
+- sealed TOA 0.3 technology object recorded in `pdk.json`
+- locked TOA consumer check using the same technology contract as GF180 and SKY130
 - RNL 0.4 symbol check
 - Laylark full build and replay of `main`, `cmos`, `hv`, `well`, `ring`,
   `passives`, `via`, `io`, `access`, `rows`, `ota`, `complex` and combined `release`
@@ -23,11 +25,15 @@ implementation. A result is accepted only when the command exits with code 0.
 `scripts/verify_upstream.py` checks the fixed commit
 `84374023ee8b4b126bebbba67fcbada0a9c0ff0b`, every inventory subtree, file
 count, byte count, official PyCell entry points and the ngspice model tree.
+The complete inventory is 5,694 files and 811,444,511 bytes. The check and the
+self-contained release writer handle Windows extended-length source paths.
 The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 
 ## Executed local checks
 
 - RNL 0.4 check passed with `C:\Users\asus\.plain-analog\bin\rnl.exe`.
+- TOA export produced a locked `IHP_SG13G2` technology object and the TOA
+  consumer test passed with the PlainAnalog offline contract.
 - Laylark full build and replay passed for all 14 registered entries. The
   combined release entry passed 44/44 assertions.
 - The native complex suite passed Laylark full replay, all 560 official IHP DRC

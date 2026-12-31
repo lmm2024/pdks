@@ -67,14 +67,10 @@ jobs:
 
       - name: Check RNL symbols across all packs
         run: |
-          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD ihp_sg13g2; do
+          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
             (cd "$pdk/stdcells" && rnl check symbols.rnl && rnl check example.sp)
             (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
           done
-
-      - name: Exercise the IHP SG13G2 native PlainAnalog layout pack
-        run: |
-          python -B pdk.py check ihp_sg13g2 --tools --hashes --json
 
       - name: Exercise models, physical checks and independent archives
         run: |

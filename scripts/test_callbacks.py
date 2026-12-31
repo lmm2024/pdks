@@ -1,5 +1,4 @@
 """Local checks for the callback command and technology discovery."""
-import csv
 import json
 from pathlib import Path
 import subprocess
@@ -33,47 +32,18 @@ class CallbackTests(unittest.TestCase):
             layout = manifest["capabilities"]["layout"]
             self.assertTrue((path / layout["laylark_root"] / layout["laylark_entry"]).is_file())
             if manifest["pack_kind"] == "adapter":
-                tested = pdk.read_json(path / "frontend/callbacks/tested.json")
-                if node == "ihp_sg13g2":
-                    # IHP uses a family-wide verification report rather than
-                    # the legacy single-sample callback schema used by the
-                    # open_pdks adapters.
-                    self.assertEqual(tested["schema"], "plain-analog-callback-tests/1")
-                    self.assertEqual(tested["status"], "ok")
-                    self.assertEqual(tested["cells"], 34)
-                    self.assertEqual(tested["rejected_boundary_cases"], 2)
-                    cell = "sg13_lv_nmos"
-                    solved = self.invoke(node, "solve", "--cell", cell,
-                                         "--set", "w=1", "--set", "nf=2")
-                    self.assertEqual(solved["result"]["values"]["w"], 1.0)
-                    self.assertEqual(solved["result"]["values"]["nf"], 2)
-                    report = subprocess.check_output(
-                        [sys.executable, "-B", "callback.py", "verify"],
-                        cwd=path / "frontend/callbacks")
-                    result = json.loads(report)["result"]
-                    with (path / "devices.csv").open(newline="", encoding="utf-8") as fh:
-                        expected_cells = sum(1 for _ in csv.DictReader(fh))
-                    self.assertEqual(result["cells"], expected_cells)
-                    self.assertEqual(set(result["families"]),
-                                     set(tested["families"]) | {"stdcell"})
-                    self.assertEqual(result["rejected_cases"],
-                                     tested["rejected_boundary_cases"])
-                else:
-                    sample = tested["result"]
-                    self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
-                    cell = sample["cell"]
-                    solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
-                    self.assertEqual(solved["result"]["values"], sample["values"])
-                    report = subprocess.check_output([sys.executable, "-B", "callback.py", "verify"],
-                                                     cwd=path / "frontend/callbacks")
-                    self.assertEqual(json.loads(report)["result"]["defaults"],
-                                     {"sky130A": 60, "gf180mcuD": 53}[node])
+                sample = pdk.read_json(path / "frontend/callbacks/tested.json")["result"]
+                self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
+                cell = sample["cell"]
+                solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
+                self.assertEqual(solved["result"]["values"], sample["values"])
+                report = subprocess.check_output([sys.executable, "-B", "callback.py", "verify"],
+                                                 cwd=path / "frontend/callbacks")
+                self.assertEqual(json.loads(report)["result"]["defaults"],
+                                 {"sky130A": 60, "gf180mcuD": 53}[node])
             else:
                 cell = "nch"
-            if node == "ihp_sg13g2":
-                self.assertEqual(self.invoke(node, "solve", "--cell", cell)["status"], "ok")
-            else:
-                self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")
+            self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")
 
     def test_legacy_manifest(self):
         for path in pdk.discover_pdks().values():

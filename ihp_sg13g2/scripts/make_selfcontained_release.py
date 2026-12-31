@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build one archive containing the PlainAnalog pack and full IHP source tree."""
 from __future__ import annotations
-import argparse, hashlib, json, os, tarfile
+import argparse, hashlib, json, os, stat, tarfile
 from pathlib import Path
 
 def main() -> None:
@@ -18,20 +18,48 @@ def main() -> None:
 def _normalize(info: tarfile.TarInfo) -> tarfile.TarInfo:
     info.mtime = 1767225600; info.uid = 0; info.gid = 0; info.uname = ""; info.gname = ""; return info
 
+def _native(path: Path) -> str:
+    """Return a Windows extended-length path for long source trees."""
+    value = str(path)
+    if os.name != "nt" or value.startswith("\\\\?\\"):
+        return value
+    if value.startswith("\\\\"):
+        return "\\\\?\\UNC\\" + value[2:]
+    return "\\\\?\\" + value
+
+def _regular_target(path: Path) -> str | None:
+    """Resolve a file or file symlink while retaining long-path access."""
+    source = _native(path)
+    try:
+        info = os.stat(source, follow_symlinks=True)
+    except OSError:
+        return None
+    if not stat.S_ISREG(info.st_mode):
+        return None
+    if os.path.islink(source):
+        return os.path.realpath(source)
+    return source
+
 def _add_tree(archive: tarfile.TarFile, root: Path, arcroot: str) -> None:
-    for current, directories, files in os.walk(root, followlinks=False):
+    # Walk the extended-length spelling as well. A normal Windows walk stops
+    # descending once the resolved junction path crosses MAX_PATH.
+    root_native = Path(_native(root))
+    for current, directories, files in os.walk(_native(root), followlinks=False):
         current_path = Path(current)
-        relative = current_path.relative_to(root)
+        relative = current_path.relative_to(root_native)
         if relative != Path('.'):
-            info = archive.gettarinfo(str(current_path), arcname=str(Path(arcroot) / relative).replace('\\', '/'))
+            info = archive.gettarinfo(_native(current_path), arcname=str(Path(arcroot) / relative).replace('\\', '/'))
             archive.addfile(_normalize(info))
         for name in files:
             path = current_path / name
-            if not path.is_file():
+            target = _regular_target(path)
+            if target is None:
                 continue
-            rel = path.relative_to(root)
-            info = archive.gettarinfo(str(path), arcname=str(Path(arcroot) / rel).replace('\\', '/'))
-            with path.open('rb') as handle:
+            rel = path.relative_to(root_native)
+            # gettarinfo follows the resolved target so long-path symlinks are
+            # published as usable regular files at their original archive path.
+            info = archive.gettarinfo(target, arcname=str(Path(arcroot) / rel).replace('\\', '/'))
+            with open(target, 'rb') as handle:
                 archive.addfile(_normalize(info), handle)
 
 if __name__ == "__main__": main()

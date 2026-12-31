@@ -3,68 +3,72 @@
   "pdk": "ihp_sg13g2",
   "tree": [
     {
+      "path": ".",
+      "files": 5694,
+      "bytes": 811444511
+    },
+    {
       "path": "libs.tech/ngspice",
-      "exists": true,
       "files": 34,
       "bytes": 382066
     },
     {
       "path": "libs.tech/klayout",
-      "exists": true,
-      "files": 391,
-      "bytes": 126052791
+      "files": 570,
+      "bytes": 128669114
     },
     {
       "path": "libs.tech/magic",
-      "exists": true,
       "files": 36,
       "bytes": 714411
     },
     {
       "path": "libs.tech/netgen",
-      "exists": true,
       "files": 1,
       "bytes": 12103
     },
     {
       "path": "libs.tech/gdsfactory",
-      "exists": true,
       "files": 1,
       "bytes": 1665
     },
     {
       "path": "libs.tech/openems",
-      "exists": true,
-      "files": 9,
-      "bytes": 56303
+      "files": 81,
+      "bytes": 61230885
+    },
+    {
+      "path": "libs.tech/xschem",
+      "files": 276,
+      "bytes": 3088855
+    },
+    {
+      "path": "libs.tech/xyce",
+      "files": 24,
+      "bytes": 194273
     },
     {
       "path": "libs.ref/sg13g2_stdcell",
-      "exists": true,
       "files": 404,
       "bytes": 17969357
     },
     {
       "path": "libs.ref/sg13g2_io",
-      "exists": true,
       "files": 23,
       "bytes": 75199159
     },
     {
       "path": "libs.ref/sg13g2_sram",
-      "exists": true,
       "files": 236,
       "bytes": 44025750
     },
     {
       "path": "libs.ref/sg13g2_pr",
-      "exists": true,
       "files": 1,
       "bytes": 1295356
     },
     {
       "path": "libs.qa",
-      "exists": true,
       "files": 7,
       "bytes": 5287926
     }
