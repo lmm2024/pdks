@@ -2,6 +2,7 @@
 """Single local acceptance entry point for the IHP SG13G2 PlainAnalog pack."""
 from __future__ import annotations
 import argparse, json, os, shutil, subprocess, sys, tempfile
+import atexit
 from pathlib import Path
 
 def run(command: list[str], cwd: Path) -> dict:
@@ -28,20 +29,28 @@ def main() -> int:
     pdk_cli = Path(configured_pdk_cli).expanduser() if configured_pdk_cli else root.parent / "pdk.py"
     if not pdk_cli.is_file():
         pdk_cli = root.parents[1] / "pdks_tools" / "pdk.py"
+    # Verification reports contain tool paths and pack identifiers emitted by
+    # the runtime. Keep those run-specific files outside the sealed pack so a
+    # verification run never invalidates SHA256SUMS in a different checkout.
+    report_dir = Path(tempfile.mkdtemp(prefix="ihp-sg13g2-verify-", dir=str(root.parent)))
+    atexit.register(shutil.rmtree, report_dir, ignore_errors=True)
+    def report_path(name: str) -> str:
+        return str(report_dir / name)
+
     report = {"schema": "ihp-sg13g2-acceptance/1", "pdk": "ihp_sg13g2", "steps": {}}
     report["steps"]["pack"] = run([sys.executable, str(pdk_cli), "check", str(root), "--tools", "--hashes", "--json"], root)
     report["steps"]["callbacks"] = run([sys.executable, str(root / "frontend/callbacks/callback.py"), "verify"], root)
     if report["steps"]["callbacks"].get("status") == "ok":
         report["steps"]["callbacks"]["ok"] = True
     report["steps"]["upstream"] = run([sys.executable, str(root / "scripts/verify_upstream.py"), str(private), "--json"], root)
-    report["steps"]["official_bridge"] = run([sys.executable, str(root / "scripts/verify_official_bridge.py"), "--private-pdk", str(private), "--json"], root)
-    report["steps"]["native_pex"] = run([sys.executable, str(root / "verification/run_native_pex.py"), "--private-pdk", str(private)], root)
-    report["steps"]["native_devices"] = run([sys.executable, str(root / "verification/run_native_devices.py"), "--private-pdk", str(private)], root)
-    report["steps"]["applications"] = run([sys.executable, str(root / "verification/run_application_verify.py"), "--private-pdk", str(private)], root)
-    report["steps"]["complex"] = run([sys.executable, str(root / "verification/run_complex_verify.py"), "--private-pdk", str(private)], root)
-    report["steps"]["analog_layout"] = run([sys.executable, str(root / "verification/run_analog_verify.py"), "--private-pdk", str(private), "--out", str(root / "verification/analog_matrix.json")], root)
+    report["steps"]["official_bridge"] = run([sys.executable, str(root / "scripts/verify_official_bridge.py"), "--private-pdk", str(private), "--out", report_path("official_bridge_matrix.json"), "--json"], root)
+    report["steps"]["native_pex"] = run([sys.executable, str(root / "verification/run_native_pex.py"), "--private-pdk", str(private), "--out", report_path("native_pex_matrix.json")], root)
+    report["steps"]["native_devices"] = run([sys.executable, str(root / "verification/run_native_devices.py"), "--private-pdk", str(private), "--out", report_path("native_devices_matrix.json")], root)
+    report["steps"]["applications"] = run([sys.executable, str(root / "verification/run_application_verify.py"), "--private-pdk", str(private), "--out", report_path("application_matrix.json")], root)
+    report["steps"]["complex"] = run([sys.executable, str(root / "verification/run_complex_verify.py"), "--private-pdk", str(private), "--out", report_path("complex_matrix.json")], root)
+    report["steps"]["analog_layout"] = run([sys.executable, str(root / "verification/run_analog_verify.py"), "--private-pdk", str(private), "--out", report_path("analog_matrix.json")], root)
     if not args.skip_stdcells:
-        report["steps"]["stdcells"] = run([sys.executable, str(root / "verification/run_stdcells.py"), "--private-pdk", str(private)], root)
+        report["steps"]["stdcells"] = run([sys.executable, str(root / "verification/run_stdcells.py"), "--private-pdk", str(private), "--out", report_path("stdcells_matrix.json")], root)
     if not args.skip_ngspice:
         ngspice = shutil.which("ngspice")
         osdi = os.environ.get("NGSPICE_OSDI_DIR")
@@ -53,7 +62,7 @@ def main() -> int:
                 "--ngspice", ngspice,
                 "--osdi-dir", osdi,
                 "--upstream-root", str(private),
-                "--out", str(root / "verification/analog_devices_matrix.json"),
+                "--out", report_path("analog_devices_matrix.json"),
             ], root)
             report["steps"]["ngspice"] = {}
             for corner in ("tt", "ss", "ff"):
@@ -67,7 +76,7 @@ def main() -> int:
         sys.executable,
         str(root / "verification/run_complex_lvs.py"),
         "--private-pdk", str(private),
-        "--out", str(root / "verification/official_unit_lvs_matrix.json"),
+        "--out", report_path("official_unit_lvs_matrix.json"),
     ], root)
     report["ok"] = all(passed(step) for step in report["steps"].values())
     print(json.dumps(report, indent=2)); return 0 if report["ok"] else 1
