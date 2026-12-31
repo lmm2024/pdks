@@ -14,6 +14,7 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 - a 21-cell official DRC/LVS/PEX matrix at `verification/stdcells_matrix.json`
 - native main and release RC PEX evidence at `verification/native_pex_matrix.json`
 - dedicated LV NMOS and LV PMOS device-level LVS/PEX evidence at `verification/native_devices_matrix.json`
+- application-level IO/access/rows/OTA DRC and RC-PEX evidence at `verification/application_matrix.json`
 - executable official-device bridge evidence at `verification/official_bridge_matrix.json`
 - one local acceptance command at `verification/verify_all.py`
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
@@ -65,8 +66,10 @@ official cells, Liberty views, IO cells and SRAM macros remain available from
 the pinned upstream tree.
 
 The registered layout entries are `main`, `cmos`, `hv`, `well`, `ring`,
-`passives`, `via` and `release`. The `release` entry combines the six suites
-and carries 44 full-replay assertions. The native samples include both
+`passives`, `via`, `io`, `access`, `rows`, `ota` and `release`. The `release`
+entry combines the six core device suites and carries 44 full-replay
+assertions. The application suites cover IO structures, routing access,
+standard-cell rows and an OTA-style analog block. The native samples include both
 `backend/samples/main.gds` and `backend/samples/release.gds`, and both pass the
 public IHP DRC deck with 560 rules and zero violations. Official device-family
 PCell implementations and the complete official verification tree are

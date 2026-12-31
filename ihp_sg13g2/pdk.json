@@ -32,6 +32,10 @@
     "ring": 5,
     "passives": 10,
     "via": 8,
+    "io": 2,
+    "access": 2,
+    "rows": 2,
+    "ota": 2,
     "release": 44
   },
   "upstream": "upstream.json",
@@ -105,6 +109,10 @@
       "tool": "Laylark 0.2",
       "entries": [
         "backend/laylark/main.json",
+        "backend/laylark/io.json",
+        "backend/laylark/access.json",
+        "backend/laylark/rows.json",
+        "backend/laylark/ota.json",
         "backend/laylark/cmos.json",
         "backend/laylark/hv.json",
         "backend/laylark/well.json",
@@ -118,7 +126,7 @@
         "backend/laylark/catalog.json",
         "backend/samples/main.gds"
       ],
-      "notes": "Laylark 0.2 native adapter cells cover LV/HV CMOS, multi-finger strips, taps, guard rings, MIM, poly resistor, vias and inverter wrappers. Six suite fixtures and the combined release fixture pass full replay with 44 assertions. Complex official device families remain available through the verified pinned upstream tree and are not relabeled as native exact cells.",
+      "notes": "Laylark 0.2 native adapter cells cover LV/HV CMOS, multi-finger strips, taps, guard rings, MIM, poly resistor, vias and inverter wrappers. Device, IO, access, rows, passives, OTA and combined release fixtures pass full replay. Complex official device families remain available through the verified pinned upstream tree and are not relabeled as native exact cells.",
       "laylark_root": "backend/laylark",
       "laylark_entry": "native/ihp_sg13g2.lyk"
     },
@@ -154,7 +162,9 @@
         "verification/run_native_pex.py",
         "verification/native_pex_matrix.json",
         "verification/run_native_devices.py",
-        "verification/native_devices_matrix.json"
+        "verification/native_devices_matrix.json",
+        "verification/run_application_verify.py",
+        "verification/application_matrix.json"
       ],
       "notes": "The nominal BEOL RC stack is packaged. Device-specific extraction data is supplied by the verified pinned upstream tree."
     },

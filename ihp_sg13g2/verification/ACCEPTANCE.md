@@ -8,7 +8,8 @@ implementation. A result is accepted only when the command exits with code 0.
 - `pdk.py check ihp_sg13g2 --tools --hashes --json`
 - RNL 0.4 symbol check
 - Laylark full build and replay of `main`, `cmos`, `hv`, `well`, `ring`,
-  `passives`, `via` and combined `release` entries
+  `passives`, `via`, `io`, `access`, `rows`, `ota` and combined `release`
+  entries
 - 44 assertions in the combined release fixture
 - 118 device rows, 118 symbols and 554 logical pins
 - callback verification for all device families
@@ -26,7 +27,7 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
 ## Executed local checks
 
 - RNL 0.4 check passed with `C:\Users\asus\.plain-analog\bin\rnl.exe`.
-- Laylark full build and replay passed for all 8 registered entries. The
+- Laylark full build and replay passed for all 12 registered entries. The
   combined release entry passed 44/44 assertions.
 - Callback verification passed with 34 cells and 2 intentionally rejected
   out-of-range cases.
@@ -50,6 +51,9 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
   LVS for 19 logic cells plus two physical-only filler cells, and PlainAnalog
   RC PEX for 21/21 cells. The result is stored in
   `verification/stdcells_matrix.json`.
+- The application matrix passed official IHP DRC and PlainAnalog RC PEX for
+  IO, access, rows and OTA samples. The result is stored in
+  `verification/application_matrix.json`.
 - The installed `sg13g2_inv_1` CDL view passed ngspice TT, SS and FF smoke
   simulations with the packaged PSP103 model overlay.
 - `verification/verify_all.py --private-pdk <path>` runs the pack check,
