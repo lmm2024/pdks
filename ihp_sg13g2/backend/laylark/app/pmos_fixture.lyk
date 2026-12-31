@@ -1,0 +1,10 @@
+from __future__ import laylark_0_2
+load("@native/ihp_sg13g2.lyk", "IHP_SG13G2")
+
+@cell(tech=IHP_SG13G2, name="sg13_lv_pmos")
+def pmos_fixture() -> Structure:
+    place(tech().pmos(0.6, 0.13, 1))
+
+@entry(tech=IHP_SG13G2, dbu=IHP_SG13G2.dbu, grid=IHP_SG13G2.grid)
+def main():
+    place(pmos_fixture())

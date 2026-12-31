@@ -6,13 +6,14 @@ This pack follows the PlainAnalog PDK workflow for the public IHP SG13G2 Open PD
 
 - all public IHP ngspice model libraries and the SG13G2 standard-cell SPICE view
 - an installed `stdcells/` package with 21 portable core-cell names, official per-cell GDS, LEF, CDL, RNL, Laylark and functional Verilog views
-- 34 extracted public subcircuit interfaces with terminal order preserved in `devices.csv`
-- RNL 0.4 symbols and catalog for all 34 interfaces
+- 118 frontend interfaces with terminal order preserved in `devices.csv`, including the 34 analog/device interfaces and all 84 official SG13G2 standard-cell masters
+- RNL 0.4 symbols and catalog for all 118 interfaces
 - family-aware Python callbacks with strict geometry checks
 - reviewed native Laylark cells for LV CMOS, HV CMOS wrappers, multi-finger strips, taps, guard rings, MIM, poly resistor, vias, inverters, and layer-correct diode templates
 - official IHP DRC, LVS and PEX entry points
 - a 21-cell official DRC/LVS/PEX matrix at `verification/stdcells_matrix.json`
 - native main and release RC PEX evidence at `verification/native_pex_matrix.json`
+- dedicated LV NMOS and LV PMOS device-level LVS/PEX evidence at `verification/native_devices_matrix.json`
 - one local acceptance command at `verification/verify_all.py`
 - deterministic resolution of the complete public IHP source tree, including official KLayout PyCells, IO, SRAM, standard-cell, Magic, Netgen, OpenEMS and QA data
 
@@ -36,6 +37,7 @@ Use the RNL and Laylark binaries from the same PlainAnalog prefix. An older RNL 
 
 ```powershell
 $env:RNL_CLI = "$env:PLAIN_ANALOG_HOME\bin\rnl.exe"
+$env:LAYLARK_CLI = "$env:PLAIN_ANALOG_HOME\bin\laylark.exe"
 python -B ..\pdk.py check ihp_sg13g2 --tools --hashes --json
 python -B frontend/callbacks/callback.py verify
 python -B scripts/verify_upstream.py "$env:PLAIN_ANALOG_PRIVATE_PDK_HOME\ihp_sg13g2" --json

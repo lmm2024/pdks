@@ -20,8 +20,9 @@
   "symbols": {
     "package": "pdk-ihp_sg13g2",
     "version": "0.1",
-    "count": 34,
-    "pins": 103
+    "count": 118,
+    "pins": 554,
+    "notes": "118 interfaces covering the public analog/device catalog plus all 84 official SG13G2 standard-cell masters."
   },
   "layouts": {
     "main": 1,
@@ -138,7 +139,9 @@
         "verification/pex/source/sg13g2_tech.lef",
         "verification/pex/README.md",
         "verification/run_native_pex.py",
-        "verification/native_pex_matrix.json"
+        "verification/native_pex_matrix.json",
+        "verification/run_native_devices.py",
+        "verification/native_devices_matrix.json"
       ],
       "notes": "The nominal BEOL RC stack is packaged. Device-specific extraction data is supplied by the verified pinned upstream tree."
     },

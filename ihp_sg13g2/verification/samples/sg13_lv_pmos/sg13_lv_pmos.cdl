@@ -1,0 +1,4 @@
+* Native Laylark PMOS LVS reference
+.SUBCKT sg13_lv_pmos
+MP1 D G S B sg13_lv_pmos w=600.00n l=130.00n ng=1 m=1
+.ENDS

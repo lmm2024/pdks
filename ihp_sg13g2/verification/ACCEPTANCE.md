@@ -10,7 +10,7 @@ implementation. A result is accepted only when the command exits with code 0.
 - Laylark full build and replay of `main`, `cmos`, `hv`, `well`, `ring`,
   `passives`, `via` and combined `release` entries
 - 44 assertions in the combined release fixture
-- 34 device rows, 34 symbols and 103 logical pins
+- 118 device rows, 118 symbols and 554 logical pins
 - callback verification for all device families
 - installed standard-cell package with 21 portable core names
 - official standard-cell matrix with 21/21 DRC, 21/21 LVS and 21/21 PEX passes
@@ -39,6 +39,9 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
   nets and 6.1795 fF reported coupling/area capacitance.
 - Native `main.gds` and combined `release.gds` both passed PlainAnalog RC PEX.
   The results are stored in `verification/native_pex_matrix.json`.
+- Native LV PMOS now has a dedicated official DRC, LVS and PEX fixture. The
+  existing official LV NMOS extraction fixture continues to pass LVS and PEX.
+  Results are stored in `verification/native_devices_matrix.json`.
 - The installed standard-cell matrix passed official IHP DRC for 21/21 cells,
   LVS for 19 logic cells plus two physical-only filler cells, and PlainAnalog
   RC PEX for 21/21 cells. The result is stored in
