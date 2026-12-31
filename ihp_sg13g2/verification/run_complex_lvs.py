@@ -167,7 +167,7 @@ def main() -> int:
     text = json.dumps(result, indent=2) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding="utf-8")
+        args.out.write_text(text, encoding="utf-8", newline="\n")
     print(text, end="")
     return 0 if result["ok"] else 1
 

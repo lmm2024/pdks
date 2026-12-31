@@ -18,6 +18,6 @@ def main() -> int:
     for name, (gds, cdl) in cases.items():
         item = {"drc": ({"ok": True, "skipped": True, "reason": "official LVS extraction fixture is intentionally not a DRC signoff layout"} if name == "sg13_lv_nmos" else run_json([exe,"drc","--pdk",str(pdk),"--gds",str(gds),"--top",name,"--deck",str(drc),"--json"],root)), "lvs": run_json([exe,"lvs","--pdk",str(pdk),"--gds",str(gds),"--schematic",str(cdl),"--top",name,"--subckt",name,"--deck",str(lvs),"--json"],root)}
         pex = root / "verification/samples" / f"{name}_pex.sp"; item["pex"] = run_json([exe,"pex","--pdk",str(pdk),"--gds",str(gds),"--top",name,"--out",str(pex),"--stack",str(stack),"--mode","rc","--coupling","--json"],root); report["cases"][name] = item
-    report["ok"] = all(all(value.get("ok", False) for value in item.values()) for item in report["cases"].values()); args.out.parent.mkdir(parents=True, exist_ok=True); args.out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8"); print(json.dumps({"ok":report["ok"],"cases":list(report["cases"]),"out":str(args.out)},indent=2)); return 0 if report["ok"] else 1
+    report["ok"] = all(all(value.get("ok", False) for value in item.values()) for item in report["cases"].values()); args.out.parent.mkdir(parents=True, exist_ok=True); args.out.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8",newline="\r\n"); print(json.dumps({"ok":report["ok"],"cases":list(report["cases"]),"out":str(args.out)},indent=2)); return 0 if report["ok"] else 1
 
 if __name__ == "__main__": raise SystemExit(main())

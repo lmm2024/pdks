@@ -41,7 +41,7 @@ def main() -> int:
         result["cases"][name] = {"drc": drc, "pex": pex}
     result["ok"] = all(item["drc"].get("ok", False) and item["pex"].get("ok", False) for item in result["cases"].values())
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(json.dumps({"ok": result["ok"], "cases": list(result["cases"]), "out": str(args.out)}, indent=2))
     return 0 if result["ok"] else 1
 

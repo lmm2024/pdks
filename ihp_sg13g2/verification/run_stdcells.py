@@ -44,7 +44,7 @@ def main() -> int:
         results["cells"][logical] = entry
     results["ok"] = all(v.get("drc", {"ok": True}).get("ok", False) and v["lvs"].get("ok", False) and v["pex"].get("ok", False) for v in results["cells"].values())
     results["summary"] = {"cells": len(results["cells"]), "drc_ok": sum(v.get("drc", {"ok": True}).get("ok", False) for v in results["cells"].values()), "lvs_ok": sum(v["lvs"].get("ok", False) for v in results["cells"].values()), "pex_ok": sum(v["pex"].get("ok", False) for v in results["cells"].values())}
-    args.out.parent.mkdir(parents=True, exist_ok=True); args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    args.out.parent.mkdir(parents=True, exist_ok=True); args.out.write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(json.dumps({"ok": results["ok"], "summary": results["summary"], "out": str(args.out)}, indent=2))
     return 0 if results["ok"] else 1
 

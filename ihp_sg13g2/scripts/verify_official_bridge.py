@@ -100,7 +100,7 @@ def main() -> int:
     }
     output = args.out or pack / "verification/official_bridge_matrix.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\r\n")
     print(json.dumps({"ok": report["ok"], "families": len(family_checks), "models": len(model_files), "out": str(output)}, indent=2))
     return 0 if report["ok"] else 1
 

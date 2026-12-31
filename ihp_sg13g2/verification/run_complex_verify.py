@@ -74,7 +74,7 @@ def main() -> int:
     if not output.is_absolute():
         output = root / output
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"ok": result["ok"], "cases": list(result["cases"]), "out": str(output)}, indent=2))
     return 0 if result["ok"] else 1
 
