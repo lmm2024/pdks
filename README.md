@@ -14,7 +14,9 @@ and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.3.0/gf
 assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
 The IHP SG13G2 adapter uses the pinned external upstream tree described in
 [`ihp_sg13g2/SELF_CONTAINED_DEPLOYMENT.md`](ihp_sg13g2/SELF_CONTAINED_DEPLOYMENT.md)
-and also has a self-contained release writer for offline deployment.
+and also has a self-contained release writer for offline deployment. Release
+and manual CI rebuild that archive from the pinned tree and replay it with
+network access disabled.
 
 A PDK archive contains data and tests. Bring the tools separately or choose
 a [PlainAnalog tools offline bundle](https://github.com/plain-analog/tools/releases)
