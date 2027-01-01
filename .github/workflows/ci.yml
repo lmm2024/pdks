@@ -113,12 +113,14 @@ jobs:
           python -B ihp_sg13g2/scripts/fetch_upstream.py "$upstream_cache"
           upstream_root=$(find "$upstream_cache" -type d -path '*/ihp-sg13g2' -print -quit)
           test -n "$upstream_root"
+          ihp_version=$(python -c 'import json; print(json.load(open("ihp_sg13g2/pdk.json"))["version"])')
+          archive="dist/ihp_sg13g2-${ihp_version}-selfcontained.tar.gz"
           python -B ihp_sg13g2/scripts/make_selfcontained_release.py \
             --pack ihp_sg13g2 \
             --upstream "$upstream_root" \
-            --out dist/ihp_sg13g2-0.3.0-selfcontained.tar.gz
+            --out "$archive"
           offline=$(mktemp -d)
-          tar -xzf dist/ihp_sg13g2-0.3.0-selfcontained.tar.gz -C "$offline"
+          tar -xzf "$archive" -C "$offline"
           # Drop privileges before invoking any pack code in the empty network namespace.
           sudo -n unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- \
             /usr/bin/env PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
