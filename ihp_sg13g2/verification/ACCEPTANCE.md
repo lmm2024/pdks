@@ -45,8 +45,10 @@ The full source is mounted at `PLAIN_ANALOG_PRIVATE_PDK_HOME/ihp_sg13g2`.
   out-of-range cases.
 - ngspice TT, SS and FF smoke tests passed with exit code 0.
 - The complete 34-device analog interface matrix passed 102/102 ngspice cases
-  across TT, SS and FF using the pinned IHP model libraries and PSP103 OSDI
-  plug-ins. The result is stored in `verification/analog_devices_matrix.json`.
+  across TT, SS and FF using the pinned IHP model libraries and the complete
+  OSDI runtime set, `psp103.osdi`, `psp103_nqs.osdi`, `r3_cmc.osdi` and
+  `mosvar.osdi`. The result is stored in
+  `verification/analog_devices_matrix.json`.
 - The native analog interface Laylark suite passed full replay, all 560 IHP DRC
   rules with zero violations, and RC-PEX with 122 extracted nets and no omitted
   unmatched nets. The result is stored in `verification/analog_matrix.json`.

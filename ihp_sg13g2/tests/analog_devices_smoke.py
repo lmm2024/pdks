@@ -41,6 +41,8 @@ CORNER_OVERRIDES = {
     "cparasitic": "capacitor",
 }
 
+REQUIRED_OSDI = ("psp103.osdi", "psp103_nqs.osdi", "r3_cmc.osdi", "mosvar.osdi")
+
 
 def model_directory(pack: Path, upstream_root: Path | None) -> Path:
     if upstream_root is not None:
@@ -181,7 +183,15 @@ def main() -> int:
     if not exe.is_file():
         raise SystemExit(f"ngspice executable not found: {args.ngspice}")
     if osdi is None or not osdi.is_dir():
-        raise SystemExit("NGSPICE_OSDI_DIR must point to the PSP103 OSDI directory")
+        raise SystemExit(
+            "NGSPICE_OSDI_DIR must point to a complete PlainAnalog ngspice OSDI directory"
+        )
+    missing_osdi = [name for name in REQUIRED_OSDI if not (osdi / name).is_file()]
+    if missing_osdi:
+        raise SystemExit(
+            "NGSPICE_OSDI_DIR is missing required IHP runtime plug-ins: "
+            + ", ".join(missing_osdi)
+        )
     model_src = model_directory(pack, upstream)
     required = ["cornerMOSlv.lib", "cornerMOShv.lib", "cornerHBT.lib", "cornerRES.lib", "cornerCAP.lib", "cornerDIO.lib"]
     missing = [name for name in required if not (model_src / name).is_file()]

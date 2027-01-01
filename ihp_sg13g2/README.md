@@ -63,6 +63,12 @@ and pack checks without network access.
 
 Use the RNL and Laylark binaries from the same PlainAnalog prefix. An older RNL 0.5.x on `PATH` cannot parse RNL 0.4.
 
+For the complete analog-device matrix, set `<osdi-dir>` to the full
+PlainAnalog ngspice OSDI directory. It must contain `psp103.osdi`,
+`psp103_nqs.osdi`, `r3_cmc.osdi` and `mosvar.osdi`. A directory containing
+only the two PSP103 plug-ins is sufficient for the LV MOS and standard-cell
+smoke, but it does not cover the resistor and high-voltage varactor rows.
+
 ```powershell
 $env:RNL_CLI = "$env:PLAIN_ANALOG_HOME\bin\rnl.exe"
 $env:LAYLARK_CLI = "$env:PLAIN_ANALOG_HOME\bin\laylark.exe"
