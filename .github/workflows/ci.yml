@@ -106,6 +106,28 @@ jobs:
               done
             ' offline "$offline" "$PWD"
 
+      - name: Verify IHP self-contained release without network access
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release v')
+        run: |
+          upstream_cache=$(mktemp -d)
+          python -B ihp_sg13g2/scripts/fetch_upstream.py "$upstream_cache"
+          upstream_root=$(find "$upstream_cache" -type d -path '*/ihp-sg13g2' -print -quit)
+          test -n "$upstream_root"
+          python -B ihp_sg13g2/scripts/make_selfcontained_release.py \
+            --pack ihp_sg13g2 \
+            --upstream "$upstream_root" \
+            --out dist/ihp_sg13g2-0.3.0-selfcontained.tar.gz
+          offline=$(mktemp -d)
+          tar -xzf dist/ihp_sg13g2-0.3.0-selfcontained.tar.gz -C "$offline"
+          # Drop privileges before invoking any pack code in the empty network namespace.
+          sudo -n unshare --net --setgid "$(id -g)" --setuid "$(id -u)" -- \
+            /usr/bin/env PATH="$PATH" HOME="$HOME" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            /bin/bash -eu -c '
+              cd "$1"
+              python -B "$2/ihp_sg13g2/scripts/verify_upstream.py" "$1/upstream/ihp_sg13g2" --json
+              python -B "$2/pdk.py" check "$1/ihp_sg13g2" --tools --hashes --json
+            ' "$offline" "$PWD"
+
       - name: Check starter manifests
         run: |
           for kind in complete adapter synthetic; do
