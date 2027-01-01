@@ -80,6 +80,7 @@
     "callbacks": {
       "status": "ready",
       "tool": "Python 3.9+",
+      "runner": "python",
       "entries": [
         "frontend/callbacks/callback.py",
         "frontend/callbacks/tested.json",
@@ -187,6 +188,7 @@
     "pex": {
       "status": "ready",
       "tool": "PlainAnalog PEX stack + IHP OpenRCX/Magic extraction data",
+      "runner": "pa-verify-pex",
       "entries": [
         "verification/pex/stack.json",
         "verification/pex/source/sg13g2_tech.lef",

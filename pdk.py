@@ -662,10 +662,16 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             if stack["schema"] != "plain-analog-pex-stack/1" or stack["pdk_id"] != info["id"]:
                 raise ValueError("PEX stack version or pack mismatch")
             layers = {row["name"] for row in stack["layers"]}
+            # Some foundry stacks model one contact as a bridge between two
+            # non-RC device conductors, for example IHP's GatPoly/Activ
+            # contact. They are valid endpoints without being routed RC
+            # layers. Packs declare these names explicitly so the generic
+            # manager can still validate every stack reference.
+            non_rc = set(stack.get("non_rc_conductors", []))
             if not layers or len(layers) != len(stack["layers"]):
                 raise ValueError("empty or duplicated RC layer")
             for row in stack["vias"] + stack["overlaps"]:
-                if not {row["lower"], row["upper"]} <= layers:
+                if not {row["lower"], row["upper"]} <= layers | non_rc:
                     raise ValueError("unknown RC conductor")
             result["checks"]["pex_stack"] = {"ok": True, "layers": len(layers), "vias": len(stack["vias"])}
         if "stdcells/catalog.json" in caps.get("stdcells", {}).get("entries", []):
@@ -763,6 +769,12 @@ def check_pdk(pdk_dir: Path, run_tools: bool, verify_hashes: bool) -> dict:
             report = json.loads(run_cmd([sys.executable, "-B", "callback.py", "verify"], cb).stdout)
             if report["status"] != "ok":
                 raise RuntimeError("native parameter verification failed")
+            result["checks"]["callbacks"] = {"ok": True, **report["result"]}
+        elif info["capabilities"]["callbacks"].get("runner") == "python":
+            cb = pdk_dir / "frontend/callbacks"
+            report = json.loads(run_cmd([sys.executable, "-B", "callback.py", "verify"], cb).stdout)
+            if report["status"] != "ok":
+                raise RuntimeError("Python callback verification failed")
             result["checks"]["callbacks"] = {"ok": True, **report["result"]}
 
         # 2. Laylark checks

@@ -1,4 +1,5 @@
 """Local checks for the callback command and technology discovery."""
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -32,18 +33,32 @@ class CallbackTests(unittest.TestCase):
             layout = manifest["capabilities"]["layout"]
             self.assertTrue((path / layout["laylark_root"] / layout["laylark_entry"]).is_file())
             if manifest["pack_kind"] == "adapter":
-                sample = pdk.read_json(path / "frontend/callbacks/tested.json")["result"]
-                self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
-                cell = sample["cell"]
-                solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
-                self.assertEqual(solved["result"]["values"], sample["values"])
                 report = subprocess.check_output([sys.executable, "-B", "callback.py", "verify"],
                                                  cwd=path / "frontend/callbacks")
-                self.assertEqual(json.loads(report)["result"]["defaults"],
-                                 {"sky130A": 60, "gf180mcuD": 53}[node])
+                verified = json.loads(report)
+                self.assertEqual(verified["status"], "ok")
+                tested = pdk.read_json(path / "frontend/callbacks/tested.json")
+                if node in {"sky130A", "gf180mcuD"}:
+                    sample = tested["result"]
+                    self.assertEqual(pdk.callback_summary(sample)["w_total_um"], 2.0)
+                    cell = sample["cell"]
+                    solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=1", "--set", "nf=2")
+                    self.assertEqual(solved["result"]["values"], sample["values"])
+                    self.assertEqual(verified["result"]["defaults"],
+                                     {"sky130A": 60, "gf180mcuD": 53}[node])
+                elif node == "ihp_sg13g2":
+                    self.assertGreaterEqual(verified["result"]["cells"], tested["cells"])
+                    self.assertTrue(set(tested["families"]) <= set(verified["result"]["families"]))
+                    with (path / "devices.csv").open(newline="", encoding="utf-8") as fh:
+                        cell = next(row["cell"] for row in csv.DictReader(fh) if row["family"] == "mos_lv")
+                    solved = self.invoke(node, "solve", "--cell", cell, "--set", "w=0.6", "--set", "l=0.13", "--set", "nf=1")
+                    self.assertEqual(solved["status"], "ok")
+                else:
+                    self.fail(f"unhandled adapter callback contract: {node}")
             else:
                 cell = "nch"
-            self.assertEqual(self.invoke(node, "info", "--cell", cell)["status"], "ok")
+            operation = "solve" if node == "ihp_sg13g2" else "info"
+            self.assertEqual(self.invoke(node, operation, "--cell", cell)["status"], "ok")
 
     def test_legacy_manifest(self):
         for path in pdk.discover_pdks().values():

@@ -67,7 +67,7 @@ jobs:
 
       - name: Check RNL symbols across all packs
         run: |
-          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD; do
+          for pdk in mock180 mock130 mock90 mock65 mock40 mock28 sky130A gf180mcuD ihp_sg13g2; do
             (cd "$pdk/stdcells" && rnl check symbols.rnl && rnl check example.sp)
             (cd "$pdk/frontend/symbols" && rnl check symbols.rnl && rnl check example.sp)
           done
@@ -82,7 +82,7 @@ jobs:
             python -B "$pdk/verification/run_klayout.py" --self-test
             python -B pdk.py pack "$pdk" --out dist
           done
-          for pdk in sky130A gf180mcuD; do
+          for pdk in sky130A gf180mcuD ihp_sg13g2; do
             python -B pdk.py pack "$pdk" --out dist
           done
           python -B pdk.py check --hashes --json

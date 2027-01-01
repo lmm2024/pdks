@@ -7,13 +7,14 @@ parameter checks and the layout comparison. The mock processes are
 
 ## Offline installation (recommended)
 
-All eight [v0.3.0 release packs](https://github.com/plain-analog/pdks/releases/tag/v0.3.0)
-are **complete**. Download the `*-complete.tar.gz` asset for your process
-and the release `SHA256SUMS`. Choose the release assets instead of GitHub's
-automatic source archives. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.3.0/sky130A-0.3.0-complete.tar.gz)
+The six teaching packs and the GF180/SKY130 adapters have published
+`v0.3.0` release assets. Download the `*-complete.tar.gz` asset for one of
+those processes and the release `SHA256SUMS`. The [sky130A](https://github.com/plain-analog/pdks/releases/download/v0.3.0/sky130A-0.3.0-complete.tar.gz)
 and [gf180mcuD](https://github.com/plain-analog/pdks/releases/download/v0.3.0/gf180mcuD-0.3.0-complete.tar.gz)
 assets include the verified Apache-2.0 SPICE models in `frontend/models/`.
-The packs require no network access after extraction.
+The IHP SG13G2 adapter uses the pinned external upstream tree described in
+[`ihp_sg13g2/SELF_CONTAINED_DEPLOYMENT.md`](ihp_sg13g2/SELF_CONTAINED_DEPLOYMENT.md)
+and also has a self-contained release writer for offline deployment.
 
 A PDK archive contains data and tests. Bring the tools separately or choose
 a [PlainAnalog tools offline bundle](https://github.com/plain-analog/tools/releases)
@@ -91,6 +92,7 @@ uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
 | [mock28](mock28/README.md) | complete | 0.9 V | 1 nm | Synthetic |
 | [sky130A](sky130A/README.md) | adapter | See manifest | 5 nm | 76 symbols, six layout suites |
 | [gf180mcuD](gf180mcuD/README.md) | adapter | See manifest | 5 nm | 73 symbols, six layout suites |
+| [ihp_sg13g2](ihp_sg13g2/README.md) | adapter | See manifest | 5 nm | 118 symbols, 14 layout suites |
 
 ### Reference interfaces
 
@@ -110,8 +112,9 @@ uv run --no-project --with zstandard python -B pdk.py fetch-models gf180mcuD
 
 ## Native callbacks and verification
 
-Both adapters include the open parameter procedures and use the Tcl
-interpreter in Python's `tkinter` without creating a window. Install
+The open adapters include their parameter procedures. GF180 and SKY130 use
+the Tcl interpreter in Python's `tkinter` without creating a window. IHP uses
+a display-free family-aware Python callback. Install
 `python3-tk` where packaged separately. No layout engine is needed for
 parameter editing. See [SKY130A](sky130A/README.md) and
 [GF180MCU D](gf180mcuD/README.md) for native deck invocations and
@@ -164,7 +167,7 @@ the pack hashes. Keep the native cell names and supply mappings intact.
 
 ## Bind a layout to a sealed technology
 
-Starting with v0.3.0, the checkout and all eight complete packs include
+Starting with v0.3.0, the checkout and all nine bundled packs include
 sealed TOA 0.3 Laylark technology objects. Read
 `toa.laylark_tech` in the chosen `pdk.json` to pin a technology. The
 [aggregate index](library.source.jsonl) lists the recommended objects
@@ -178,6 +181,7 @@ explicit workspace object row.
 | All six teaching packs | `@pdk/tech.lyk` | `Tech` |
 | sky130A | `@pdk/native/sky130a.lyk` | `Sky130A` |
 | gf180mcuD | `@pdk/native/gf180mcud.lyk` | `Gf180McuD` |
+| ihp_sg13g2 | `@pdk/native/ihp_sg13g2.lyk` | `IHP_SG13G2` |
 
 For example, put the following `workspace.source.jsonl` in a design
 workspace **outside the library tree** next to the `pdks` checkout.

@@ -37,9 +37,20 @@ def resolve_private_pdk(root: Path, requested: Path | None) -> Path:
         candidates.append(Path(env).expanduser() / "ihp_sg13g2")
     candidates.append(root.parent / "upstream" / "ihp_sg13g2")
     for candidate in candidates:
-        resolved = candidate.resolve()
+        candidate = candidate.expanduser()
+        # Test the spelling supplied by the caller first.  The local
+        # validation setup uses a Windows junction so the full upstream tree
+        # can be swapped without copying it into the pack.  Resolving that
+        # junction crosses the Windows MAX_PATH boundary for some official
+        # unit fixtures, so keep the link spelling for all downstream tools.
+        if (candidate / "libs.tech").is_dir():
+            return candidate.absolute()
+        try:
+            resolved = candidate.resolve()
+        except OSError:
+            resolved = candidate
         if (resolved / "libs.tech").is_dir():
-            return resolved
+            return candidate.absolute()
     details = ", ".join(str(candidate) for candidate in candidates)
     raise SystemExit(
         "IHP upstream tree was not found. Pass --private-pdk, set "

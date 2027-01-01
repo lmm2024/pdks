@@ -7,6 +7,7 @@
   "source_sha256": "054f5b7b24d72365b4b1088be1331e04c1c2e3805de9f99c37e71938ed231efc",
   "dbu_um": 0.001,
   "substrate_net": "VSS",
+  "non_rc_conductors": ["GatPoly/Activ"],
   "notes": "Nominal BEOL RC values are transcribed from the IHP-authored SG13G2 technology LEF. CPERSQDIST and EDGECAPACITANCE are converted from pF to fF. Coupling entries use the published edge-capacitance value as the minimum-space fringe term.",
   "layers": [
     {"name":"Metal1","gds":[8,0],"r_sheet_ohm_sq":0.135,"c_area_fF_um2":0.0349,"c_fringe_fF_um":0.0316,"c_lateral_fF_um_at_min_s":0.0316,"min_space_um":0.18,"max_coupling_dist_um":8,"label_gds":[8,2]},
@@ -25,5 +26,6 @@
     {"name":"Via4","gds":[66,0],"lower":"Metal4","upper":"Metal5","r_via_ohm":20.0},
     {"name":"TopVia1","gds":[125,0],"lower":"Metal5","upper":"TopMetal1","r_via_ohm":4.0},
     {"name":"TopVia2","gds":[133,0],"lower":"TopMetal1","upper":"TopMetal2","r_via_ohm":2.2}
-  ]
+  ],
+  "overlaps": []
 }
